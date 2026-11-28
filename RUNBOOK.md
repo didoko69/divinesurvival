@@ -28,3 +28,9 @@ Owner: Daniel. He does NOT review before posting — quality gate is you. If any
 11. Email Daniel via Zapier Gmail (send email) to didoko289@gmail.com: subject "✅ New episode live: <title>", body = link + pinned comment text to paste.
     Also send a push notification if available.
 On failure at any step: no upload; email subject "⚠️ Episode <ep> failed" with the reason; leave work committed on a branch if useful.
+
+## Thumbnail stock check (every run, before the email)
+Daniel makes his own thumbnails in an external app and sends them in batches of 7 per channel (14 total). After posting, count the "planned" UPCOMING.md rows that still have their own thumbs/<ep>.jpg/.png.
+If 2 or fewer are left (or 0 planned rows remain): add the NEXT 7 rows to UPCOMING.md (dates, <ep>, exact title, 2–4 word thumbnail text — follow STORY.md/PERFORMANCE.md), commit + push, and put at the TOP of the email:
+"⚠️ Only N of your thumbnails left — please send the next 7" followed by one ready-to-paste image prompt per new row (16:9, 1280x720, the thumbnail text, scene description, no real people's faces, no logos; style = the same as the thumbnails already in thumbs/).
+Also SendUserMessage the same alert. Keep doing it every run until his new images are in thumbs/.
