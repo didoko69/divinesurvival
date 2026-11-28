@@ -5,3 +5,4 @@
 | s1e2 | 2026-11-25 | Zombie Outbreak: I Survived 30 Days In A Water Tower \| S1E2 | H7aaHv3yxHY https://www.youtube.com/watch?v=H7aaHv3yxHY (8:12, thumb "THEY CLIMB / DAY 60") |
 | s1e3 | 2026-11-26 | Zombie Outbreak: Nobody Answered The Ferry Horn \| S1E3 | THN2gF0JAFw https://www.youtube.com/watch?v=THN2gF0JAFw (9:41, thumb "IT'S OPEN / DAY 90") |
 | s1e4 | 2026-11-27 | Zombie Outbreak: 30 Days Trapped In A Flooded Subway \| S1E4 | 6xByMmcbYEs https://www.youtube.com/watch?v=6xByMmcbYEs (9:45, Daniel's thumb "DON'T SPLASH / DAY 120") |
+| s1e5 | 2026-11-28 | Zombie Outbreak: The Hospital Where It Started \| S1E5 | j3DWipDBETk https://www.youtube.com/watch?v=j3DWipDBETk (9:00, Daniel's thumb "PATIENT ZERO / DAY 150") |
