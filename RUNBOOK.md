@@ -5,12 +5,12 @@ Owner: Daniel. He does NOT review before posting — quality gate is you. If any
 1. Setup: repo cloned at /home/claude/divinesurvival. `cd` there, run `bash tools/setup.sh` and install the fonts: `mkdir -p /usr/share/fonts/truetype/google-fonts/ofl/anton && cp fonts/Anton-Regular.ttf /usr/share/fonts/truetype/google-fonts/ofl/anton/`.
 2. Decide the episode: FIRST check UPCOMING.md — if it has a "planned" row, that row decides the episode id, title and thumbnail beat (the episode must contain that beat). Otherwise: read SERIES.md (plan + status table), EPISODES.md (posted log), PERFORMANCE.md (latest learnings — apply them).
    Next episode = first "planned" row. Episode id like s1e2.
-3. Write `episodes/<ep>/shots.py` following SERIES.md format rules and ENGINE.md. Also `thumb.json` ({"line1","line2","glow"}) and
+3. Write the script following STORY.md (story studio — mandatory) and SERIES.md format rules, then do the STORY.md self-review and save episodes/<ep>/story_check.md (every score 8+, rewrite until it is). Then write `episodes/<ep>/shots.py` following ENGINE.md. Also `thumb.json` ({"line1","line2","glow"}) and
    `thumb_shots.json` (shot 0 = inset scene, shot 1 = main scene with the characters big; see episodes/s1e1). New locations → `ep.js`.
 4. Copy engine into work dir and run the mandatory frame check (ENGINE.md). Fix problems.
 5. `bash tools/make.sh <ep>` (~30–40 min). Then extract 6 frames from out/<ep>/video.mp4 with ffmpeg and look at them, and check duration 6.5–11 min.
 5b. THUMBNAIL: if thumbs/<ep>.jpg or thumbs/<ep>.png exists, it is Daniel's own thumbnail — use it as out/<ep>/thumbnail.jpg (resize to 1280x720 JPEG < 2 MB, no edits). Otherwise follow THUMBNAILS.md — write episodes/<ep>/pro_thumb.json and run `python3 tools/pro_thumb.py <ep>` after make.sh (it overwrites out/<ep>/thumbnail.jpg). Check it full size and at 320x180. Save notes in episodes/<ep>/thumbnail.md.
-6. Write `episodes/<ep>/package.json`: {"title","description","tags":[...],"pinned_comment"}. Title pattern "Zombie Outbreak: <hook> | S1E2". Description: 2-line hook, chapters, "New episodes Mon/Wed/Fri", 3 hashtags. Tags 12–18 (zombie outbreak survival, zombie apocalypse survival, zombie survival story, zombie outbreak 30 days, 30 days trapped, animated survival story, stick figure animation, divine survival …).
+6. Write `episodes/<ep>/package.json`: {"title","description","tags":[...],"pinned_comment"}. Title pattern "Zombie Outbreak: <hook> | S1E2". Description: 2-line hook, chapters, "New episodes every day", 3 hashtags. Tags 12–18 (zombie outbreak survival, zombie apocalypse survival, zombie survival story, zombie outbreak 30 days, 30 days trapped, animated survival story, stick figure animation, divine survival …).
 7. Commit episodes/<ep>/ and push to main.
 8. Host files (GitHub releases are blocked for these sessions — use the orphan `media` branch, replaced every run so the repo stays small):
    ```

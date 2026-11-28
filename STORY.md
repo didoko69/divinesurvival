@@ -1,0 +1,53 @@
+# Story studio — how every Divine survival script is written (MANDATORY)
+
+Goal: the viewer is scared, curious and attached to the characters, and cannot leave before the end.
+These are the rules Daniel's favourite ChatGPT-style stories follow. Apply ALL of them, every episode.
+
+## 1. Hook (first 30 seconds decide everything)
+- Start inside the worst moment, mid-action, no setup: "The water is at your chest. And something just touched your leg."
+- Line 1 = a sensation or a threat. Line 2–4 = make it worse. End the cold open on a question the viewer NEEDS answered.
+- Promise in the cold open what the title/thumbnail promised (the thumbnail beat must be seen later).
+- Never open with recap, weather, or "Welcome back".
+
+## 2. Curiosity — open loops
+- Plant 3 open questions in the first 90 seconds (e.g. who drew the arrows? why did the lights come on? what is in cabin 9?).
+- Close one loop roughly every 2 minutes, but open a new, bigger one at the same moment. Never have zero open loops before the ending.
+- End every DAY section on a small hook line: "That night, the counter went from 24 to 23. You only ate one." 
+- Foreshadow: mention a small detail early (a scratch, a smell, a number) that pays off later.
+
+## 3. Fear — show, don't explain
+- Sound before sight ("Then you hear it. Water moving. Not dripping. Moving.").
+- The thing you notice too late. The rule someone almost breaks. The count down (minutes, litres, calories, metres).
+- Silence before the scare: a short calm line, then the hit. Pair with the silence drop in the sound design.
+- Concrete, sensory, specific: cold numbers (12 °C water, 1.4 m deep, 300 infected). Never "something felt wrong" or "suddenly".
+
+## 4. Stakes — something is always being lost
+- Every episode the characters LOSE something real: supplies, a way back, trust, an injury, a place.
+- Numbers drop on screen between days. At least one plan fails before the final plan works.
+- A midpoint twist at ~50% that changes the goal. A climax at ~85% where the rules are tested under pressure.
+
+## 5. Heart — make the story sweet too
+- 2–3 small human moments per episode: Walter calling you "kid", sharing the last ration, Nora's dry joke, a promise.
+- Characters want something beyond surviving (Walter's daughter, Nora's family, the child's teddy). Show it in one line, not a speech.
+- One moment of hope right before things go wrong.
+
+## 6. Authentic — believable survival
+- Real survival logic: water rules, calories per day, hypothermia, noise discipline, light discipline. Numbers must add up.
+- Characters make smart choices; danger comes from the world, not from stupidity.
+- Continuity with previous episodes (SERIES.md continuity notes) — viewers notice.
+
+## 7. Ending
+- Pay off the episode mystery with a reveal that creates a BIGGER question.
+- Cliffhanger in the last 20 seconds: an image + one line, left unanswered. Then "To be continued" card.
+- Comment question that makes people guess: "Who do you think drew the arrows?"
+
+## 8. Writing style
+- Second person, present tense, short sentences (5–14 words). One idea per line. Vary rhythm: three short lines, then one longer.
+- No more than 3 lines in a row of pure explanation — break them with an action, sound or feeling.
+- Banned: "suddenly", "little did you know", "in this video", "something felt wrong", long recaps, repeating the same sentence pattern.
+
+## 9. Self-review (required before building — write episodes/<ep>/story_check.md)
+Read the full script once as a viewer. Score 1–10 with one line of reason each:
+Hook · Curiosity (open loops) · Fear · Heart · Surprise (twist) · Cliffhanger · Authentic numbers · Continuity.
+Any score under 8 → rewrite those parts and score again. Then list: the 3 open loops, the midpoint twist, the cliffhanger line.
+Only build when every score is 8+.

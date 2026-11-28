@@ -1,7 +1,7 @@
 # Divine survival — series bible
 
 Channel: "Divine survival" (@qonvo2, channel id UCQTdFsi_EEy8zQKUw0zrjNw). Animated 2D survival stories modeled on @BeanieSurvives.
-Upload rhythm: Monday, Wednesday, Friday. Long-form 7–10 min.
+Upload rhythm: every day. Story craft: STORY.md (mandatory). Long-form 7–10 min.
 
 ## Format rules (every episode)
 - Second person, present tense ("You're lying flat on the roof…"). Short, punchy sentences. Calm, serious narrator.
