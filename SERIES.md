@@ -31,7 +31,7 @@ Season mystery: who is signalling from the water tower, and why does the militar
 | S1E3 | Zombie Outbreak: Nobody Answered The Ferry Horn | POSTED 2026-11-26 |
 | S1E4 | Zombie Outbreak: 30 Days Trapped In A Flooded Subway | POSTED 2026-11-27 |
 | S1E5 | Zombie Outbreak: The Hospital Where It Started | POSTED 2026-11-28 |
-| S1E6 | Zombie Outbreak: The Last Boat Out (season finale) | planned |
+| S1E6 | Zombie Outbreak: 30 Days To Catch The Last Boat Out (season finale) | planned |
 
 LOCKED titles + thumbnail beats for the next episodes (incl. Season 2 "Winter"): see UPCOMING.md — it overrides this table.
 

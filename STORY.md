@@ -8,6 +8,7 @@ These are the rules Daniel's favourite ChatGPT-style stories follow. Apply ALL o
 - Line 1 = a sensation or a threat. Line 2–4 = make it worse. End the cold open on a question the viewer NEEDS answered.
 - Promise in the cold open what the title/thumbnail promised (the thumbnail beat must be seen later).
 - Never open with recap, weather, or "Welcome back".
+- (2026-11-29 data: series viewers leave at ~0:29.) Narration starts at 0:00 — no silent establishing shot or logo first. Line 2–3 states the title promise in plain words. The thumbnail scene is on screen by 0:15. Cold open ≤ 25 s; the "N DAYS EARLIER" card ≤ 1.5 s.
 
 ## 2. Curiosity — open loops
 - Plant 3 open questions in the first 90 seconds (e.g. who drew the arrows? why did the lights come on? what is in cabin 9?).
