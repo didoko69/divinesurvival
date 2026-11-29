@@ -1,0 +1,1 @@
+Thumbnail: Daniel's own thumbs/s1e6.jpg ("LAST BOAT / DAY 180"), re-saved as 1280x720 JPEG (~220 KB), no edits. Beat in episode: pier run with Mia's hand, horde behind, searchlit warship (cold open at 0:00 and 6:29).
