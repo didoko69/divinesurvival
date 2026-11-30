@@ -7,3 +7,4 @@
 | s1e4 | 2026-11-27 | Zombie Outbreak: 30 Days Trapped In A Flooded Subway \| S1E4 | 6xByMmcbYEs https://www.youtube.com/watch?v=6xByMmcbYEs (9:45, Daniel's thumb "DON'T SPLASH / DAY 120") |
 | s1e5 | 2026-11-28 | Zombie Outbreak: The Hospital Where It Started \| S1E5 | j3DWipDBETk https://www.youtube.com/watch?v=j3DWipDBETk (9:00, Daniel's thumb "PATIENT ZERO / DAY 150") |
 | s1e6 | 2026-11-29 | Zombie Outbreak: 30 Days To Catch The Last Boat Out \| S1E6 (Season Finale) | 6g90knfqjTs https://www.youtube.com/watch?v=6g90knfqjTs (8:27, Daniel's thumb "LAST BOAT / DAY 180") |
+| s2e1 | 2026-11-30 | Zombie Outbreak: 30 Days Trapped In A Ski Lodge \| S2E1 | 42H7C9GrBNo https://www.youtube.com/watch?v=42H7C9GrBNo (9:40, Daniel's thumb "DON'T THAW / DAY 30") |
