@@ -9,10 +9,11 @@ that is Daniel's thumbnail: use it (resize to 1280x720 JPEG < 2 MB, no edits) in
 | Mon 2026-11-30 | s1e5 | Zombie Outbreak: The Hospital Where It Started \| S1E5 | quarantine corridor, small child silhouette with a teddy at the end, infected behind glass — "PATIENT ZERO" / "DAY 150" | posted 2026-11-28 (j3DWipDBETk) |
 | Tue 2026-12-01 | s1e6 | Zombie Outbreak: 30 Days To Catch The Last Boat Out \| S1E6 (Season Finale) | night pier, last military boat leaving with searchlights, horde running down the pier, you holding the child's hand — "LAST BOAT" / "DAY 180" | posted 2026-11-29 (6g90knfqjTs) |
 | Wed 2026-12-02 | s2e1 | Zombie Outbreak: 30 Days Trapped In A Ski Lodge \| S2E1 | blizzard, you at a frosted window, frozen infected standing still in the snow (they freeze in the cold and wake when warm) — "DON'T THAW" / "DAY 30" | posted 2026-11-30 (42H7C9GrBNo) |
-| Thu 2026-12-03 | s2e2 | Zombie Outbreak: 30 Days Trapped In A Cable Car \| S2E2 | cable car hanging over a snowy valley, infected climbing along the cable — "NO WAY DOWN" / "DAY 60" | planned |
-| Fri 2026-12-04 | s2e3 | Zombie Outbreak: 30 Days Trapped At A Frozen Radio Station \| S2E3 | (story: you are stuck at the radio station below the summit tower) radio tower on a snowy peak with a red light, footprints going up, none coming back — "DON'T GO UP" / "DAY 90" | planned |
-| Mon 2026-12-07 | s2e4 | Zombie Outbreak: 30 Days Buried Under An Avalanche \| S2E4 | snow shelter under an avalanche, grey hands breaking through the snow wall — "BURIED" / "DAY 120" | planned |
+| Thu 2026-12-03 | s2e2 | Zombie Outbreak: 30 Days Trapped In A Cable Car | cable car hanging over a snowy valley, infected climbing along the cable — "NO WAY DOWN" / "DAY 60" | planned |
+| Fri 2026-12-04 | s2e3 | Zombie Outbreak: 30 Days Trapped At A Frozen Radio Station | (story: you are stuck at the radio station below the summit tower) radio tower on a snowy peak with a red light, footprints going up, none coming back — "DON'T GO UP" / "DAY 90" | planned |
+| Mon 2026-12-07 | s2e4 | Zombie Outbreak: 30 Days Buried Under An Avalanche | snow shelter under an avalanche, grey hands breaking through the snow wall — "BURIED" / "DAY 120" | planned |
 
+STANDALONE RULE (2026-11-30): every episode must be a complete story a first-time viewer understands with zero prior episodes — see SERIES.md. Keep the setting below as a shared world only.
 Season 2 premise ("Winter", new story, same YOU character, new companions): you work at a mountain ski resort when the outbreak reaches the valley.
 The infected freeze solid below about −10 °C and wake up when they warm — cold is protection, fire is danger. Season mystery: a radio voice from the
 summit tower that only broadcasts at −20 °C. Keep S2 survival numbers real (calories in cold, snow-melt fuel cost, hypothermia times).

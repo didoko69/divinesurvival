@@ -38,3 +38,9 @@ Sources: Zapier YouTube find_channel + public video stats (2026-11-29), get_repo
 1. **Title = search phrase.** Every long-form title starts "Zombie Outbreak: 30 Days Trapped In/On/At <one concrete, searchable place>" (or "30 Days <verb> …" when the place is the goal), then "| SxEy". No pure-mystery titles. Put the mystery in the thumbnail text instead.
 2. **Hook in 30 s.** The narrator speaks at 0:00 (no silent establishing shot or logo first). The thumbnail's scene is on screen by 0:15. Line 2–3 states the title promise in plain words ("Thirty days. One subway tunnel. And the water is rising."). The cold open is ≤ 25 s and "N DAYS EARLIER" is ≤ 1.5 s. The S1E2 retention data says viewers leave at 0:29.
 3. **One Short per week from the best scene.** The only Short has 54.7% retention and brought 3 of the 8 subs. Once a week (the Sunday/Monday run), cut a 45–58 s vertical Short from the episode's scariest beat, ending with "Full story on the channel". 1 extra Zapier task/week (≈4/month) fits the plan. Raise it to daily only after the Zapier plan decision (trial ends ~12-10).
+
+## 2026-11-30 owner decision (Daniel: "views stopped")
+Data (Nov 1–30): the Short = 144 views, 55% viewed, 3 subs (best). Standalone long videos hold 29–67% viewed; serial S1 episodes 6–13% (S1E2 viewers gone at 0:29).
+New viewers come from search/Shorts/suggested and land on episode N without context → they leave → YouTube stops pushing the series.
+Changes: (1) STANDALONE episodes from now on (SERIES.md), no "| SxEy" in titles (UPCOMING rewritten, Daniel's thumbnails still fit);
+(2) a Short with EVERY episode (RUNBOOK 9b), replacing "1 per week"; (3) keep the search-phrase titles and the 30 s hook rule.

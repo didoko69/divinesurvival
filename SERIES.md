@@ -3,6 +3,15 @@
 Channel: "Divine survival" (@qonvo2, channel id UCQTdFsi_EEy8zQKUw0zrjNw). Animated 2D survival stories modeled on @BeanieSurvives.
 Upload rhythm: every day. Story craft: STORY.md (mandatory). Long-form 7–10 min.
 
+## STANDALONE EPISODES (decided 2026-11-30 — overrides any rule below that conflicts)
+Data: almost every view comes from search, Shorts and suggested videos — i.e. people who have NEVER seen an earlier episode. Serial episodes
+(S1E2 5.9% viewed, S1E1 13%, S1E4 8%) lose them in under a minute; standalone stories hold far better (bunker 42%, rooftop 67%, cruise 29%).
+- Every episode = one complete story: new place, its own beginning, middle and ending. A first-time viewer must understand everything.
+- No "| SxEy" in titles. No recaps, no "last time", no character a new viewer hasn't been introduced to in THIS episode.
+- YOU (beanie + red scarf) stays the hero every time (channel identity). Companions may return but are re-introduced in one line.
+- The ending still has a twist + a hook, but the main story is RESOLVED. Max 1 light easter egg tying to the shared world.
+- Season 2 "Winter" setting (frozen infected) = a shared world for the next stories, not a chain: each mountain story stands alone.
+
 ## Format rules (every episode)
 - Second person, present tense ("You're lying flat on the roof…"). Short, punchy sentences. Calm, serious narrator.
 - COLD OPEN in the middle of the danger at the episode's last day, 6–12 lines, ends on a question/threat → title card "THE DAY BEFORE" or "N DAYS EARLIER".
