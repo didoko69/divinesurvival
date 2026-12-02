@@ -9,3 +9,4 @@
 | s1e6 | 2026-11-29 | Zombie Outbreak: 30 Days To Catch The Last Boat Out \| S1E6 (Season Finale) | 6g90knfqjTs https://www.youtube.com/watch?v=6g90knfqjTs (8:27, Daniel's thumb "LAST BOAT / DAY 180") |
 | s2e1 | 2026-11-30 | Zombie Outbreak: 30 Days Trapped In A Ski Lodge \| S2E1 | 42H7C9GrBNo https://www.youtube.com/watch?v=42H7C9GrBNo (9:40, Daniel's thumb "DON'T THAW / DAY 30") |
 | s2e2 | 2026-12-01 | Zombie Outbreak: 30 Days Trapped In A Cable Car | ojdsnC2uFh8 https://www.youtube.com/watch?v=ojdsnC2uFh8 (8:44, Daniel's thumb "NO WAY DOWN / DAY 60"); Short WdUPE5HqqMg https://www.youtube.com/watch?v=WdUPE5HqqMg ("Someone Stopped The Lift On Purpose…", 51 s) |
+| s2e3 | 2026-12-02 | Zombie Outbreak: 30 Days Trapped At A Frozen Radio Station | EiQaDCXIGX0 https://www.youtube.com/watch?v=EiQaDCXIGX0 (9:11, Daniel's thumb "DON'T GO UP / DAY 90"); Short 5Z90hp3s1fU https://www.youtube.com/watch?v=5Z90hp3s1fU ("Heat Wakes Them… Ruth Rips Out The Plug #shorts", 49 s) |
