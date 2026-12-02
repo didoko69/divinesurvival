@@ -1,5 +1,5 @@
 # Locked upcoming episodes (Daniel makes these thumbnails himself in an external app)
-Each scheduled run: take the next row whose status is "planned". Use EXACTLY this title, and make sure the episode contains the
+Each scheduled run: take the next row whose status is "planned". If PLANS.md has a plan for that id, write the script from it. Use EXACTLY this title, and make sure the episode contains the
 thumbnail's beat (the scene + the words on the thumbnail must be true to the episode). If thumbs/<ep>.jpg (or .png) exists,
 that is Daniel's thumbnail: use it (resize to 1280x720 JPEG < 2 MB, no edits) instead of tools/pro_thumb.py. If it is missing, use pro_thumb.py.
 
