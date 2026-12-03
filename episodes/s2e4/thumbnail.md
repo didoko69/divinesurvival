@@ -1,0 +1,1 @@
+Daniel's own thumbnail thumbs/s2e4.jpg (BURIED / DAY 120), resized to 1280x720 JPEG, no edits. Beat in episode: day 120 cold open + climax — you with the lantern, grey hands breaking through the snow wall.
