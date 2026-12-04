@@ -1,0 +1,1 @@
+Daniel's own thumbnail thumbs/s2e5.jpg (DON'T WARM IT / DAY 21), resized to 1280x720 JPEG, no edits. Beat in episode: cold open + day 21 climax: night, train half-buried in the cutting, one lit window (YOU in the dining car), pale hands and red eyes on every other window. "Don't warm it" = rule one (no heat), broken when Tomás runs the generator.
