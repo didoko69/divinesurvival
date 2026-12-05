@@ -1,0 +1,1 @@
+Daniel's own thumbnail thumbs/s2e6.jpg (THEY'RE IN THE ICE / DAY 30), resized to 1280x720 JPEG, no edits. Beat in episode: cold open (0:00) and day 30 — blue ice cave, frozen infected climbers inside the ice walls, YOU with a headlamp beam on them.
