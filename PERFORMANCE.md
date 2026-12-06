@@ -44,3 +44,46 @@ Data (Nov 1–30): the Short = 144 views, 55% viewed, 3 subs (best). Standalone 
 New viewers come from search/Shorts/suggested and land on episode N without context → they leave → YouTube stops pushing the series.
 Changes: (1) STANDALONE episodes from now on (SERIES.md), no "| SxEy" in titles (UPCOMING rewritten, Daniel's thumbnails still fit);
 (2) a Short with EVERY episode (RUNBOOK 9b), replacing "1 per week"; (3) keep the search-phrase titles and the 30 s hook rule.
+
+## 2026-12-06 weekly review
+Sources: Zapier YouTube API (channels/videos, public stats at 2026-12-06 10:00 UTC), get_report video_top 2026-11-08→12-05, video_basic_stats 2025-12-06→2026-12-05, traffic sources 11-29→12-05 (Analytics lags 24–48 h: S2E5/S2E6 and their Shorts are mostly not in it yet). vidIQ matching_terms "frozen zombies" (5 credits; 15 left, renew 12-22).
+
+**Channel:** 2,815 views (+2,212 since 11-29, 4.7×), 10 subscribers (+4), 30 videos.
+**Monetization:** subs 10 / 1,000 (1.0%) · public watch hours last 365 d ≈ 13.6 h / 4,000 (0.34%) — 814 min, 1,518 views (Analytics), +9/−3 subs.
+**Traffic 11-29→12-05 (871 views):** Shorts feed 612 (70%) · suggested 120 (but 137 min = most long-form watch time) · subscriber/browse 69 · search 49 · other 21.
+
+| Video | Upload (UTC) | Public views | Views/day | Avg dur | Avg view % |
+|---|---|---|---|---|---|
+| Short: A Face In The Ice… And Its Finger Just Moved | 12-05 18:31 | **1,006** | ~1,550 | n/a yet | n/a |
+| Short: The Snow Wall Cracked… And A Hand Came Through | 12-03 | 344 | ~118 | 0:23 | 41.9% |
+| Short: Someone Stopped The Lift On Purpose… | 12-01 | 274 | ~56 | 0:32 | **63.3%** |
+| Short: The Heater Turned On… And The Whole Train Woke Up | 12-04 | 215 | ~130 | n/a yet | n/a |
+| Short: Heat Wakes Them… Ruth Rips Out The Plug | 12-02 | 32 | ~8 | 0:11 | 23.9% |
+| 30 Days Trapped In A Snowed-In Train | 12-04 18:31 | **145** | **~88** | n/a yet | n/a |
+| 30 Days Trapped In A Cable Car | 12-01 | 148 | ~30 | 1:10 | 13.4% |
+| 30 Days Trapped At A Frozen Radio Station | 12-02 | 99 | ~25 | 1:17 | 14.1% |
+| The Hospital Where It Started \| S1E5 | 11-28 | 52 | ~7 | 0:55 | 10.2% |
+| 30 Days Trapped In A Flooded Subway \| S1E4 | 11-27 | 40 | ~4.5 | 0:45 | 7.8% |
+| 30 Days Trapped In A Ski Lodge \| S2E1 | 11-30 | 6 | ~1 | 0:43 | 7.5% |
+| 30 Days To Catch The Last Boat Out \| S1E6 | 11-29 | 3 | ~0.4 | 1:16 | 15.2% |
+| **30 Days Buried Under An Avalanche** | 12-03 | **1** | 0.3 | 0:05 | 0.9% |
+| 30 Days Trapped In An Ice Cave | 12-05 18:31 | 1 (15 h old) | – | n/a | n/a |
+| Older: Airport 208, Bunker 30 (40.3%), Cruise 29, Supermarket 34, Ferry S1E3 still 0 | | | | | |
+
+**Best:** Short "A Face In The Ice… And Its Finger Just Moved" — 1,006 views in 16 h, more than the whole channel made in its first month. Why: one concrete frozen image + the tiny moment it comes alive, no names, readable without context. Best long video: Snowed-In Train — 145 views in 1.6 days (~88/day, 3× the next best). Standalone winter "30 Days Trapped In/At" titles (Cable Car, Radio Station, Train) are the only long videos getting real traffic.
+**Worst:** "30 Days Buried Under An Avalanche" — 1 view in 3 days even though its Short got 344. It is the only standalone winter title without "30 Days Trapped"; long views come mostly from suggested videos, which cluster on that phrase. Also the S1/"| S2E1" episodes have stalled (≤ 7/day). Short "Heat Wakes Them… Ruth Rips Out The Plug" (32 views, 0:11 avg) — character name + jargon a stranger can't parse.
+**Retention:** long videos still far below 35%, but the hook rule worked: avg duration rose from 0:27 (S1E2) to 1:10–1:17 (Cable Car, Radio). Viewers now leave ~1:15, where the rules/inventory/numbers setup begins → STORY.md minute-1–3 rule. Shorts: 42–63% when the title is a clear image.
+**Subs:** Shorts bring the views but few subs (+4 this week on ~2,000 Shorts views). The Short → long-video funnel is weak (Ice Cave Short 1,006 views, its long video 1). The Data API cannot set a Short's "Related video" link; Daniel can set it in YouTube Studio (1 min per Short).
+**vidIQ:** "zombies frozen" ≈ 10.4k searches/mo (competition 46); a rival title "zombie outbreak: 30 days frozen with 1000 zombies" ≈ 4.7k/mo — the frozen-zombie winter angle has search demand; keep Season 2's frozen-infected hook in titles/thumbnails.
+**Watch:** Ice Cave long video had 1 view after 15 h (Train had 145 at 1.6 d). Re-check next review; if it stays near 0, the 18:47 Lagos start time is not the cause (Train used the same slot).
+
+### Changes made this review
+- RUNBOOK.md step 6: keep the exact words "30 Days Trapped" in every long title (no verb swaps). Upcoming titles s2e7–s2e18 in UPCOMING.md already follow it → no title changes needed in SERIES.md/UPCOMING.md.
+- RUNBOOK.md 9b: Short title pattern "<concrete frozen image>… And <it moved>", no character names; first frame = that image.
+- STORY.md §1: minute-1–3 rule (first on-screen threat ≤ 1:30, ≤ 3 lines of numbers/rules in a row before 3:00, a new on-screen change every 60–90 s).
+- Needs Daniel: set "Related video" on each Short in Studio to its long video; decide Zapier plan before trial ends ~12-10; (still) retitle S1E3 ferry episode (0 views).
+
+### Apply next
+1. **Long titles: exactly "Zombie Outbreak: 30 Days Trapped In/At/On <place>".** Never another verb ("Buried Under" = 1 view). Keep the frozen-infected promise in the thumbnail text.
+2. **Fix minute 1–3.** First on-screen threat (an infected moves/wakes/is heard) by 1:30; no more than 3 lines in a row of numbers, inventory or rules before 3:00 — introduce each rule when it is needed or broken; a new visible change every 60–90 s. Goal: avg view duration past 2:00 (≈ 20%).
+3. **Shorts = one frozen image that moves.** Title "<concrete image>… And <it just moved/woke/came through> #shorts", no names; open on that frame; end with "Full story: 30 Days Trapped In <place> — on the channel" spoken + on screen so the Short feeds the long video.
