@@ -1,0 +1,1 @@
+Daniel's own thumbnail thumbs/s2e7.jpg (KNOCK TWICE / DAY 13), resized to 1280x720 JPEG, no edits. Beat in episode: cold open (0:12) and day 13 — you at the lit hut door, a grey hand flat on the frosted window, red eyes in the blizzard.
