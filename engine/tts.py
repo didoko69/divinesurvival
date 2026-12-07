@@ -2,7 +2,7 @@ import soundfile as sf, re, os
 from kokoro_onnx import Kokoro
 exec(open('shots.py').read())
 k=Kokoro('../tts/kokoro.onnx','../tts/voices.bin')
-V_={'nar':('am_michael',.95,'en-us'),'walt':('bm_george',.9,'en-gb'),'radio':('am_onyx',.95,'en-us'),'nora':('af_sarah',.95,'en-us'),'mia':('af_nicole',1.0,'en-us'),'pham':('bf_emma',.9,'en-gb'),'eli':('am_puck',1.1,'en-us'),'ruth':('af_heart',.95,'en-us'),'finn':('am_liam',1.0,'en-us'),'summit':('af_nova',.9,'en-us'),'ana':('af_bella',.95,'en-us'),'tomas':('am_echo',1.05,'en-us'),'bran':('bm_fable',.88,'en-gb'),'nina':('af_kore',1.0,'en-us')}
+V_={'nar':('am_michael',.95,'en-us'),'walt':('bm_george',.9,'en-gb'),'radio':('am_onyx',.95,'en-us'),'nora':('af_sarah',.95,'en-us'),'mia':('af_nicole',1.0,'en-us'),'pham':('bf_emma',.9,'en-gb'),'eli':('am_puck',1.1,'en-us'),'ruth':('af_heart',.95,'en-us'),'finn':('am_liam',1.0,'en-us'),'summit':('af_nova',.9,'en-us'),'ana':('af_bella',.95,'en-us'),'tomas':('am_echo',1.05,'en-us'),'bran':('bm_fable',.88,'en-gb'),'nina':('af_kore',1.0,'en-us'),'greta':('bf_isabella',.92,'en-gb'),'pip':('af_sky',1.05,'en-us')}
 def prep(t):
     return t.replace('’',"'").replace('‘',"'").replace('“','').replace('”','').replace('…','...').replace('J. U. M. P.','J... U... M... P.')
 os.makedirs('vo',exist_ok=True)
