@@ -116,6 +116,14 @@ def thump(at, g=.8):
     d = seg(.5); add(sfx, at, np.sin(2 * np.pi * 70 * d) * np.exp(-d * 14) + filt(noise(len(d)), None, 600) * np.exp(-d * 25) * .6, g)
 def clang(at, g=.4):
     d = seg(1.5); add(sfx, at, sum(np.sin(2 * np.pi * fr * d) * a for fr, a in [(523, 1), (1187, .6), (1931, .4), (2753, .25)]) * np.exp(-d * 4), g); thump(at, .4)
+def churchbell(at, g=.8, far=0, f=196.0):
+    d = seg(6.5); x = np.zeros(len(d), np.float32)
+    for r, amp, dec in [(.5, .55, .3), (1, .45, .55), (1.183, .5, .7), (1.506, .25, .9), (2, .6, .9), (2.514, .3, 1.4), (2.662, .2, 1.6), (3.011, .2, 2.0), (4.166, .1, 2.8)]:
+        x += (np.sin(2 * np.pi * f * r * d + r) * amp * np.exp(-d * dec)).astype(np.float32)
+    x += filt(noise(len(d)), 1500, 6000) * np.exp(-d * 60) * .35
+    k = int(.004 * sr); x[:k] *= np.linspace(0, 1, k)
+    if far: x = filt(x.astype(np.float32), None, 1400) * .55
+    add(sfx, at, reverb(x.astype(np.float32), 4.0 if far else 3.0, .6 if far else .45), g)
 def step(at, g=.25): nz(at, .12, 100, 900, g, 30)
 def chime(at): tone(at, 784, 1.2, .25, 3); tone(at + .45, 622, 1.4, .25, 3)
 def shutter(at, dur, g=.4):
@@ -475,6 +483,9 @@ for s0 in TL:
         k = a + .3
         while k < b:
             d = seg(.05); add(sfx, k, (filt(noise(len(d)), 1500, 6000) * np.exp(-d * 90)).astype(np.float32), .35); k += .19
+    if au.get('bell') or au.get('bellat'):  # church bell (s2e11): bell=N strikes every bellgap s, or bellat=[offsets]; bellfar = distant
+        offs = au.get('bellat') or [.3 + j * au.get('bellgap', 1.6) for j in range(int(au['bell']))]
+        for o in offs: churchbell(a + o, .9 * au.get('bellg', 1.0), au.get('bellfar', 0))
     if au.get('ring'):
         k = a + .2
         while k < b - .3:
