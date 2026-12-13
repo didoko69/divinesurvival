@@ -87,3 +87,46 @@ Sources: Zapier YouTube API (channels/videos, public stats at 2026-12-06 10:00 U
 1. **Long titles: exactly "Zombie Outbreak: 30 Days Trapped In/At/On <place>".** Never another verb ("Buried Under" = 1 view). Keep the frozen-infected promise in the thumbnail text.
 2. **Fix minute 1–3.** First on-screen threat (an infected moves/wakes/is heard) by 1:30; no more than 3 lines in a row of numbers, inventory or rules before 3:00 — introduce each rule when it is needed or broken; a new visible change every 60–90 s. Goal: avg view duration past 2:00 (≈ 20%).
 3. **Shorts = one frozen image that moves.** Title "<concrete image>… And <it just moved/woke/came through> #shorts", no names; open on that frame; end with "Full story: 30 Days Trapped In <place> — on the channel" spoken + on screen so the Short feeds the long video.
+
+## 2026-12-13 weekly review
+Sources: Zapier YouTube API (channels/videos public stats at 2026-12-13 ~11:00 UTC), YouTube Analytics video report 2026-11-15→12-12, daily report 11-29→12-12, 365-day totals 2025-12-13→2026-12-12, traffic sources 12-06→12-12 (Analytics data stops at 12-10, so the Ski Patrol Hut and Snowplow videos and their Shorts are mostly missing). vidIQ outliers "zombie apocalypse 30 days trapped" (5 credits; 15 left, renew 12-22).
+
+**Channel:** 4,568 views (+1,753 since 12-06), 15 subscribers (+5), 44 videos (+14).
+**Monetization:** subs 15 / 1,000 (1.5%) · public watch hours last 365 d ≈ 31.0 h / 4,000 (0.78%) — 1,861 min, 4,306 views, +17/−3 subs.
+**Analytics 12-06→12-10 (5 days):** 1,357 views, 573 min (9.6 h), +4 subs. Daily views are falling after the 12-05 Short spike: 1,142 → 372 → 248 → 357 → 249 → 131.
+**Traffic 12-06→12-10:** Shorts feed 828 (61%, but only 152 min) · subscribers 320 (new: subs now watch) · suggested 130 (205 min = most watch time) · search 37 · channel page 13.
+
+| Video | Upload (UTC) | Public views | Views/day | Avg dur | Avg view % | Subs |
+|---|---|---|---|---|---|---|
+| Short: A Frozen Wall Of Faces… And A Hand Shot Out | 12-12 | 93 | ~135 | n/a yet | n/a | – |
+| Short: Grey Hands On A Red Door… And It Just Got Warm | 12-11 | 65 | ~38 | n/a yet | n/a | – |
+| Short: A Rope Nobody Touched… And The Bell Just Rang | 12-10 | 45 | ~17 | 0:06 | **12.1%** | 0 |
+| Short: A Face In The Frost… And Its Eyes Just Opened | 12-09 | 210 | ~57 | 0:17 | 37.5% | 0 |
+| **Short: A Frozen Driver… And His Eyes Just Opened** | 12-08 | **284** | ~61 | 0:29 | **51.6%** | 0 |
+| Short: Faces Under The Ice… And Their Eyes Just Opened | 12-07 | 118 | ~21 | 0:15 | 30.8% | 0 |
+| Short: A Grey Hand On The Glass… And It Knocked Twice | 12-06 | 232 | ~35 | 0:18 | 37.4% | 1 |
+| 30 Days Trapped In A Snowplow | 12-12 18:31 | 53 | **~77** | n/a yet | n/a | – |
+| 30 Days Trapped In A Ski Patrol Hut | 12-11 | 86 | ~51 | n/a yet | n/a | – |
+| 30 Days Trapped In A Snowed-In Church | 12-10 | 30 | ~11 | 1:16 | 13.0% | 1 |
+| 30 Days Trapped In A Greenhouse | 12-09 | 100 | ~27 | 1:26 | 15.3% | 0 |
+| **30 Days Trapped On A Snowed-In Highway** | 12-08 | 71 | ~15 | **2:07** | **22.3%** | 1 |
+| 30 Days Trapped In A Frozen Lake Cabin | 12-07 | **24** | ~4 | **0:07** | **1.5%** | 0 |
+| 30 Days Trapped In A Mountain Hut | 12-06 | 68 | ~10 | 0:23 | 4.5% | 0 |
+| Older: Snowed-In Train 378 (2:06, 21.3%, +1 sub; still the top long video), Cable Car 161, Radio Station 104, Ice Cave 6 (dead), Avalanche 4, Face-In-The-Ice Short 999 (60.5%, +3 subs) | | | | | | |
+
+**Best:** long — Snowed-In Highway: the best retention of any new long video (2:07 avg, 22.3%, +1 sub). Why: line 1 is one countable image ("Three thousand cars. Every driver still in their seat."), and line 3 explains the world rule in plain words ("The drivers are infected. The cold keeps them frozen. Heat wakes them up."). Fastest starts: Snowplow ~77/day and Ski Patrol Hut ~51/day (now that the channel has subscribers, the first day is stronger). Short — "A Frozen Driver… And His Eyes Just Opened" (284 views, 51.6%).
+**Worst:** Frozen Lake Cabin (24 views, 0:07 avg) and Mountain Hut (0:23, 4.5%). Neither opener explains the frozen-infected rule. Lake Cabin opens on a grey hand under the ice, a child on a sled and "nine hundred meters" with no context; Hut opens on a knock code. Both places are also niche nature spots (like Ice Cave = 6). Short "The Bell Just Rang" held 12%: a rope is not a scary image.
+**Retention:** the minute-1–3 rule helped where it was followed (Highway/Train ≈ 2:06). The new failure is the first 20 s when the opener assumes context. Small samples (24–100 views), so this is a working rule, not a proof.
+**Shorts:** they still bring most views (61%) but few subs, and per-Short views fell from 1,006/344 to 45–284. The "…Eyes Just Opened" payoff was used 3 times in 4 days, so the feed is seeing the same Short again. Variety is needed for reach and for YouTube's repetitive-content rule.
+**vidIQ outliers (last 3 months, niche):** small channels break out with everyday places: "30 Days Trapped inside the Crane Cabin" 680K (2.1K-sub channel, 35×), "…on an Airplane" 156K (37×), "Stuck in a Supermarket: Day 1 to Day 30" 63K (196×), "…Inside a School" 40K, "…at a Gas Station" 11K (1,242×). Long "Day 1 to Day 200 (Full Movie)" compilations (1:41 h, 309K) also break out, which is a possible watch-hours lever later (needs Daniel's OK; must not count as reused/repetitive content).
+
+### Changes made this review
+- UPCOMING.md: queue reordered so School (s2e19), Supermarket (s2e22) and Gas Station (s2e24) are next (12-14 → 12-16 slots). Observatory and the rest move back 3 slots. Titles unchanged. Added a PLACE RULE. No Daniel thumbnails exist yet for s2e14+, so nothing breaks.
+- STORY.md §1: world-rule line by line 3 (≤ 0:20) + line 1 = one countable image.
+- RUNBOOK.md 9b: Short payoff verbs rotate (none reused within the last 7 Shorts); the moving thing is visible in the first 2 s.
+- Needs Daniel (still): set "Related video" on each Short in Studio; retitle S1E3 (ferry, 0 views). Zapier uploads still ran after the trial date (s2e13 posted 12-12).
+
+### Apply next
+1. **World rule by 0:20.** Cold open line 1 = one countable image; by line 3 say plainly "the dead freeze below −10, warmth wakes them" (or the episode's version). Goal: no long video under 1:00 avg.
+2. **Everyday places only.** "30 Days Trapped In <place a stranger pictures instantly>" (school, supermarket, gas station, hospital, train, highway). Niche nature spots (ice cave, lake cabin, mountain hut) go into the story, not the title.
+3. **Shorts: new payoff every time.** Never repeat a payoff verb from the last 7 Shorts; show the moving thing in the first 2 s; keep "<concrete image>… And <it moved>" and no names.
