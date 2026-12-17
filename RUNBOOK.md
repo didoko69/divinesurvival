@@ -4,7 +4,7 @@ Owner: Daniel. He does NOT review before posting — quality gate is you. If any
 
 1. Setup: repo cloned at /home/claude/divinesurvival. `cd` there, run `bash tools/setup.sh` and install the fonts: `mkdir -p /usr/share/fonts/truetype/google-fonts/ofl/anton && cp fonts/Anton-Regular.ttf /usr/share/fonts/truetype/google-fonts/ofl/anton/`.
 2. Decide the episode: FIRST check UPCOMING.md — if it has a "planned" row, that row decides the episode id, title and thumbnail beat (the episode must contain that beat). Otherwise: read SERIES.md (plan + status table), EPISODES.md (posted log), PERFORMANCE.md (latest learnings — apply them).
-   Next episode = first "planned" row. Episode id like s1e2.
+   Next episode = first "planned" row. Episode id like s1e2. RULE: planned rows that have Daniel's own thumbs/<ep>.jpg/.png ALWAYS come first — never insert new planned rows above them, and if one is out of order, take the first planned row WITH a thumbnail.
 3. Write the script following STORY.md (story studio — mandatory) and SERIES.md format rules, then do the STORY.md self-review and save episodes/<ep>/story_check.md (every score 8+, rewrite until it is). Then write `episodes/<ep>/shots.py` following ENGINE.md. Also `thumb.json` ({"line1","line2","glow"}) and
    `thumb_shots.json` (shot 0 = inset scene, shot 1 = main scene with the characters big; see episodes/s1e1). New locations → `ep.js`.
 4. Copy engine into work dir and run the mandatory frame check (ENGINE.md). Fix problems.
