@@ -130,3 +130,42 @@ Sources: Zapier YouTube API (channels/videos public stats at 2026-12-13 ~11:00 U
 1. **World rule by 0:20.** Cold open line 1 = one countable image; by line 3 say plainly "the dead freeze below −10, warmth wakes them" (or the episode's version). Goal: no long video under 1:00 avg.
 2. **Everyday places only.** "30 Days Trapped In <place a stranger pictures instantly>" (school, supermarket, gas station, hospital, train, highway). Niche nature spots (ice cave, lake cabin, mountain hut) go into the story, not the title.
 3. **Shorts: new payoff every time.** Never repeat a payoff verb from the last 7 Shorts; show the moving thing in the first 2 s; keep "<concrete image>… And <it moved>" and no names.
+
+## 2026-12-20 weekly review
+Sources: Zapier YouTube API (channel + public video stats at 2026-12-20 ~11:00 UTC), YouTube Analytics video report 2026-11-22→12-19, daily report 12-06→12-19 (channel data stops at 12-15; per-video data reaches ~12-17, so Ski Resort Hotel, Ice Hotel and their Shorts have public counts only), 365-day totals 2025-12-20→2026-12-19, traffic sources 12-13→12-19. vidIQ skipped: 1 credit left (renews 12-22).
+
+**Channel:** 5,610 views (+1,042 since 12-13), 17 subscribers (+2), 54 videos (+10: 5 long + 5 Shorts; no upload on 12-13 or 12-15).
+**Monetization:** subs 17 / 1,000 (1.7%) · public watch hours last 365 d ≈ 42.3 h / 4,000 (1.06%) — 2,539 min, 5,284 views, +20/−4 subs.
+**Daily views keep falling:** 250 (12-12) → 113 → 94 → 70 (12-15). The 12-05 Short spike has fully worn off; this week's Shorts did not replace it.
+**Traffic 12-13→12-15:** browse features/home 280 views (234 min — now the biggest source; API id "SUBSCRIBER" = browse features, last review called it "subscribers") · Shorts feed 139 (14 min, was 828 the week before) · suggested 97 (128 min) · search 16 · other 17.
+
+| Video | Upload (UTC) | Public views | Views/day | Avg dur | Avg view % | Subs |
+|---|---|---|---|---|---|---|
+| Short: A Sleeper In The Ice… And It Started Breathing | 12-19 18:42 | **195** | **~287** | n/a yet | n/a | – |
+| Short: A Frozen Man At Door 12… And It Swung Open | 12-18 | 20 | ~12 | n/a yet | n/a | – |
+| Short: A Face In The Telescope… And It Was Behind You | 12-17 | 24 | ~9 | 0:19 | 38.6% | 0 |
+| Short: A Man In The Freezer… And It Grabbed Your Scarf | 12-16 20:15 | 47 | ~13 | 0:19 | 34.4% | 0 |
+| Short: A Frozen Teacher Woke Up… And Shushed Her Girl | 12-14 | 50 | ~9 | 0:18 | 36.8% | 0 |
+| 30 Days Trapped In An Ice Hotel | 12-19 18:42 | 55 | **~81** | n/a yet | n/a | – |
+| 30 Days Trapped In A Ski Resort Hotel | 12-18 | 27 | ~16 | n/a yet | n/a | – |
+| 30 Days Trapped In A Mountain Observatory | 12-17 | 156 | ~58 | 1:07 | 12.9% | 0 |
+| 30 Days Trapped In A Frozen Supermarket | 12-16 20:15 | 32 | ~9 | 1:15 | 15.1% (11 views) | 0 |
+| **30 Days Trapped In A Snowed-In School** | 12-14 | **207** | ~36 | **2:42** | **29.9%** | **1** |
+| Older (lifetime): Train 380 (2:07, 21.4%), Ski Patrol Hut 170 (1:32, 16.7%), Cable Car 168, Radio 113, Greenhouse 100, Snowplow 81 (0:57, 9.8%), Highway 76 (1:41, 17.7%), Church 32; Shorts: Face In The Ice 999 (60.4%, +3 subs), Snow Wall 346, Driver 284 | | | | | | |
+
+**Best:** long — Snowed-In School: 207 views and the best retention the channel has ever had (2:42 avg, 29.9%, +1 sub). Why: an everyday place (PLACE RULE confirmed) and a personal stake from second one — a child about to cough among thawing teachers, and the frozen teacher turns out to be her mother. Observatory had a hook just as fast but an abstract threat (a face in a lens) and held only 1:07. Short — "A Sleeper In The Ice… And It Started Breathing": 195 views in 16 h, the best Short start since 12-05.
+**Worst:** Frozen Supermarket (32 views, ~9/day) despite being an everyday place: posted 2 h later than usual (20:15 UTC), a pro_thumb with "DAY 660" on a "30 Days" title, and no upload the day before. Ski Resort Hotel 27 views in 1.7 days. Shorts with an object or camera-trick payoff died: Door Swung Open 20, It Was Behind You 24, Grabbed Your Scarf 47, Shushed Her Girl 50.
+**Shorts pattern (all 21 Shorts so far):** a frozen BODY coming alive wins (Finger Moved 999, Hand Came Through 346, Driver's Eyes 284, Knocked Twice 232, Frost Eyes 210, Started Breathing 195); objects, "you" and numbers lose (Bell Rang 45, Door 12 20, Behind You 24, Scarf 47).
+**Thumbnails:** pro_thumbs with DAY 360/660 (Ski Patrol, Supermarket) got 9–20/day; School's pro_thumb "DAY 20" got 36/day. Small sample, but a DAY above 30 also contradicts the title — fixed for accuracy anyway.
+
+### Changes made this review
+- STORY.md §1: personal-stake rule — by 1:00 one vulnerable person you protect + one frozen infected who is someone to them, stated in the cold open, not saved for the midpoint.
+- UPCOMING.md: Daniel's thumbnail rows (Dam, Tunnel, Mine) stay first; after them the everyday places move up (Gas Station, Hospital, Cinema, Library, Post Office), then Ship, Bunker, Waterfall, Monastery, Ski Jump, Weather Station. All pro_thumb DAY stamps changed from 630–960 to real days ≤ 30. Titles unchanged (they already follow "30 Days Trapped In <place>"), so no title changes in SERIES.md.
+- THUMBNAILS.md 5b: DAY N must be ≤ 30.
+- RUNBOOK.md 9b: Short payoff must be a body coming alive; no "you/your" or numbers in Short titles.
+- Needs Daniel (still): set "Related video" on each Short in Studio; retitle S1E3 (ferry). Uploads were skipped on 12-13 and 12-15 — check whether those runs failed.
+
+### Apply next
+1. **Personal stake by 1:00.** One vulnerable person you protect + one frozen infected who is someone to them, said in the cold open (School model: 2:42 avg). Goal: every long video ≥ 2:00 avg.
+2. **Everyday place + honest DAY stamp.** After Daniel's Dam/Tunnel/Mine, run Gas Station → Hospital → Cinema → Library → Post Office; thumbnail DAY ≤ 30 = the climax day; keep the usual 18:30–18:45 UTC upload slot.
+3. **Shorts payoff = a frozen body moving.** "<frozen person in a place>… And <it started breathing / its eyes opened / its hand moved>". No objects, no "you", no numbers.

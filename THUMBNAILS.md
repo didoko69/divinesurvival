@@ -15,6 +15,7 @@ Recipe (what makes it look pro):
 4. glows: small red glowing eyes on a threat, or a light source.
 5. text: 2 lines max. Line 1 = 1–3 words / a big number, Anton 240–300px, yellow→orange gradient (#fff200 → #ffa400), extrude 14–16, tilt -3/-4°.
    Line 2 = 1–2 words, 130–150px, white on a red block (box "#e0201a"). Never repeat the title. Put text on the side opposite the character.
+5b. (2026-12-20) A "DAY N" line must be a real day inside the episode's 30 days (N ≤ 30, normally the climax day shown on the thumbnail). Never DAY 360/660-style numbers: they contradict the "30 Days" title.
 6. Keep the bottom-right corner (YouTube timestamp) free of text and faces. Optional red arrow/circle on the key detail.
 7. CHECK: open out/<ep>/thumbnail.jpg and work/<ep>/thumb_320.jpg. At 320x180 the face, threat and text must still read instantly.
    If anything is cut off, overlapping or muddy (too dark), adjust and re-run. Save design notes in episodes/<ep>/thumbnail.md.
