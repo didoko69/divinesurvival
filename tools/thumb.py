@@ -2,6 +2,20 @@
 import json, sys, subprocess, os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 ep = sys.argv[1]; W = f'work/{ep}'; E = f'episodes/{ep}'
+# Daniel's own thumbnail (thumbs/<ep>.jpg|png): resize to 1280x720 JPEG < 2 MB, no edits, and stop.
+for _ext in ('jpg', 'png'):
+    _p = f'thumbs/{ep}.{_ext}'
+    if os.path.exists(_p):
+        os.makedirs(f'out/{ep}', exist_ok=True); os.makedirs(W, exist_ok=True)
+        _im = Image.open(_p).convert('RGB').resize((1280, 720), Image.LANCZOS)
+
+        _q = 92
+        while True:
+            _im.save(f'out/{ep}/thumbnail.jpg', quality=_q)
+            if os.path.getsize(f'out/{ep}/thumbnail.jpg') < 1.9e6 or _q < 60: break
+            _q -= 6
+        _im.resize((320, 180), Image.LANCZOS).save(f'{W}/thumb_320.jpg', quality=90)
+        print("thumb ok (Daniel's own)"); sys.exit(0)
 # v2 layout (thumb.json has "v": 2): shot 0 = background + threat, shot 1 = hero on ENV.tgreen (chroma key, same camera).
 #   Hero is keyed out, given a light rim/glow and pasted over a darkened, desaturated background with a dark foreground fade
 #   (keeps the bottom-right timestamp corner empty). Optional glowing "eyes", red "arrow"/"circle", and 1-2 text lines (Anton).
