@@ -12,7 +12,7 @@ Data: almost every view comes from search, Shorts and suggested videos — i.e. 
 - The ending still has a twist + a hook, but the main story is RESOLVED. Max 1 light easter egg tying to the shared world.
 - Season 2 "Winter" setting (frozen infected) = a shared world for the next stories, not a chain: each mountain story stands alone.
 
-## Format rules (every episode)
+## Format rules (OLD — superseded by the NEW DIRECTION block at the top of STORY.md: no supply counters/day stamps/rule lists, 5–8 min)
 - Second person, present tense ("You're lying flat on the roof…"). Short, punchy sentences. Calm, serious narrator.
 - COLD OPEN in the middle of the danger at the episode's last day, 6–12 lines, ends on a question/threat → title card "THE DAY BEFORE" or "N DAYS EARLIER".
 - Survival problems framed "First problem: water." / "Second problem: food." / "Third problem: them." with REAL numbers
