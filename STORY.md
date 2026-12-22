@@ -1,24 +1,13 @@
-# NEW DIRECTION (Daniel, 2026-12-22) — read first, overrides anything below that conflicts
-Viewers complained every video feels the same ("this much food left, this much water left"). From now on:
-- BANNED as a repeating device: supply/inventory counters, "First problem: water / Second problem: food", "DAY N" stamps every few minutes, rules lists. Use a number only when that specific story needs it, at most once.
-- Every episode is a DIFFERENT KIND of story. Rotate premise types and never use the same type two episodes in a row:
-  1. VERSUS: "1,000,000 Zombies vs The Laziest Man Alive" — a hero with one funny/special trait faces an absurd number.
-  2. COULD YOU SURVIVE: "Could You Survive 1 Night Locked In A Mall Of Sleeping Zombies?"
-  3. THE ONLY ONE: "The Only Man Zombies Can't See" / "The Only Kid Immune".
-  4. I PRETENDED / UNDERCOVER: "I Pretended To Be A Zombie For 24 Hours".
-  5. COUNTDOWN ESCAPE: "The Last Train Out Leaves In 60 Minutes".
-  6. MYSTERY: "Why Do The Zombies Stop At This One House?"
-  (For planned UPCOMING rows that already have Daniel's thumbnail, keep the title and thumbnail beat, but write the story in this new style.)
-- HOOK (0:00–0:15): open on the strangest, most suspicious image of the whole video and one line that makes people need the answer
-  ("Two million zombies are outside his office. He hasn't noticed."). Say the premise plainly by line 2. No setup, no weather.
-- STRUCTURE: a chain of 6–10 set pieces, each 30–60 s, each bigger or weirder than the last (escape → twist → new place → reversal).
-  Every set piece changes the location or the camera angle. Plant a mystery in the first minute and only pay it off in the last minute.
-- TONE: suspense + humour + one moment of heart. Clever, surprising choices — never "we counted the cans".
-- ENDING: payoff of the hook mystery + a final twist image + a comment question ("Would you have opened the door?").
-- LENGTH: 5–8 minutes (≈ 700–1,000 words). Shorter and tighter beats longer and repetitive.
-- NARRATION: short present-tense lines, word-by-word captions. Third person ("He takes his coffee...") is allowed and preferred for VERSUS / THE ONLY ONE premises; second person for COULD YOU SURVIVE.
-- FRESHNESS CHECK (add to story_check.md): list the last 5 episodes' premise types, locations and main twist from EPISODES.md and prove this one is different in all three.
-- Steal structure (never content) from what works in the niche: check 1–2 current top videos of @OneLuckyBloke / @BeanieSurvives titles with vidIQ when credits allow, and note which idea you adapted.
+# NICHE LESSONS (Daniel, 2026-12-22) — keep our proven script style below; apply these adjustments
+Daniel: the current script style works and people engage — keep it (second person, cold open, survival logic, open loops, cliffhanger, 7–10 min).
+Adjust only this, from the best videos in our niche (views checked 2026-12-22):
+- Nobody Gets In "Zombie Outbreak: 30 Days Locked Inside a Supermarket" 5.2M; "Stay in Your Room, Room 214" 3.0M; "My Dead Boss Still Clocks In Every Night" 763k; "I'm the Principal Now, and the Bell Must Stay On" 823k.
+- Beanie Survives "30 Days Trapped On The 30th Floor" 3.1M; "Eating Birds On A Rooftop" 1.2M. Melvin Wont Die "Zombie Outbreak Starts In 6 Days And Only YOU Know" 811k. IfYou Films "What If YOU Were Patient Zero?" 2.9M (23 min).
+1. VARY THE SURVIVAL DETAIL: don't repeat the same "this much food / this much water left" lines every episode. Show supplies at most once, and make each episode's survival problem something specific and unusual to THAT place (eating birds on a roof, melting snow with a car battery, the bell that must stay on). The audience should learn a new trick each time.
+2. ONE PERSONAL RELATIONSHIP drives the story: a dead boss who still clocks in, a mother in detention, a frozen teacher. (Matches our own best: Snowed-In School.)
+3. A STRANGE HOUSE RULE as the hook: "Stay in your room", "The bell must stay on", "Three blinks means goodnight". State it in the cold open; break it at the climax.
+4. TITLES: alternate "Zombie Outbreak: 30 Days Trapped In <place>" with personal hook titles in the Nobody Gets In style ("My Frozen Teacher Still Rings The Bell"). Planned UPCOMING titles with Daniel's thumbnails stay as they are.
+5. Now and then a premise twist: "Only YOU know it starts in 6 days", "What if YOU were patient zero".
 
 # Story studio — how every Divine survival script is written (MANDATORY)
 
