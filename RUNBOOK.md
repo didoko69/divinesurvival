@@ -1,5 +1,7 @@
 # Automated episode run (scheduled task reads this)
 
+**SINCE 2026-12-23 EVERY EPISODE USES THE 3D TOON ENGINE (Daniel's chosen look): read engine3d/README.md. Write episodes/<ep>/shots.py in the 3D schema (episodes/s2e24 is the working example), add new sets to engine3d/kit.py for new places, check stills with `python3 comp3d.py --still ...` in work/<ep>/, build with `bash tools/make3d.sh <ep>` (needs `pip install --break-system-packages bpy`). Ignore the 2D ENGINE.md / make.sh / thumb_shots steps below. Thumbnail without Daniel's own image: a striking 3D frame from work/<ep>/bg + 2 short lines of Anton text (see how s2e24's was made: big yellow line top, white DAY N bottom-right).**
+
 Owner: Daniel. He does NOT review before posting — quality gate is you. If anything fails, do not upload; email him what failed.
 
 1. Setup: repo cloned at /home/claude/divinesurvival. `cd` there, run `bash tools/setup.sh` and install the fonts: `mkdir -p /usr/share/fonts/truetype/google-fonts/ofl/anton && cp fonts/Anton-Regular.ttf /usr/share/fonts/truetype/google-fonts/ofl/anton/`.
