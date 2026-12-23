@@ -1,0 +1,1 @@
+Thumbnail: Daniel's own image thumbs/s2e21.jpg ("THE WARD IS WARM / DAY 18"), 1280x720 JPEG (293 KB), used unedited as out/s2e21/thumbnail.jpg. Cold open of the episode is that exact scene (Day 18, six dead sit up, bed four lit under the lamp).
