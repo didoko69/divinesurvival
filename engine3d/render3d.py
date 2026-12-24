@@ -18,6 +18,9 @@ for i, s in enumerate(TL):
         continue
     k = key_of(s)
     shotmap[i] = f'bg/{k}.png'
+    sh = os.environ.get('SHARD')
+    if sh and int(k, 16) % int(sh.split('/')[1]) != int(sh.split('/')[0]):
+        continue
     if not os.path.exists(f'bg/{k}.png'):
         jobs.setdefault((s['set'], s.get('mood') or ''), {})[k] = s
 json.dump(shotmap, open('shotmap.json', 'w'))
@@ -79,6 +82,6 @@ for (setname, mood), shots in jobs.items():
         L.render(os.path.abspath(f'bg/{k}.png'))
         print(f'{setname} {k} {time.time() - t:.0f}s', flush=True)
         for o in list(bpy.data.objects):
-            if o.name not in base:
+            if o.name not in base and not o.get('tpl'):
                 bpy.data.objects.remove(o, do_unlink=True)
 print('rendered', todo, 'in', round(time.time() - t0), 's')

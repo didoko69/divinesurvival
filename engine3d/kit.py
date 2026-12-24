@@ -68,7 +68,7 @@ POSES = {
 def _norm(v):
     v = Vector(v); return v / max(v.length, 1e-6)
 
-def person(loc, rotz=0.0, kind='you', pose='stand', expr='calm', s=1.0, seed=0, look=0.0):
+def _person_raw(loc, rotz=0.0, kind='you', pose='stand', expr='calm', s=1.0, seed=0, look=0.0):
     """kind: you | walt | zombie | woman | kid | man. rotz: facing angle (0 = facing -Y, toward a camera at -Y)."""
     random.seed(seed if kind == 'zombie' else {'you': 1, 'walt': 2, 'woman': 3, 'kid': 4, 'man': 5}.get(kind, 6))
     P = POSES[pose]
@@ -151,6 +151,30 @@ def person(loc, rotz=0.0, kind='you', pose='stand', expr='calm', s=1.0, seed=0, 
     else:
         hair = (0.1, 0.08, 0.08) if kind == 'man' else (0.45, 0.26, 0.1)
         L.sphere(0.43 * s, hc + Vector((0, 0.05 * s, 0.13 * s)), tm('hair%s' % str(hair), hair), parent=root, scale=(1, 1, 0.55))
+    return root
+
+_TPL = {}
+def person(loc, rotz=0.0, kind='you', pose='stand', expr='calm', s=1.0, seed=0, look=0.0):
+    """cached clone of _person_raw: the first build of a (kind,pose,expr,seed) is the template, later ones are fast copies."""
+    sd = (seed % 6) if kind == 'zombie' else 0
+    key = (kind, pose, expr, s, sd, look)
+    t = _TPL.get(key)
+    try:
+        ok = t is not None and t.name in bpy.data.objects
+    except ReferenceError:
+        ok = False
+    if not ok:
+        t = _person_raw((0, 0, -500), 0.0, kind, pose, expr, s, seed, look)
+        t['tpl'] = True
+        for c in t.children_recursive: c['tpl'] = True; c.hide_render = True
+        t.hide_render = True
+        _TPL[key] = t
+    root = L.empty(kind, loc, rotz)
+    for c in t.children:
+        c2 = c.copy(); c2.hide_render = False
+        if 'tpl' in c2: del c2['tpl']
+        bpy.context.scene.collection.objects.link(c2)
+        c2.parent = root
     return root
 
 # ---------------------------------------------------------------- lights / sky
@@ -473,3 +497,266 @@ CAMS = {
     'hosp_helo': {'helo': ((-6, -8, 22), (12, 8, 26), 28), 'roof': ((2, 8, 23), (14, 22, 20.5), 30), 'lift': ((-10, -30, 34), (8, 16, 22), 28), 'up': ((10, 14, 21), (12, 5, 26), 26)},
     'street': {'wide': ((-7.2, -8, 1.3), (-3, 20, 2.5), 24)},
 }
+
+
+# ================================================================ CINEMA (S2E26)
+def beam_mat(color=(1.0, 0.95, 0.8), strength=2.0, alpha=0.10):
+    m = bpy.data.materials.new('beam'); m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*color, 1); em.inputs['Strength'].default_value = strength
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mix = nt.nodes.new('ShaderNodeMixShader'); mix.inputs['Fac'].default_value = alpha
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(tr.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], out.inputs[0])
+    return m
+
+def _no_lines(objs):
+    """keep Freestyle outlines off helper objects (the light beam)."""
+    vl = bpy.context.view_layer
+    coll = bpy.data.collections.new('nolines'); bpy.context.scene.collection.children.link(coll)
+    for o in objs:
+        for c in list(o.users_collection): c.objects.unlink(o)
+        coll.objects.link(o)
+        try:
+            o.visible_shadow = False
+        except Exception:
+            pass
+    ls = vl.freestyle_settings.linesets[0]
+    ls.select_by_collection = True; ls.collection = coll
+    try:
+        ls.collection_negation = 'EXCLUSIVE'
+    except Exception:
+        pass
+
+def beam(a, b, r0=0.06, wx=7.0, wz=3.0, alpha=0.10):
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=r0, radius2=1.0, depth=d.length, location=(a + b) / 2)
+    o = bpy.context.active_object
+    o.data.materials.append(beam_mat(alpha=alpha))
+    # square-ish pyramid: stretch to the screen size
+    o.scale = (wx, wz, 1)
+    q = d.to_track_quat('Z', 'Y')
+    # rotate so local x stays horizontal
+    o.rotation_euler = q.to_euler()
+    o.rotation_euler.rotate_axis('Z', math.radians(45))
+    return o
+
+ROWS = 10
+def row_y(r): return 22 - 1.3 * r
+def row_z(r): return 0.28 * r
+SEATX = [-8, -7, -6, -5, -4, -3, 3, 4, 5, 6, 7, 8]
+
+@register('cin_aud')
+def cin_aud(mood='night'):
+    film = mood == 'film'
+    light('night')
+    carpet = tm('acarpet', (0.34, 0.09, 0.11))
+    for r in range(ROWS):
+        L.box((19.6, 1.3, row_z(r) + 0.1), (0, row_y(r), (row_z(r) + 0.1) / 2 - 0.05), carpet)
+    L.box((19.6, 12, 0.1), (0, 28.5, -0.05), carpet)
+    wall = tm('awall', (0.36, 0.13, 0.17))
+    L.box((0.4, 24, 8.5), (-10, 20, 4.2), wall); L.box((0.4, 24, 8.5), (10, 20, 4.2), wall)
+    L.box((20.4, 0.4, 9), (0, 31.3, 4.4), tm('afront', (0.1, 0.08, 0.1)))
+    L.box((20.4, 24, 0.3), (0, 20, 7.8), tm('aceil', (0.2, 0.14, 0.18)))
+    # back wall with a projection window (x -0.7..0.7, z 4.3..5.5)
+    bw = tm('abw', (0.3, 0.12, 0.16))
+    L.box((9.3, 0.4, 9), (-5.35, 9.0, 4.4), bw); L.box((9.3, 0.4, 9), (5.35, 9.0, 4.4), bw)
+    L.box((1.4, 0.4, 4.3), (0, 9.0, 2.15), bw); L.box((1.4, 0.4, 3.2), (0, 9.0, 7.4), bw)
+    L.box((1.4, 0.3, 1.2), (0, 9.35, 4.9), tm('bwin', (1, 0.9, 0.6), emit=(1, 0.85, 0.5), estr=(3.0 if film else 0.12)))
+    # screen
+    L.box((15, 0.3, 6.6), (0, 30.9, 3.7), tm('sframe', (0.04, 0.04, 0.05)))
+    L.box((14, 0.15, 6.0), (0, 30.65, 3.7), tm('screen', (0.92, 0.93, 1.0), emit=(0.9, 0.92, 1.0), estr=(3.2 if film else 0.12)))
+    if film:  # black-and-white train on the screen
+        dk = tm('film', (0.06, 0.06, 0.07), emit=(0.05, 0.05, 0.06), estr=1.0)
+        L.box((5.5, 0.05, 1.6), (-1.0, 30.55, 2.2), dk); L.box((1.8, 0.05, 2.4), (-3.2, 30.55, 2.6), dk)
+        L.cyl(0.35, 0.05, (0.4, 30.55, 3.2), dk, rot=(math.pi / 2, 0, 0)); L.box((3, 0.05, 0.2), (1, 30.55, 1.2), dk)
+        for wx in (-3.2, -1.8, -0.4, 1.0):
+            L.cyl(0.45, 0.05, (wx, 30.55, 1.4), dk, rot=(math.pi / 2, 0, 0))
+        L.box((14, 0.05, 0.3), (0, 30.55, 0.95), dk)
+    red = tm('curtain', (0.55, 0.06, 0.08))
+    L.box((2.2, 0.5, 7.5), (-8.9, 30.2, 3.8), red); L.box((2.2, 0.5, 7.5), (8.9, 30.2, 3.8), red)
+    # seats
+    seatc = tm('seat', (0.62, 0.08, 0.1)); seatd = tm('seatd', (0.42, 0.05, 0.08))
+    for r in range(ROWS):
+        for x in SEATX:
+            L.box((0.8, 0.7, 0.45), (x, row_y(r) - 0.02, row_z(r) + 0.22), seatc)
+            L.box((0.8, 0.14, 0.95), (x, row_y(r) - 0.4, row_z(r) + 0.7), seatd)
+        L.box((0.12, 0.1, 0.05), (-2.05, row_y(r) - 0.3, row_z(r) + 0.05), tm('aisle', (1, 0.7, 0.2), emit=(1, 0.65, 0.2), estr=(1.2 if mood != 'lit' else 0.4)))
+        L.box((0.12, 0.1, 0.05), (2.05, row_y(r) - 0.3, row_z(r) + 0.05), tm('aisle', (1, 0.7, 0.2), emit=(1, 0.65, 0.2), estr=(1.2 if mood != 'lit' else 0.4)))
+    # exit signs + fire exits on the left wall
+    exs = tm('exit', (0.2, 1, 0.3), emit=(0.2, 1, 0.3), estr=2.0)
+    L.box((1.0, 0.1, 0.3), (-9.5, 17.5, 3.6 if False else 3.9), exs, rot=(0, 0, 0)); L.box((0.1, 1.0, 0.3), (-9.75, 16.5, 3.3), exs)
+    L.box((1.0, 0.1, 0.3), (0, 9.2, 6.4), exs)
+    door_c = tm('fdoor', (0.3, 0.32, 0.36))
+    if mood == 'open':
+        L.box((0.15, 2.4, 2.6), (-8.2, 14.4, 1.4 + 0.1), door_c, rot=(0, 0, math.radians(75)))
+        L.box((0.15, 2.4, 2.6), (-8.4, 18.9, 1.4 + 0.1), door_c, rot=(0, 0, math.radians(-75)))
+        L.plane((3, 7), (-10.1, 16.6, 1.5), tm('glare', (0.85, 0.92, 1), emit=(0.85, 0.92, 1), estr=3.0), rot=(0, math.pi / 2, 0))
+        L.box((3, 6, 0.4), (-9.0, 16.6, 0.2), tm('snowin', (0.93, 0.95, 0.98)))
+    else:
+        L.box((0.15, 2.4, 2.6), (-9.78, 16.6, 1.4 + 0.1), door_c)
+    # lights
+    if mood == 'lit':
+        area((0, 18, 7.6), (0, 0, 0), 9000, 16, (1, 0.9, 0.7))
+    elif film:
+        area((0, 29.3, 4.2), (-math.pi / 2 + 0.2, 0, 0), 2000, 12, (0.85, 0.9, 1.0))
+        area((0, 16, 7.6), (0, 0, 0), 500, 16, (0.55, 0.62, 1.0))
+        o = beam((0, 9.4, 4.9), (0, 30.4, 3.7), wx=5.5, wz=2.6, alpha=0.045)
+        _no_lines([o])
+    elif mood == 'open':
+        area((0, 16, 7.6), (0, 0, 0), 2600, 16, (0.6, 0.7, 1.0))
+        area((-9.4, 16.6, 2.5), (0, math.pi / 2, 0), 6000, 5, (0.8, 0.9, 1.0))
+    else:
+        area((0, 18, 7.6), (0, 0, 0), 2600, 16, (0.5, 0.58, 1.0))
+        area((0, 29, 4.0), (-math.pi / 2 + 0.2, 0, 0), 500, 12, (0.6, 0.7, 1.0))
+
+@register('cin_booth')
+def cin_booth(mood='night'):
+    film = mood == 'film'
+    light('night')
+    wall = tm('bwall', (0.28, 0.32, 0.3))
+    L.box((7, 7, 0.1), (0, 3, -0.05), tm('bfloor', (0.18, 0.16, 0.16)))
+    L.box((0.2, 7, 3.2), (-3.4, 3, 1.6), wall); L.box((0.2, 7, 3.2), (3.4, 3, 1.6), wall)
+    L.box((7, 0.2, 3.2), (0, -0.4, 1.6), wall)
+    L.box((7, 7, 0.2), (0, 3, 3.2), tm('bceil', (0.22, 0.24, 0.24)))
+    pw = tm('bpw', (0.3, 0.33, 0.32))
+    L.box((2.95, 0.2, 3.2), (-1.95, 6.4, 1.6), pw); L.box((2.95, 0.2, 3.2), (1.95, 6.4, 1.6), pw)
+    L.box((1.0, 0.2, 1.2), (0, 6.4, 2.6), pw); L.box((1.0, 0.2, 0.9), (0, 6.4, 0.45), pw)
+    L.box((1.2, 0.08, 0.9), (0, 7.5, 1.6), tm('port', (0.9, 0.93, 1), emit=(0.9, 0.93, 1), estr=(3.0 if film else 0.3)))
+    # projector
+    metal = tm('proj', (0.25, 0.28, 0.3)); dm = tm('projd', (0.12, 0.13, 0.15))
+    L.box((1.2, 1.6, 0.9), (0, 3.4, 0.45), dm)
+    L.box((1.0, 1.9, 0.8), (0, 3.4, 1.35), metal)
+    L.box((0.9, 1.0, 1.0), (0, 2.1, 1.4), tm('lamphouse', (0.2, 0.22, 0.25)))
+    L.box((0.5, 0.06, 0.5), (0, 1.57, 1.4), tm('lampglow', (1, 0.9, 0.6), emit=(1, 0.85, 0.5), estr=(4.0 if film else 0.0)))
+    L.cyl(0.2, 1.4, (0, 5.0, 1.45), metal, rot=(math.pi / 2, 0, 0))
+    L.cyl(0.24, 0.12, (0, 5.7, 1.45), tm('lens', (0.7, 0.85, 1), emit=(0.8, 0.9, 1), estr=(2.0 if film else 0.2)), rot=(math.pi / 2, 0, 0))
+    reel = tm('reel', (0.6, 0.62, 0.65))
+    L.cyl(0.62, 0.1, (0, 3.0, 2.25), reel, rot=(0, math.pi / 2, 0)); L.cyl(0.62, 0.1, (0, 4.0, 2.25), reel, rot=(0, math.pi / 2, 0))
+    L.cyl(0.12, 0.2, (0, 3.0, 2.25), tm('hub', (0.1, 0.1, 0.1)), rot=(0, math.pi / 2, 0)); L.cyl(0.12, 0.2, (0, 4.0, 2.25), tm('hub', (0.1, 0.1, 0.1)), rot=(0, math.pi / 2, 0))
+    # chair + shelves of film cans + door
+    L.box((0.7, 0.7, 0.5), (-1.9, 2.0, 0.25), tm('chair', (0.5, 0.3, 0.15))); L.box((0.7, 0.1, 0.9), (-1.9, 1.65, 0.95), tm('chair', (0.5, 0.3, 0.15)))
+    can = tm('can', (0.55, 0.55, 0.58))
+    for i in range(5):
+        for j in range(3):
+            L.cyl(0.3, 0.12, (-3.1, 1.2 + i * 0.9, 0.4 + j * 0.7), can, rot=(0, math.pi / 2, 0))
+    L.box((1.0, 0.1, 2.1), (2.0, -0.25, 1.05), tm('bdoor', (0.45, 0.28, 0.16)))
+    if film:
+        lamp((0, 2.9, 2.6), 220, (1, 0.88, 0.6), 0.6)
+        area((0, 3, 3.0), (0, 0, 0), 150, 5, (1, 0.9, 0.7))
+    else:
+        area((0, 3, 3.0), (0, 0, 0), 260, 5, (0.55, 0.65, 1.0))
+        lamp((2.6, 0.8, 2.2), 60, (1, 0.9, 0.8), 0.5)
+
+@register('cin_lobby')
+def cin_lobby(mood='night'):
+    light('night')
+    L.box((19, 21, 0.1), (0, 0, -0.05), tm('lfloor', (0.38, 0.08, 0.11)))
+    L.box((3, 21, 0.02), (0, 0, 0.02), tm('lrun', (0.55, 0.38, 0.12)))
+    wall = tm('lwall', (0.3, 0.12, 0.17))
+    L.box((0.3, 21, 4.2), (-9.5, 0, 2.1), wall); L.box((0.3, 21, 4.2), (9.5, 0, 2.1), wall)
+    L.box((19, 0.3, 4.2), (0, 10.5, 2.1), wall); L.box((19, 0.3, 4.2), (0, -10.5, 2.1), wall)
+    L.box((19, 21, 0.2), (0, 0, 4.3), tm('lceil', (0.22, 0.15, 0.18)))
+    # glass entrance doors y=-10.4 + snow glare
+    L.box((7, 0.1, 3.2), (0, -10.3, 1.7), tm('lglass', (0.75, 0.88, 1), emit=(0.7, 0.85, 1), estr=1.6))
+    for x in (-3.5, -1.2, 1.2, 3.5): L.box((0.12, 0.14, 3.3), (x, -10.2, 1.7), tm('lframe', (0.15, 0.12, 0.12)))
+    L.box((6, 1.2, 1.4), (0, -9.7, 0.7), tm('drift', (0.93, 0.95, 0.98)))
+    # poster light boxes on the left wall (cold light)
+    cols = [(0.95, 0.35, 0.2), (0.25, 0.55, 0.95), (0.95, 0.85, 0.25), (0.4, 0.85, 0.5), (0.8, 0.3, 0.8)]
+    for i, y in enumerate((-7, -3.5, 0, 3.5, 7)):
+        c = cols[i]
+        L.box((0.12, 1.7, 2.5), (-9.3, y, 2.2), tm('poster%d' % i, c, emit=c, estr=1.1))
+        L.box((0.2, 1.9, 0.12), (-9.3, y, 3.5), tm('pframe', (0.1, 0.08, 0.08)))
+    # concession stand at the back (y=8..9) + popcorn machine + menu board
+    L.box((8, 1.4, 1.1), (-4.5, 6.5, 0.55), tm('counter', (0.55, 0.2, 0.15)))
+    L.box((8.2, 1.5, 0.1), (-4.5, 6.5, 1.15), tm('ctop', (0.85, 0.82, 0.78)))
+    L.box((1.2, 1.0, 1.9), (-7.5, 8.4, 1.0), tm('pcm', (0.9, 0.15, 0.12)))
+    L.box((1.0, 0.8, 1.0), (-7.5, 8.35, 2.1), tm('pcg', (1, 0.85, 0.3), emit=(1, 0.8, 0.3), estr=0.9))
+    L.box((1.8, 0.9, 2.2), (-3.5, 9.6, 1.1), tm('soda', (0.15, 0.3, 0.7), emit=(0.2, 0.4, 0.9), estr=0.25))
+    L.box((7.5, 0.1, 1.2), (-4.5, 10.3, 3.2), tm('menu', (1, 0.9, 0.5), emit=(1, 0.85, 0.4), estr=1.0))
+    # auditorium doors (right wall, y=-3) and projection door (y=4.5)
+    L.box((0.2, 2.6, 2.8), (9.3, -3, 1.4), tm('adoor', (0.7, 0.1, 0.1)))
+    L.box((0.12, 1.4, 0.35), (9.15, -3, 3.3), tm('asign', (1, 0.9, 0.5), emit=(1, 0.85, 0.4), estr=1.5))
+    L.box((0.2, 1.2, 2.5), (9.3, 4.5, 1.25), tm('pdoor', (0.4, 0.42, 0.45)))
+    L.box((0.03, 0.6, 0.85), (9.17, 4.5, 1.6), tm('note', (0.97, 0.95, 0.85), emit=(0.97, 0.95, 0.85), estr=0.5))
+    L.box((0.1, 1.5, 0.25), (9.2, 4.5, 2.8), tm('psign', (0.9, 0.3, 0.2), emit=(0.9, 0.3, 0.2), estr=1.2))
+    # two sleeping bags
+    L.box((0.9, 2.0, 0.18), (-1.0, -4.8, 0.09), tm('bagyou', (0.2, 0.3, 0.55))); L.box((0.8, 1.5, 0.16), (0.3, -4.5, 0.08), tm('bagpia', (0.9, 0.45, 0.65)))
+    for i, (x, y) in enumerate(((-8, -8), (7, -7))):
+        L.box((1.4, 1.4, 0.6), (x, y, 0.3), tm('chairl', (0.45, 0.14, 0.14)))
+    # exit sign
+    L.box((1.0, 0.1, 0.3), (0, -10.3, 3.7), tm('exit', (0.2, 1, 0.3), emit=(0.2, 1, 0.3), estr=2.0))
+    area((0, 0, 4.1), (0, 0, 0), 1900, 16, (0.55, 0.65, 1.0))
+    for y in (-7, -3.5, 0, 3.5, 7):
+        lamp((-8.2, y, 2.2), 160, (1, 0.9, 0.85), 0.6)
+
+def _cin_building(msg='THE LAST TRAIN', lit=True, truck=False, mood='night'):
+    light(mood)
+    snow_ground(); mountains()
+    L.box((28, 14, 9), (0, 9, 4.5), tm('brick', (0.5, 0.22, 0.18)))
+    L.box((28.6, 14.6, 0.6), (0, 9, 9.3), tm('roofsnow', (0.93, 0.95, 0.98)))
+    L.box((12, 4, 0.5), (0, -1.0, 5.6), tm('canopy', (0.3, 0.08, 0.1)))
+    L.box((12.3, 4.2, 0.35), (0, -1.0, 5.95), tm('canopysnow', (0.93, 0.95, 0.98)))
+    L.box((11, 0.35, 1.6), (0, -3.1, 4.7), tm('board', (0.08, 0.07, 0.08)))
+    if lit:
+        L.text(msg, (0, -3.32, 4.7), (0, -1, 0), 0.62, tm('letters', (1, 0.95, 0.75), emit=(1, 0.9, 0.5), estr=3.0), font=L.FONT)
+        for x in range(-5, 6):
+            L.sphere(0.07, (x, -3.35, 5.45), tm('bulb', (1, 0.9, 0.5), emit=(1, 0.85, 0.4), estr=4)); L.sphere(0.07, (x, -3.35, 3.95), tm('bulb', (1, 0.9, 0.5), emit=(1, 0.85, 0.4), estr=4))
+        lamp((0, -5.5, 4.2), 900, (1, 0.85, 0.6), 1.0)
+    else:
+        L.text(msg, (0, -3.32, 4.7), (0, -1, 0), 0.62, tm('lettersoff', (0.3, 0.3, 0.32)), font=L.FONT)
+    L.box((5, 0.2, 3.2), (0, 2.05, 1.7), tm('eglass', (0.75, 0.88, 1), emit=(1, 0.9, 0.6), estr=(1.4 if lit else 0.15)))
+    L.box((3.5, 2.5, 1.7), (-2.6, -0.4, 0.85), tm('drift', (0.93, 0.95, 0.98))); L.box((3.5, 2.2, 1.3), (2.8, -0.2, 0.65), tm('drift', (0.93, 0.95, 0.98)))
+    for x in (-10, 10):
+        L.box((2.6, 0.2, 3.4), (x, 2.05, 2.0), tm('poster', (0.9, 0.55, 0.2), emit=(0.9, 0.5, 0.2), estr=0.8 if lit else 0.1))
+    L.box((1.6, 0.4, 6), (-13.5, 1.5, 6.5), tm('vsign', (0.8, 0.1, 0.1), emit=(0.9, 0.1, 0.1), estr=1.5 if lit else 0.1))
+    K_car = car_snow
+    K_car('c1', (-14, -14, 0), 0.3, (0.7, 0.15, 0.15)); K_car('c2', (16, -12, 0), -0.4, (0.2, 0.4, 0.6)); K_car('c3', (-8, -22, 0), 1.2, (0.8, 0.7, 0.2))
+    for x in (-34, -26, 28, 36): pine((x, 6, 0), 7)
+    if truck:
+        L.truck('plow', (10, -18, 0), math.radians(160), (0.95, 0.5, 0.1))
+        lamp((6, -16, 2.2), 6000, (1, 0.95, 0.8), 1.2)
+        L.box((2.8, 0.3, 1.2), (6.0, -16.3, 1.4), tm('plowblade', (0.95, 0.5, 0.1)))
+    area((0, -6, 3.0), (math.pi / 2, 0, 0), 500, 14, (1, 0.9, 0.7)) if lit else None
+
+@register('cin_ext')
+def cin_ext(mood='night'):
+    _cin_building('THE LAST TRAIN', True, False, mood if mood in ('night', 'snow', 'dusk') else 'night')
+
+@register('cin_ext_off')
+def cin_ext_off(mood='night'):
+    _cin_building('THE LAST TRAIN', False, False, 'night')
+
+@register('cin_ext_plow')
+def cin_ext_plow(mood='dusk'):
+    _cin_building('THE LAST TRAIN', False, True, 'dusk')
+
+@register('cin_ext_sold')
+def cin_ext_sold(mood='night'):
+    _cin_building('SOLD OUT', True, False, 'night')
+
+CAMS.update({
+    'cin_aud': {
+        'back': ((0, 9.9, 4.9), (0, 26, 2.4), 22), 'front': ((-4, 28.5, 1.9), (0, 12.5, 2.3), 24), 'aisle': ((0.6, 11.4, 3.2), (-0.4, 24, 1.4), 24),
+        'side': ((-9.4, 12, 4.2), (4, 20, 1.5), 24), 'beam': ((0, 27, 1.6), (0, 9.3, 4.9), 26), 'top': ((0, 12, 7.2), (0, 22, 0.4), 28),
+        'exit': ((-1.0, 13.2, 4.4), (-9.8, 16.6, 1.8), 26), 'row': ((0.3, 16.8, 3.0), (-4.5, 21.5, 1.6), 30), 'front2': ((3, 27.5, 1.5), (-3, 19, 2.0), 30),
+        'wide': ((-8.5, 11, 5.6), (2, 24, 1.6), 20), 'low': ((0, 12.5, 1.2), (0, 28, 2.0), 24), 'screen': ((0, 12, 3.5), (0, 31, 3.6), 28),
+    },
+    'cin_booth': {
+        'in': ((0.9, 0.2, 2.1), (-1.0, 3.0, 1.2), 26), 'abel': ((-1.4, 4.5, 1.8), (-1.9, 2.0, 1.4), 32), 'proj': ((2.6, 1.8, 1.9), (0, 4.6, 1.4), 28),
+        'wide': ((2.9, 0.1, 2.6), (-1, 4, 1.0), 19), 'lamp': ((1.7, 0.3, 1.7), (0, 2.1, 1.4), 32), 'port': ((0.4, 3.0, 1.8), (0, 8, 1.6), 30),
+        'reels': ((1.8, 4.6, 2.5), (0, 3.4, 2.2), 30), 'lamp2': ((2.6, 0.2, 1.9), (-0.3, 2.2, 1.4), 30),
+    },
+    'cin_lobby': {
+        'wide': ((0, -9.4, 2.8), (0, 5, 1.3), 22), 'counter': ((2.5, -2.5, 1.7), (-5, 8, 1.4), 28), 'doors': ((-6, -5, 1.7), (9.2, -1, 1.6), 26),
+        'bdoor': ((3, 0, 1.7), (9.2, 4.5, 1.6), 30), 'entry': ((0, 8, 2.0), (0, -10, 1.6), 24), 'bags': ((4, -8.5, 2.4), (-0.2, -4.6, 0.3), 28),
+        'low': ((0, -8, 0.5), (0, 6, 1.4), 22), 'posters': ((5, -1, 1.8), (-9, 2, 2.1), 28), 'machine': ((-4, 2.5, 1.6), (-7.5, 8.4, 1.4), 30),
+        'soda': ((-1.5, 3, 1.5), (-3.5, 9.6, 1.2), 32),
+    },
+})
+for _n in ('cin_ext', 'cin_ext_off', 'cin_ext_plow', 'cin_ext_sold'):
+    CAMS[_n] = {'wide': ((-24, -30, 7), (0, 6, 4), 26), 'front': ((0, -15, 2.4), (0, 0, 4.4), 26), 'marquee': ((-3, -9, 2.2), (0, -3, 4.5), 32),
+                'aerial': ((0, -28, 26), (0, 6, 2), 30), 'road': ((-30, -12, 1.8), (0, 0, 3), 30), 'low': ((4, -8, 0.6), (0, 0, 3.5), 24),
+                'plow': ((-7, -4.5, 1.9), (8, -16, 1.6), 28)}
