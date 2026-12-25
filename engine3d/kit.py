@@ -760,3 +760,236 @@ for _n in ('cin_ext', 'cin_ext_off', 'cin_ext_plow', 'cin_ext_sold'):
     CAMS[_n] = {'wide': ((-24, -30, 7), (0, 6, 4), 26), 'front': ((0, -15, 2.4), (0, 0, 4.4), 26), 'marquee': ((-3, -9, 2.2), (0, -3, 4.5), 32),
                 'aerial': ((0, -28, 26), (0, 6, 2), 30), 'road': ((-30, -12, 1.8), (0, 0, 3), 30), 'low': ((4, -8, 0.6), (0, 0, 3.5), 24),
                 'plow': ((-7, -4.5, 1.9), (8, -16, 1.6), 28)}
+
+
+# ================================================================ LIBRARY (S2E31)
+import random as _rnd
+
+class Batch:
+    """merge many axis-aligned boxes into one mesh per material (fast set building)."""
+    def __init__(self): self.d = {}
+    def box(self, size, loc, m):
+        self.d.setdefault(m.name + str(id(m)), (m, []))[1].append((size, loc))
+    def flush(self):
+        import bmesh
+        for m, items in self.d.values():
+            me = bpy.data.meshes.new('batch')
+            verts, faces = [], []
+            for (sx, sy, sz), (x, y, z) in items:
+                b = len(verts)
+                for dx in (-.5, .5):
+                    for dy in (-.5, .5):
+                        for dz in (-.5, .5):
+                            verts.append((x + dx * sx, y + dy * sy, z + dz * sz))
+                for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+                    faces.append(tuple(b + i for i in f))
+            me.from_pydata(verts, [], faces); me.update()
+            o = bpy.data.objects.new('batch', me); me.materials.append(m)
+            bpy.context.scene.collection.objects.link(o)
+        self.d = {}
+
+_BOOKC = [(0.7, 0.12, 0.12), (0.12, 0.3, 0.6), (0.15, 0.5, 0.3), (0.85, 0.65, 0.15), (0.45, 0.2, 0.5), (0.8, 0.4, 0.15), (0.2, 0.2, 0.25), (0.6, 0.55, 0.4)]
+
+def _shelf(x, y0, y1, z0, tiers=2, face=1, depth=0.9, rows=5, seed=1, h=2.1, bt=None):
+    """bookcase along x=const wall: face=+1 faces +x (left wall), -1 faces -x. books as coloured slabs (batched)."""
+    r = _rnd.Random(seed)
+    wood = tm('shelfwood', (0.4, 0.25, 0.14))
+    bt = bt or Batch(); own = bt is None
+    for t in range(tiers):
+        zb = z0 + t * (h + 0.1)
+        bt.box((depth, y1 - y0, h), (x, (y0 + y1) / 2, zb + h / 2), wood)
+        fx = x + face * (depth / 2 + 0.01)
+        for rw in range(rows):
+            zr = zb + 0.12 + rw * (h - 0.2) / rows
+            y = y0 + 0.1
+            while y < y1 - 0.2:
+                w = r.uniform(0.18, 0.55)
+                bh = r.uniform(0.3, min(0.42, (h - 0.2) / rows - 0.06))
+                bt.box((0.06, w * 0.92, bh), (fx, y + w / 2, zr + bh / 2), tm('bk', r.choice(_BOOKC)))
+                y += w
+            bt.box((0.1, y1 - y0, 0.05), (fx, (y0 + y1) / 2, zr - 0.01), wood)
+    return bt
+
+def _lib_hall_shell(mood):
+    warm = mood == 'warm'; lamp_on = mood in ('lamp', 'warm'); day = mood == 'lit'
+    light('day' if day else 'night')
+    floor = tm('lfloorw', (0.62, 0.36, 0.17))
+    L.box((22, 33, 0.1), (0, 15, -0.05), floor)
+    wall = tm('lwallc', (0.85, 0.62, 0.35))
+    L.box((0.4, 33, 9.6), (-10.7, 15, 4.8), wall); L.box((0.4, 33, 9.6), (10.7, 15, 4.8), wall)
+    L.box((22, 0.4, 9.6), (0, -0.2, 4.8), wall); L.box((22, 0.4, 9.6), (0, 31.4, 4.8), wall)
+    L.box((22, 33, 0.3), (0, 15, 9.7), tm('lceilw', (0.35, 0.25, 0.18)))
+    for y in (3, 9, 15, 21, 27):
+        L.box((22, 0.5, 0.5), (0, y, 9.3), tm('beamw', (0.28, 0.18, 0.1)))
+    # bookcases on both walls + balcony with upper tier
+    BT = Batch()
+    for side, x, face in ((-1, -10.0, 1), (1, 10.0, -1)):
+        _shelf(x, 1.5, 29.5, 0.0, tiers=1, face=face, seed=3 + side, h=3.6, rows=8, bt=BT)
+        L.box((2.0, 28, 0.25), (x + face * 0.5, 15.5, 3.75), tm('balc', (0.5, 0.32, 0.18)))
+        _shelf(x, 1.5, 29.5, 3.9, tiers=1, face=face, seed=9 + side, h=3.6, rows=8, bt=BT)
+        L.box((0.12, 28, 0.9), (x + face * 1.5, 15.5, 4.25), tm('rail', (0.3, 0.19, 0.11)))
+        for yy in range(2, 30, 3):
+            L.box((0.2, 0.2, 3.8), (x + face * 1.5, yy, 1.9), tm('rail', (0.3, 0.19, 0.11)))
+    BT.flush()
+    # tall arched window on the far wall
+    glow = (0.55, 0.65, 1.0)
+    L.box((4.4, 0.15, 6.2), (0, 31.1, 5.0), tm('winglow', glow, emit=glow, estr=(2.4 if not day else 3.0)))
+    L.cyl(2.2, 0.15, (0, 31.1, 8.1), tm('winglow', glow, emit=glow, estr=(2.4 if not day else 3.0)), rot=(math.pi / 2, 0, 0))
+    mull = tm('mull', (0.2, 0.14, 0.1))
+    for x in (-1.1, 1.1): L.box((0.14, 0.2, 7.6), (x, 31.0, 5.2), mull)
+    L.box((4.4, 0.2, 0.14), (0, 31.0, 4.4), mull); L.box((4.4, 0.2, 0.14), (0, 31.0, 6.4), mull)
+    # entrance door (front wall, y=-0.2) with snow glare
+    L.box((3.6, 0.15, 3.6), (0, -0.05, 1.9), tm('lglare', (0.8, 0.9, 1.0), emit=(0.75, 0.88, 1.0), estr=(1.2 if not day else 2.0)))
+    L.box((0.15, 0.2, 3.7), (0, -0.0, 1.9), mull); L.box((3.8, 0.2, 0.15), (0, 0.0, 3.8), mull)
+    L.box((3.4, 1.0, 0.9), (0, 0.6, 0.45), tm('ldrift', (0.93, 0.95, 0.98)))
+    # reading tables + chairs (batched)
+    tw = tm('tablew', (0.55, 0.35, 0.18)); cw = tm('chairw', (0.4, 0.22, 0.12)); pg = tm('pagew', (0.95, 0.92, 0.8)); due = tm('duer', (0.8, 0.08, 0.08))
+    TB = Batch()
+    for tx in (-7.3, -3.3, 3.3, 7.3):
+        for ty in (7, 11, 15, 19, 23):
+            TB.box((3.0, 1.2, 0.12), (tx, ty, 0.8), tw)
+            for lx in (-1.3, 1.3):
+                for ly in (-0.5, 0.5): TB.box((0.1, 0.1, 0.8), (tx + lx, ty + ly, 0.4), tw)
+            for cx, cy in ((tx - 0.7, ty - 1.0), (tx + 0.7, ty + 1.0)):
+                TB.box((0.6, 0.6, 0.08), (cx, cy, 0.5), cw)
+                TB.box((0.6, 0.08, 0.7), (cx, cy + (-0.3 if cy < ty else 0.3), 0.85), cw)
+                for dx in (-0.25, 0.25):
+                    for dy in (-0.25, 0.25): TB.box((0.06, 0.06, 0.5), (cx + dx, cy + dy, 0.25), cw)
+            TB.box((0.7, 0.5, 0.05), (tx - 0.7, ty - 0.3, 0.88), pg); TB.box((0.7, 0.5, 0.05), (tx + 0.7, ty + 0.3, 0.88), pg)
+            TB.box((0.3, 0.12, 0.012), (tx - 0.7, ty - 0.3, 0.915), due); TB.box((0.3, 0.12, 0.012), (tx + 0.7, ty + 0.3, 0.915), due)
+    TB.flush()
+    for (tx, ty) in ((3.3, 15), (-3.3, 15), (3.3, 11)):
+        L.text('DUE 16', (tx - 0.7, ty - 0.3, 0.925), (0, 0, 1), 0.1, tm('duer2', (1.0, 0.9, 0.9)), font=L.FONT)
+    # round centre table + banker's lamp + the open book
+    L.cyl(1.0, 0.12, (0, 15, 0.8), tw)
+    L.cyl(0.12, 0.8, (0, 15, 0.4), tw)
+    L.cyl(0.55, 0.06, (0, 15, 0.02), tw)
+    L.box((0.5, 0.2, 0.06), (0.35, 15.3, 0.88), tm('pagew', (0.95, 0.92, 0.8)))
+    L.box((0.5, 0.2, 0.04), (-0.15, 15.3, 0.89), tm('pagew', (0.95, 0.92, 0.8)), rot=(0, -0.5, 0.0))
+    L.box((0.5, 0.3, 0.04), (0.1, 15.3, 0.86), tm('coverr', (0.45, 0.1, 0.1)))
+    L.cyl(0.12, 0.08, (-0.5, 14.6, 0.9), tm('lampbase', (0.1, 0.35, 0.2)))
+    L.cyl(0.05, 0.4, (-0.5, 14.6, 1.1), tm('lampbase', (0.1, 0.35, 0.2)))
+    L.box((0.4, 0.22, 0.14), (-0.5, 14.6, 1.38), tm('lampshade', (0.1, 0.45, 0.28), emit=((1, 0.85, 0.5) if lamp_on else None), estr=2.0))
+    # front desk + Mum's chair + signs + catalog cabinet
+    dk = tm('deskw', (0.45, 0.28, 0.15))
+    L.box((4.2, 1.0, 1.1), (5.2, 3.0, 0.55), dk); L.box((4.4, 1.2, 0.1), (5.2, 3.0, 1.15), tm('desktop', (0.3, 0.18, 0.1)))
+    L.box((0.5, 0.5, 0.06), (5.2, 3.0, 1.23), tm('stamp', (0.15, 0.15, 0.2)))
+    L.box((0.9, 0.7, 0.8), (-5.0, 3.0, 0.4), tm('cabinet', (0.4, 0.3, 0.2)))
+    for k in range(3):
+        for j in range(3):
+            L.box((0.25, 0.04, 0.2), (-5.0 + (j - 1) * 0.28, 2.62, 0.2 + k * 0.25), tm('drawerf', (0.6, 0.45, 0.25)))
+    L.box((1.8, 0.08, 0.7), (5.2, 3.54, 0.7), tm('signbd', (0.97, 0.95, 0.85), emit=(0.97, 0.95, 0.85), estr=0.35))
+    L.text('SILENCE', (5.2, 3.6, 0.88), (0, 1, 0), 0.3, tm('signink', (0.1, 0.1, 0.12)), font=L.FONT)
+    L.text('NEVER TURN A PAGE AFTER DARK', (5.2, 3.6, 0.58), (0, 1, 0), 0.09, tm('signink', (0.7, 0.08, 0.08)), font=L.FONT)
+    # lights
+    if day:
+        area((0, 15, 9.2), (0, 0, 0), 12000, 18, (1, 0.92, 0.75))
+    elif warm:
+        area((0, 15, 9.0), (0, 0, 0), 1400, 18, (0.55, 0.62, 1.0))
+        for x in (-7.3, -3.3, 3.3, 7.3):
+            for y in (7, 11, 15, 19, 23): L.box((1.4, 0.3, 0.02), (x, y, 0.01), tm('grille', (1, 0.55, 0.15), emit=(1, 0.5, 0.1), estr=2.2))
+        lamp((0, 15, 0.6), 400, (1, 0.55, 0.2), 1.5); lamp((0, 8, 0.6), 250, (1, 0.55, 0.2), 1.5); lamp((0, 22, 0.6), 250, (1, 0.55, 0.2), 1.5)
+    else:
+        area((0, 15, 9.0), (0, 0, 0), 3600, 18, (0.55, 0.62, 1.0))
+        area((0, 30.5, 5), (math.pi / 2 + 0.2, 0, 0), 1400, 8, (0.6, 0.7, 1.0))
+        for yy in (5, 14, 23):
+            lamp((-9.0, yy, 2.5), 260, (1, 0.7, 0.4), 0.8); lamp((9.0, yy, 2.5), 260, (1, 0.7, 0.4), 0.8)
+    if lamp_on or mood == 'lamp':
+        lamp((-0.5, 14.6, 1.6), 500, (1, 0.8, 0.45), 0.4)
+        o = beam((0, 24, 9.0), (0, 15.2, 0.9), r0=0.1, wx=1.6, wz=1.6, alpha=0.04) if mood == 'lamp' else None
+        if o is not None: _no_lines([o])
+
+@register('lib_hall')
+def lib_hall(mood='night'): _lib_hall_shell(mood)
+
+@register('lib_boiler')
+def lib_boiler(mood='night'):
+    warm = mood == 'warm'
+    light('night')
+    L.box((10, 11, 0.1), (0, 4, -0.05), tm('bfloorc', (0.3, 0.3, 0.32)))
+    wall = tm('bwallc', (0.42, 0.44, 0.46))
+    L.box((0.3, 11, 3.6), (-5, 4, 1.8), wall); L.box((0.3, 11, 3.6), (5, 4, 1.8), wall)
+    L.box((10, 0.3, 3.6), (0, 9.5, 1.8), wall); L.box((10, 0.3, 3.6), (0, -1.5, 1.8), wall)
+    L.box((10, 11, 0.2), (0, 4, 3.7), tm('bceilc', (0.25, 0.26, 0.28)))
+    # boiler
+    L.cyl(1.4, 2.6, (0, 6.4, 1.3), tm('boilerred', (0.62, 0.15, 0.12)), verts=24)
+    L.cyl(1.45, 0.15, (0, 6.4, 2.65), tm('boilercap', (0.25, 0.25, 0.28)), verts=24)
+    L.box((1.6, 0.8, 1.4), (0, 4.9, 0.7), tm('burner', (0.2, 0.2, 0.22)))
+    L.box((0.5, 0.06, 0.4), (0, 4.46, 0.9), tm('fire', (1, 0.5, 0.1), emit=((1, 0.5, 0.1) if warm else (0.1, 0.05, 0.02)), estr=(5.0 if warm else 0.1)))
+    pipe = tm('pipe', (0.55, 0.57, 0.6))
+    L.cyl(0.18, 6, (0, 6.4, 3.3), pipe, rot=(0, 0, 0)); L.cyl(0.14, 10, (0, 8.9, 3.0), pipe, rot=(0, math.pi / 2, 0))
+    L.cyl(0.14, 9, (-4.5, 4, 3.0), pipe, rot=(math.pi / 2, 0, 0)); L.cyl(0.14, 9, (4.5, 4, 2.8), pipe, rot=(math.pi / 2, 0, 0))
+    # valve wheel
+    L.cyl(0.3, 0.06, (2.6, 8.9, 1.5), tm('valvew', (0.8, 0.15, 0.1)), rot=(math.pi / 2, 0, 0)); L.cyl(0.04, 0.5, (2.6, 8.9, 1.5), tm('valvew', (0.8, 0.15, 0.1)), rot=(math.pi / 2, 0, 0))
+    # thermostat sensor on the left wall + a tiny light
+    L.box((0.12, 0.5, 0.7), (-4.8, 3.0, 1.5), tm('thermo', (0.9, 0.9, 0.85)))
+    L.box((0.04, 0.3, 0.12), (-4.72, 3.0, 1.7), tm('therm_d', (0.1, 0.9, 0.3) if not warm else (1.0, 0.3, 0.1), emit=((0.1, 0.9, 0.3) if not warm else (1.0, 0.3, 0.1)), estr=2.0))
+    L.cyl(0.05, 0.3, (-4.6, 3.0, 1.25), tm('sensor', (0.7, 0.7, 0.72)), rot=(0, math.pi / 2, 0))
+    # stairs up (right back) + work table with a candle and a metal cup
+    for i in range(7):
+        L.box((1.4, 0.45, 0.28 * (i + 1)), (3.6, -0.8 + i * 0.45, 0.14 * (i + 1)), tm('stairc', (0.45, 0.45, 0.47)))
+    L.box((1.6, 0.8, 0.8), (-3.0, 7.5, 0.4), tm('tablec', (0.5, 0.33, 0.18)))
+    L.cyl(0.18, 0.18, (-3.3, 7.4, 0.9), L.mat('cup', (0.75, 0.78, 0.8), 0.3, 0.8))
+    L.cyl(0.05, 0.14, (-2.9, 7.4, 0.87), tm('candle', (0.95, 0.9, 0.7)))
+    L.sphere(0.03, (-2.9, 7.4, 0.98), tm('flame', (1, 0.8, 0.3), emit=(1, 0.7, 0.2), estr=6.0))
+    if warm:
+        area((0, 4, 3.4), (0, 0, 0), 500, 8, (1, 0.6, 0.3)); lamp((0, 4.0, 1.0), 900, (1, 0.5, 0.2), 1.0)
+    else:
+        area((0, 4, 3.4), (0, 0, 0), 450, 8, (0.55, 0.65, 1.0)); lamp((-2.9, 7.2, 1.0), 120, (1, 0.7, 0.35), 0.3)
+
+def _lib_building(mood='night', sign='PUBLIC LIBRARY', lit=False, truck=False):
+    light(mood)
+    snow_ground(); mountains()
+    stone = tm('lstone', (0.58, 0.58, 0.62))
+    L.box((30, 14, 11), (0, 11, 5.5), stone)
+    L.box((30.6, 14.6, 0.7), (0, 11, 11.3), tm('lroofsnow', (0.93, 0.95, 0.98)))
+    L.box((12, 1.2, 9.4), (0, 3.6, 4.7), tm('lstone2', (0.66, 0.66, 0.7)))
+    for x in (-5, -2.5, 2.5, 5):
+        L.cyl(0.55, 8, (x, 2.6, 4.0), tm('lcol', (0.8, 0.8, 0.84)), verts=16)
+    L.box((12.6, 2.2, 0.8), (0, 2.8, 8.5), tm('lstone2', (0.66, 0.66, 0.7)))
+    L.box((12.8, 2.4, 0.4), (0, 2.8, 9.1), tm('lroofsnow', (0.93, 0.95, 0.98)))
+    for k in range(4):
+        L.box((14 - k * 0.5, 1.0, 0.28), (0, 1.0 - k * 0.95, 0.14 + k * 0.0), tm('lstep', (0.86, 0.88, 0.92)))
+    L.text(sign, (0, 2.1, 8.5), (0, -1, 0), 0.55, tm('lsign', (0.97, 0.9, 0.7), emit=(1, 0.9, 0.5), estr=(2.5 if lit else 0.2)), font=L.FONT)
+    L.box((2.6, 0.2, 3.6), (0, 3.0, 2.0), tm('ldoor', (0.4, 0.22, 0.12)))
+    L.box((1.0, 0.04, 0.8), (-1.0, 2.9, 2.2), tm('ldoorsign', (0.97, 0.95, 0.85), emit=(0.97, 0.95, 0.85), estr=0.35))
+    L.box((0.7, 0.25, 0.25), (3.3, 2.9, 1.5), tm('slot', (0.25, 0.25, 0.28)))
+    for x in (-12, -9, 9, 12):
+        L.box((1.6, 0.2, 4.4), (x, 4.1, 5.2), tm('lwin', (0.7, 0.82, 1.0), emit=((1, 0.8, 0.45) if lit else (0.5, 0.6, 0.9)), estr=(1.6 if lit else 0.15)))
+    L.box((3, 2, 1.3), (-5.5, -0.3, 0.65), tm('drift', (0.93, 0.95, 0.98))); L.box((3, 1.8, 1.1), (6, -0.2, 0.55), tm('drift', (0.93, 0.95, 0.98)))
+    car_snow('c1', (-14, -12, 0), 0.3, (0.7, 0.15, 0.15)); car_snow('c2', (16, -10, 0), -0.4, (0.2, 0.4, 0.6))
+    for x in (-32, -24, 26, 34): pine((x, 8, 0), 7)
+    if truck:
+        L.box((0.55, 0.04, 0.38), (0.6, 0.95, 1.35), tm('card', (1, 1, 0.95), emit=(1, 1, 0.9), estr=0.8))
+        L.truck('cat', (10, -14, 0), math.radians(160), (0.95, 0.5, 0.1))
+        lamp((6, -12, 2.2), 6000, (1, 0.95, 0.8), 1.2)
+    if truck is False and sign == 'PUBLIC LIBRARY' and mood == 'dusk':
+        pass
+    area((0, -8, 3.0), (math.pi / 2, 0, 0), 450, 14, (1, 0.9, 0.7)) if lit else None
+
+@register('lib_ext')
+def lib_ext(mood='night'): _lib_building('night' if mood not in ('dusk', 'snow') else mood, lit=False)
+
+@register('lib_ext_dusk')
+def lib_ext_dusk(mood='dusk'): _lib_building('dusk', lit=False, truck=True)
+
+@register('lib_ext_lamp')
+def lib_ext_lamp(mood='night'): _lib_building('night', lit=True)
+
+CAMS.update({
+    'lib_hall': {
+        'wide': ((-8.8, 1.6, 5.6), (1.0, 20, 1.2), 21), 'down': ((-6.5, 5.5, 6.2), (0, 15, 0.8), 26), 'table': ((-0.3, 9.0, 2.3), (0, 15, 0.9), 30),
+        'far': ((0, 29.5, 3.4), (0, 2, 1.5), 22), 'desk': ((1.5, 9, 1.8), (5.2, 2.6, 1.3), 30), 'aisle': ((-0.2, 3.4, 1.5), (0.4, 24, 1.5), 24),
+        'top': ((0, 6, 8.6), (0, 17, 0.2), 30), 'stacks': ((-9.2, 2.6, 1.6), (-2, 11, 1.1), 26), 'window': ((0, 13, 3.0), (0, 31, 5.2), 28),
+        'door': ((0, 12, 2.0), (0, 0, 1.8), 26), 'low': ((0.6, 4.5, 0.7), (0, 18, 1.2), 24), 'mum': ((3.2, 8.0, 1.8), (5.2, 1.9, 1.5), 36),
+        'lampc': ((1.6, 12.6, 1.7), (-0.1, 15.2, 1.0), 34), 'right': ((9.0, 6, 2.0), (-3, 18, 1.2), 22),
+    },
+    'lib_boiler': {
+        'wide': ((3.6, 0.4, 2.2), (-1, 6, 1.2), 22), 'boiler': ((2.6, 1.5, 1.6), (0, 6.4, 1.4), 28), 'thermo': ((-3.0, 5.4, 1.8), (-4.5, 3.0, 1.5), 34),
+        'pipes': ((0, 1, 2.0), (0, 8, 2.8), 24), 'stairs': ((-1.5, 3.5, 2.0), (3.6, 0.2, 1.0), 26), 'table': ((1.2, 4.2, 1.8), (-3.0, 7.4, 0.9), 32),
+    },
+})
+for _n in ('lib_ext', 'lib_ext_dusk', 'lib_ext_lamp'):
+    CAMS[_n] = {'wide': ((-22, -26, 7), (0, 8, 5), 26), 'front': ((0, -14, 2.4), (0, 3, 4.6), 28), 'door': ((-1, -4, 1.8), (0.8, 3, 1.8), 34),
+                'aerial': ((0, -26, 24), (0, 8, 3), 30), 'low': ((4, -8, 0.6), (0, 3, 4.5), 24), 'road': ((-26, -10, 1.8), (0, 3, 4), 30),
+                'cat': ((24, -22, 3.2), (3, -2, 3.0), 26)}

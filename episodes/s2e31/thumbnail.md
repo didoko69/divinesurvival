@@ -1,0 +1,1 @@
+Daniel's own thumbnail (thumbs/s2e31.jpg, "DON'T TURN THE PAGE / DAY 16"), 1280x720 JPEG, no edits. Beat in the episode: day 16, the books riffle open and turn their pages in the warm air; the rule "Never turn a page after dark" is on the desk.

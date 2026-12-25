@@ -21,6 +21,8 @@ for i, s in enumerate(TL):
     sh = os.environ.get('SHARD')
     if sh and int(k, 16) % int(sh.split('/')[1]) != int(sh.split('/')[0]):
         continue
+    if os.environ.get('ONLY') and str(i) not in os.environ['ONLY'].split(','):
+        continue
     if not os.path.exists(f'bg/{k}.png'):
         jobs.setdefault((s['set'], s.get('mood') or ''), {})[k] = s
 json.dump(shotmap, open('shotmap.json', 'w'))
