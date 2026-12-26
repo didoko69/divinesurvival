@@ -993,3 +993,168 @@ for _n in ('lib_ext', 'lib_ext_dusk', 'lib_ext_lamp'):
     CAMS[_n] = {'wide': ((-22, -26, 7), (0, 8, 5), 26), 'front': ((0, -14, 2.4), (0, 3, 4.6), 28), 'door': ((-1, -4, 1.8), (0.8, 3, 1.8), 34),
                 'aerial': ((0, -26, 24), (0, 8, 3), 30), 'low': ((4, -8, 0.6), (0, 3, 4.5), 24), 'road': ((-26, -10, 1.8), (0, 3, 4), 30),
                 'cat': ((24, -22, 3.2), (3, -2, 3.0), 26)}
+
+
+# ================================================================ POST OFFICE (S2E29)
+def _hand(loc, held=True):
+    """a grey frozen hand poking out of a mailbag slit, holding an envelope (drawn big so it reads at a glance)."""
+    g = tm('ghand', (0.55, 0.72, 0.82), emit=(0.25, 0.4, 0.5), estr=0.6); x, y, z = loc; k = 1.9
+    L.sphere(0.13 * k, (x, y, z), g, scale=(1.0, 0.8, 0.6))
+    for i, dx in enumerate((-0.09, -0.03, 0.03, 0.09)):
+        L.box((0.04 * k, 0.04 * k, (0.17 + 0.02 * (i % 2)) * k), (x + dx * k, y - 0.08, z + 0.15 * k), g, rot=(0.25, 0, dx * 3))
+    L.box((0.045 * k, 0.04 * k, 0.1 * k), (x - 0.16 * k, y - 0.05, z + 0.05 * k), g, rot=(0, 0.5, 0))
+    if held:
+        L.box((0.62, 0.03, 0.42), (x + 0.04, y - 0.2, z + 0.4), tm('env', (0.98, 0.96, 0.88)), rot=(0.1, 0, 0.18))
+        L.box((0.4, 0.02, 0.05), (x + 0.04, y - 0.22, z + 0.42), tm('envink', (0.75, 0.08, 0.08)), rot=(0.1, 0, 0.18))
+        L.box((0.3, 0.02, 0.04), (x + 0.04, y - 0.22, z + 0.33), tm('envink', (0.75, 0.08, 0.08)), rot=(0.1, 0, 0.18))
+
+def _po_hall(mood='night'):
+    day = mood == 'lit'; warm = mood == 'warm'; hand = mood in ('hand', 'open'); lamp_on = mood in ('lamp', 'hand', 'warm', 'open')
+    light('day' if day else 'night')
+    floor = tm('pofloor', (0.55, 0.36, 0.2))
+    L.box((14, 16, 0.1), (0, 8, -0.05), floor)
+    wall = tm('powall', (0.42, 0.5, 0.42))
+    wood = tm('powood', (0.45, 0.28, 0.15)); dwood = tm('podwood', (0.3, 0.18, 0.1))
+    L.box((0.4, 16, 4.2), (-7.2, 8, 2.1), wall); L.box((0.4, 16, 4.2), (7.2, 8, 2.1), wall)
+    L.box((14.8, 0.4, 4.2), (0, 16.2, 2.1), wall)
+    # front wall with an open doorway (x -1.2..1.2)
+    L.box((5.9, 0.4, 4.2), (-4.15, -0.2, 2.1), wall); L.box((5.9, 0.4, 4.2), (4.15, -0.2, 2.1), wall); L.box((2.4, 0.4, 1.4), (0, -0.2, 3.5), wall)
+    L.box((14.8, 16.8, 0.3), (0, 8, 4.35), tm('poceil', (0.3, 0.2, 0.14)))
+    for y in (3, 7, 11, 15): L.box((14, 0.4, 0.4), (0, y, 4.0), dwood)
+    L.box((0.18, 0.3, 2.8), (-1.25, -0.2, 1.4), dwood); L.box((0.18, 0.3, 2.8), (1.25, -0.2, 1.4), dwood); L.box((2.7, 0.3, 0.18), (0, -0.2, 2.8), dwood)
+    glare = (0.65, 0.78, 1.0)
+    L.box((2.4, 0.1, 2.8), (0, -0.55, 1.4), tm('poglare', glare, emit=glare, estr=(1.4 if not day else 3.0)))
+    L.box((2.6, 1.6, 0.8), (0, -1.0, 0.4), tm('podrift', (0.93, 0.95, 0.98)))
+    L.box((0.9, 0.06, 2.6), (1.9, 0.9, 1.4), tm('podoor', (0.4, 0.24, 0.12)), rot=(0, 0, 1.2))   # door leaf swung open
+    L.cyl(0.04, 1.2, (-1.0, 0.5, 0.6), tm('shovel', (0.55, 0.55, 0.6)), rot=(0, 0.2, 0))          # the shovel wedging the door
+    # windows (glowing snow-blue) left + right
+    for x in (-7.0, 7.0):
+        for yy in (4.5, 11.5):
+            L.box((0.12, 2.0, 1.7), (x, yy, 2.2), tm('powin', glare, emit=glare, estr=(1.7 if not day else 3.0)))
+            L.box((0.16, 0.12, 1.8), (x, yy, 2.2), dwood); L.box((0.16, 2.1, 0.12), (x, yy, 2.2), dwood)
+            L.box((0.3, 2.2, 0.15), (x * 0.99, yy, 1.3), tm('posill', (0.93, 0.95, 0.98)))
+    # counter across the middle, with a hatch gap on the left
+    L.box((9.0, 1.1, 1.1), (3.0, 9.0, 0.55), wood); L.box((9.4, 1.4, 0.1), (3.0, 9.0, 1.15), dwood)
+    L.box((1.2, 1.4, 0.06), (-2.2, 9.0, 1.05), tm('poflap', (0.35, 0.2, 0.12)))
+    for x in (-1.2, 1.6, 4.4, 7.0):
+        L.box((0.08, 0.04, 0.9), (x, 8.45, 0.55), dwood)
+    # brass bars window on the counter
+    for x in (0.2, 0.9, 1.6, 2.3):
+        L.box((0.04, 0.04, 1.0), (x, 9.0, 1.7), tm('brass', (0.8, 0.62, 0.2)))
+    L.box((2.6, 0.06, 0.06), (1.25, 9.0, 2.2), tm('brass', (0.8, 0.62, 0.2)))
+    # rule taped to the counter front + sign above
+    L.box((1.9, 0.03, 0.8), (3.2, 8.42, 0.75), tm('rulepaper', (0.97, 0.95, 0.85)))
+    L.text('NOTHING IS', (3.2, 8.4, 0.95), (0, -1, 0), 0.14, tm('ruleink', (0.7, 0.08, 0.08)), font=L.FONT)
+    L.text('DELIVERED', (3.2, 8.4, 0.78), (0, -1, 0), 0.14, tm('ruleink', (0.7, 0.08, 0.08)), font=L.FONT)
+    L.text('AFTER DARK', (3.2, 8.4, 0.6), (0, -1, 0), 0.14, tm('ruleink', (0.7, 0.08, 0.08)), font=L.FONT)
+    L.box((3.6, 0.1, 0.7), (0, 0.05, 3.3), tm('posign', (0.75, 0.1, 0.1), emit=((0.9, 0.2, 0.2) if lamp_on else None), estr=0.5))
+    L.text('POST OFFICE', (0, 0.12, 3.3), (0, 1, 0), 0.32, tm('posignink', (0.97, 0.95, 0.85)), font=L.FONT)
+    # pigeonholes on the back wall (rows of tiny boxes) + right wall
+    BT = Batch()
+    for y0, x0 in ((15.9, None),):
+        for r in range(5):
+            for c in range(14):
+                x = -6.3 + c * 0.9
+                BT.box((0.85, 0.5, 0.44), (x, 15.6, 0.7 + r * 0.55), dwood)
+                BT.box((0.62, 0.06, 0.3), (x, 15.38, 0.7 + r * 0.55), tm('lt', (0.95, 0.93, 0.85)))
+    BT.flush()
+    # sorting table behind the counter, bunk of mail sacks, parcel boxes
+    L.box((3.0, 1.4, 0.1), (-3.5, 12.5, 0.9), wood)
+    for lx in (-4.8, -2.2):
+        for ly in (11.9, 13.1): L.box((0.1, 0.1, 0.9), (lx, ly, 0.45), wood)
+    for k, (bx, by) in enumerate(((-5.6, 7.2), (5.9, 4.0), (-1.8, 5.5), (4.6, 2.3), (-6.0, 4.0))):
+        L.box((0.8, 0.7, 0.5), (bx, by, 0.25), tm('parcel', (0.7, 0.52, 0.3)), rot=(0, 0, k * 0.4))
+        L.box((0.82, 0.12, 0.02), (bx, by, 0.51), tm('tape', (0.85, 0.7, 0.4)), rot=(0, 0, k * 0.4))
+    sack = tm('sackc', (0.46, 0.38, 0.27))
+    for sx, sy in ((-6.0, 13.8), (-5.2, 14.2), (-4.4, 13.9)):
+        L.sphere(0.5, (sx, sy, 0.45), sack, scale=(1, 0.9, 0.9))
+    L.sphere(0.5, (-5.5, 13.0, 0.35), tm('sleepbag', (0.4, 0.45, 0.55)), scale=(1.1, 1.9, 0.6))
+    # red post box by the door, parcel hatch (chute) in the left wall, wall clock
+    L.cyl(0.4, 1.4, (-5.6, 1.6, 0.7), tm('postbox', (0.75, 0.12, 0.12)), verts=16); L.box((0.5, 0.08, 0.08), (-5.6, 1.18, 1.1), tm('slot', (0.1, 0.1, 0.1)))
+    L.box((0.12, 1.1, 0.85), (-6.95, 11.0, 1.1), tm('hatchf', (0.55, 0.57, 0.6)))
+    L.box((0.06, 0.8, 0.06), (-6.88, 11.0, 1.55), tm('hatchh', (0.9, 0.9, 0.9)))
+    L.cyl(0.45, 0.08, (0, 15.7, 3.4), tm('clockf', (0.95, 0.93, 0.85)), rot=(math.pi / 2, 0, 0))
+    L.box((0.04, 0.05, 0.34), (0, 15.63, 3.5), tm('hand', (0.05, 0.05, 0.05))); L.box((0.26, 0.05, 0.04), (0.1, 15.63, 3.4), tm('hand', (0.05, 0.05, 0.05)))
+    # the mailbag on the counter
+    sx, sy, sz = 3.9, 9.0, 1.2
+    L.sphere(0.55, (sx, sy, sz + 0.5), sack, scale=(0.9, 0.78, 1.15))
+    L.cyl(0.22, 0.4, (sx, sy, sz + 1.25), sack, verts=12); L.cyl(0.26, 0.05, (sx, sy, sz + 1.12), tm('cord', (0.75, 0.1, 0.1)), verts=12)
+    L.box((0.2, 0.04, 0.14), (sx - 0.3, sy - 0.42, sz + 0.3), tm('tag', (0.9, 0.85, 0.6)), rot=(0, 0, 0.15))
+    if hand:
+        L.box((0.5, 0.05, 0.08), (sx, sy - 0.44, sz + 0.7), tm('slit', (0.03, 0.03, 0.03)), rot=(0, 0, 0.1))
+        _hand((sx, sy - 0.5, sz + 0.62))
+    # letters scattered on the counter and floor
+    ps = tm('paper', (0.97, 0.95, 0.9)); rr = _rnd.Random(4)
+    for i in range(40):
+        L.box((0.26, 0.18, 0.008), (rr.uniform(-5.5, 5.5), rr.uniform(1.6, 8.0), 0.012 + i * 0.0002), ps, rot=(0, 0, rr.uniform(0, 3.1)))
+    for i in range(7):
+        L.box((0.26, 0.18, 0.008), (rr.uniform(0.4, 6.5), rr.uniform(8.7, 9.3), 1.215 + i * 0.001), ps, rot=(0, 0, rr.uniform(0, 3.1)))
+    # a hanging lantern over the counter
+    if lamp_on:
+        L.cyl(0.14, 0.3, (3.0, 8.0, 3.6), tm('lant', (0.2, 0.2, 0.2), emit=(1, 0.8, 0.45), estr=3.0), verts=10)
+        lamp((3.0, 7.9, 3.4), 140, (1, 0.75, 0.4), 0.5)
+    # lights
+    if day:
+        area((0, 8, 4.1), (0, 0, 0), 1500, 14, (1, 0.92, 0.78))
+    elif warm:
+        area((0, 8, 4.1), (0, 0, 0), 350, 12, (0.9, 0.3, 0.25)); lamp((2.0, 5.0, 2.0), 160, (1, 0.35, 0.2), 1.2)
+    else:
+        area((0, 8, 4.1), (0, 0, 0), 420, 14, (0.5, 0.58, 1.0))
+        area((0, -0.5, 1.8), (math.pi / 2, 0, 0), 260, 5, (0.6, 0.72, 1.0))
+
+@register('po_hall')
+def po_hall(mood='night'): _po_hall(mood)
+
+def _po_building(mood='night', lit=False):
+    light(mood)
+    snow_ground(); mountains()
+    wall = tm('powallx', (0.72, 0.36, 0.28))
+    L.box((14, 10, 6), (0, 10, 3), wall)
+    L.box((15, 11, 0.5), (0, 10, 6.3), tm('porsnow', (0.93, 0.95, 0.98)))
+    L.box((15, 6, 0.5), (0, 7.2, 6.7), tm('porsnow', (0.93, 0.95, 0.98)), rot=(0.3, 0, 0))
+    L.box((3.0, 0.3, 3.6), (0, 4.9, 1.8), tm('podark', (0.08, 0.1, 0.16), emit=((1.0, 0.8, 0.45) if lit else (0.35, 0.45, 0.7)), estr=(1.8 if lit else 0.5)))
+    L.box((4.4, 0.4, 0.7), (0, 4.7, 4.1), tm('posignx', (0.75, 0.1, 0.1), emit=((0.9, 0.2, 0.2) if lit else None), estr=0.6))
+    L.text('POST', (0, 4.45, 4.1), (0, -1, 0), 0.5, tm('posignink', (0.97, 0.95, 0.85)), font=L.FONT)
+    for x in (-5, 5): L.box((2.0, 0.2, 1.7), (x, 4.95, 2.6), tm('powinx', (0.5, 0.6, 0.9), emit=((1, 0.8, 0.45) if lit else (0.5, 0.6, 0.9)), estr=(1.6 if lit else 0.2)))
+    L.box((3.4, 1.8, 1.0), (-5.8, 3.4, 0.5), tm('drift', (0.93, 0.95, 0.98))); L.box((3.0, 1.6, 0.9), (5.5, 3.4, 0.45), tm('drift', (0.93, 0.95, 0.98)))
+    L.cyl(0.4, 1.4, (-8.5, 1.5, 0.7), tm('postbox', (0.75, 0.12, 0.12)), verts=16)
+    L.truck('mail', (11, -6, 0), math.radians(160), (0.8, 0.1, 0.1)) if lit is None else None
+    for x in (-26, -18, 20, 28): pine((x, 12, 0), 7)
+    for x in (-12, 14): car_snow('c%d' % x, (x, -6, 0), 0.2, (0.3, 0.35, 0.5))
+    if lit: area((0, -6, 2.8), (math.pi / 2, 0, 0), 450, 14, (1, 0.9, 0.7))
+
+@register('po_ext')
+def po_ext(mood='night'): _po_building('night' if mood not in ('dusk', 'snow') else mood, lit=False)
+
+@register('po_ext_lit')
+def po_ext_lit(mood='night'): _po_building('night', lit=True)
+
+@register('po_ext_dusk')
+def po_ext_dusk(mood='dusk'): _po_building('dusk', lit=False)
+
+@register('po_back')
+def po_back(mood='night'):
+    """the alley outside the parcel hatch: wall, steel chute, deep drift."""
+    light('night')
+    snow_ground(); mountains()
+    wall = tm('powallx', (0.72, 0.36, 0.28))
+    L.box((0.5, 14, 6), (-0.25, 8, 3), wall)
+    L.box((0.1, 1.3, 1.0), (0.05, 8, 1.2), tm('hatchf', (0.55, 0.57, 0.6)))
+    L.box((1.0, 1.3, 0.12), (0.5, 8, 0.7), tm('chute', (0.6, 0.62, 0.66)), rot=(0, 0.5, 0))
+    L.box((6, 14, 0.7), (4.0, 8, 0.35), tm('drift', (0.93, 0.95, 0.98)))
+    L.box((2.0, 2.0, 1.2), (2.4, 8, 0.6), tm('drift', (0.93, 0.95, 0.98)))
+    for x in (14, 22): pine((x, 4, 0), 7)
+    area((4, 8, 6), (0, 0, 0), 200, 14, (0.6, 0.7, 1.0))
+    lamp((1.0, 8, 2.4), 90, (1, 0.7, 0.4), 0.6)
+
+CAMS['po_hall'] = {
+    'wide': ((-6.2, 14.6, 3.7), (1.0, 3, 1.3), 22), 'counter': ((0.0, 5.0, 1.7), (3.6, 9.0, 1.4), 34), 'sack': ((2.2, 5.4, 2.0), (3.9, 8.7, 2.0), 36),
+    'door': ((0, 7.5, 1.9), (0, 0, 1.7), 28), 'pigeon': ((0.5, 8.0, 2.0), (0, 15.8, 1.8), 30), 'top': ((0, 3.5, 4.0), (0, 11, 0.4), 30),
+    'low': ((0, 3, 0.6), (0, 12, 1.2), 24), 'hatch': ((-1.0, 7.4, 1.9), (-6.9, 11.0, 1.1), 26), 'bunk': ((1.4, 10.4, 2.3), (-4.4, 13.0, 0.9), 30),
+    'lampc': ((1.6, 6.4, 1.8), (3.3, 9.0, 1.4), 36), 'back': ((6.2, 14.5, 3.4), (-2, 4, 1.4), 24), 'behind': ((-3.6, 14.6, 2.7), (3.2, 9.4, 1.3), 27),
+    'floor': ((-2, 3.2, 1.4), (2, 9, 0.1), 32), 'side': ((-6.5, 5, 2.2), (3, 9, 1.2), 26),
+}
+CAMS['po_back'] = {'wide': ((9, 3, 3.0), (0, 8, 1.0), 28), 'hatch': ((4.6, 5.6, 2.4), (0.3, 8, 1.0), 32), 'low': ((7.0, 5.0, 2.0), (0, 8, 1.2), 26), 'top': ((4, 8, 8), (0, 8, 0.5), 30)}
+for _n in ('po_ext', 'po_ext_lit', 'po_ext_dusk'):
+    CAMS[_n] = {'wide': ((-20, -16, 6), (0, 8, 3), 26), 'front': ((0, -9, 2.2), (0, 5, 3.0), 30), 'door': ((-1, -1, 1.8), (0.4, 5, 1.8), 34),
+                'aerial': ((0, -22, 20), (0, 8, 2), 30), 'low': ((4, -6, 0.6), (0, 5, 3.0), 24), 'road': ((-22, -8, 1.8), (0, 5, 3), 30)}
