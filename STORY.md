@@ -1,3 +1,11 @@
+# ADDITIONAL MANDATORY RULES (Daniel, 2026-12-26) — 50+ videos, still 17 subscribers: the stories were too tidy and not scary enough
+1. FIRST 4 SECONDS = a shock, not a setup. Open on an extreme close-up (face/eyes/hand) with a hard sting and one brutal line of at most 12 words ("One page just turned. And thirty-eight dead readers opened their eyes."). Only then explain the world rule.
+2. A SCARE OR SHOCK EVERY 60–90 SECONDS, each bigger than the last: a face that was shut and is now open, something moving that shouldn't, a sound from the wrong place, a character acting wrong. At least 5 per episode, at least 2 of them sudden (cut + sting + flash).
+3. A MIDPOINT BETRAYAL / "WAIT, WHAT?" that flips what the viewer believed (the person you protect is hiding something, the frozen one is not frozen, the rule was protecting you from a friend). Never explain it away fully.
+4. NO TIDY ENDINGS. Solve the episode's immediate problem, then end on the worst discovery plus a named unanswered question the NEXT episode promises to answer ("What is on page seventeen?"). The final card = that question. Keep one running mystery thread across episodes (recurring clue) so viewers have a reason to subscribe.
+5. REAL REACTIONS: at every scare, cut to a close-up of the face (eyes wide, mouth open, brows up) for 1–2 s BEFORE the explanation. Use dict close-up cameras {'near': i, 'dist': 1.2–1.6}. Faces must be big and readable.
+6. SHARP GRAPHICS: backgrounds render at 1920x1080 (LINE 3.4) and are downsampled in comp3d; keep zoom moves ≤ 1.22; add red/cold lighting on scare shots; never leave a character cut off or hidden behind a post.
+
 # NICHE LESSONS (Daniel, 2026-12-22) — keep our proven script style below; apply these adjustments
 Daniel: the current script style works and people engage — keep it (second person, cold open, survival logic, open loops, cliffhanger, 7–10 min).
 Adjust only this, from the best videos in our niche (views checked 2026-12-22):

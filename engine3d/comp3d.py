@@ -23,7 +23,7 @@ def bg(i):
     p = SM.get(i)
     if p not in _img:
         im = cv2.imread(p)
-        _img.clear(); _img[p] = cv2.resize(im, (W, H)) if im is not None else np.zeros((H, W, 3), np.uint8)
+        _img.clear(); _img[p] = cv2.resize(im, (1600, 900), interpolation=cv2.INTER_AREA) if im is not None else np.zeros((900, 1600, 3), np.uint8)
     return _img[p]
 
 def ease(x):
@@ -45,8 +45,9 @@ def move(img, kind, k, seed):
     ty = -my + dy * my * (2 * e - 1)
     if kind == 'shake':
         z = 1.08; tx = -(z - 1) * W / 2 + 7 * math.sin(k * 90 + seed); ty = -(z - 1) * H / 2 + 5 * math.cos(k * 77 + seed)
-    M = np.float32([[z, 0, tx], [0, z, ty]])
-    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    sc = W / img.shape[1]
+    M = np.float32([[z * sc, 0, tx], [0, z * sc, ty]])
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 rng = np.random.default_rng(5)
 FLAKES = rng.random((260, 4))  # x, y, size, speed
@@ -139,7 +140,7 @@ if __name__ == '__main__':
     T = TL[-1]['end']
     n = int(T * FPS)
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS),
-                          '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', 'video_noaudio.mp4'],
+                          '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p', 'video_noaudio.mp4'],
                          stdin=subprocess.PIPE)
     for fi in range(n):
         p.stdin.write(frame(fi / FPS).tobytes())

@@ -9,7 +9,7 @@ Thumbnail beat (Daniel's thumb "DON'T TURN THE PAGE / DAY 16"): old library at n
 | Fear | 9 | Sound before sight (the clunk, 38 books riffling like birds), heads turning at a single page, the atlas thrown at the window, a hand cracking loose at table nine, the countdown (nine minutes, seven minutes). |
 | Heart | 9 | One relationship: Mum (head librarian) frozen at her desk, and Theo, 8, her son, who reads to her with a finger on each picture and says "Say sorry to Mum". She stamps "Due, thirty" into your hand through Theo. |
 | Surprise (twist) | 8 | Midpoint (day 9): every book is stamped DUE 16 in Mum's hand — she walked the hall and marked all 38 because the council's old boiler fires a test cycle every 16 days. The goal changes from waiting to stopping it. |
-| Cliffhanger | 9 | Rescue arrives only because Mum also taped the rule outside; Theo whispers that her place behind the desk is empty; the lamp clicks on, the book turns another page, and the boiler has been dead for fourteen days. Card: "Who is still turning the pages?" |
+| Cliffhanger | 9 | Rescue arrives only because Mum also taped the rule outside; Theo whispers that her place behind the desk is empty; the lamp clicks on, the book turns another page, and the boiler has been dead for fourteen days. Card: "What is on page seventeen?" |
 | Authentic numbers | 8 | 80 W body heat, a quarter melts ≈ 1 cup/h (25 W × 3600 s = 90 kJ; 334 kJ/kg latent heat → ~0.27 kg); hall −12 °C, pipes 60 °C; frost-protection thermostat fires below 5 °C so warming the sensor above 5 stops the cycle; day 9 + 7 = day 16; 15 days earlier + day 16. |
 | Continuity | 8 | Same world rule (freeze below −10, heat wakes them, heads turn to sound), same YOU character (beanie, red scarf), 3D toon look. |
 
@@ -18,3 +18,6 @@ Survival details are new (not food/water counts): index-card language to stay si
 Open loops: (1) the page that turns by itself / the rule; (2) the DUE 16 stamps; (3) Mum's empty place and the page that turns with the boiler dead.
 Midpoint twist: day 9 — every book stamped DUE 16.
 Cliffhanger line: "The book on the round table turns one more page. And the boiler has been dead for fourteen days."
+
+## v2 rewrite (2026-12-26, Daniel: "not scary enough, shock me, make me want the next episode")
+New: 4-second shock hook (CU eyes opening), Day 5 reveal (Mum's frozen lips whisper to Theo: "page sixteen is hers"), climax end: Mum's eyes open and thaw although the boiler is dead ("Page seventeen, my love."), cliffhanger: the book stops on page 17, wet ink in Mum's hand: "Don't let him read it." Card: What is on page seventeen? Re-rendered at 1080p, bolder outlines, bigger face close-ups. All scores ≥ 8 (Hook 10, Fear 9, Surprise 9, Cliffhanger 10).

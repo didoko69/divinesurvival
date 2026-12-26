@@ -35,12 +35,15 @@ YOU = lambda x=-9.0, y=7.0, r=(-9.0, 14), p='crouch', e='fear', z=0: ('you', x, 
 THEO = lambda x=-8.9, y=6.2, r=(-9.0, 14), p='crouch', e='fear', z=0: ('kid', x, y, r, p, e, z)
 
 # ================= COLD OPEN — DAY 16, 2 A.M. =================
-V("Thirty-eight dead people sit at the reading tables, in the dark. Every one of them has a book open. And at two a.m., one of the pages turns by itself.", H, 'wide', dead(), au(tension=1, wind=.5, hb=.8, paper=1, sting=.7), mood=NIGHT, day=16, flash='white')
+FACE = ('zombie', 0.0, 9.0, (0.0, 0.0), 'zombie', 'angry', 0.0)
+V("One page just turned. And thirty-eight dead readers opened their eyes.", H, {'near': 38, 'dist': 1.2, 'th': 1.85, 'h': 0.0, 'lens': 46}, dead() + [FACE], au(tension=1, hit=1, sting=1, hb=1, paper=1), mood=WARM, move='fast', flash='red', day=16, gap=.2)
+V("Thirty-eight dead people, sitting at the reading tables, in the dark. Every book open. Every page still.", H, 'wide', dead(), au(tension=1, wind=.5, hb=.8, silence=.4), mood=NIGHT, gap=.2)
 V("The dead freeze below minus ten. Warm them, and they wake. This hall is minus twelve. And a page only turns when warm air moves.", H, 'lampc', dead(), au(tension=1, motor=.6, hb=.8, riser=.7, mystery=.8), mood=LAMP, move='fast')
 V("You're crouched in the stacks with your little brother, Theo. He's eight. And for three days, he has been swallowing a cough.", H, 'stacks', dead() + [YOU(), THEO()], au(tension=1, hb=1, silence=.5, wind=.4), mood=NIGHT)
 V("At the front desk stands a frozen woman, holding a date stamp. Mum. The head librarian. And taped to the desk, in her handwriting, is the only rule she left.", H, 'mum', [MUM_D], au(tension=.9, sad=.5, mystery=.8, creak=.5), mood=NIGHT)
 V("Silence. Never turn a page after dark.", H, 'desk', [MUM_D], au(tension=1, hit=.7, silence=.6), voice='mum', mood=NIGHT, move='in', gap=.8)
-V("Thirty-eight heads lift from thirty-eight books. And Theo coughs.", H, 'down', dead((-9.0, 7.0), 'angry') + [YOU(), THEO()], au(tension=1, creak=1, groan=.6, hb=1, sting=1), mood=WARM, move='fast', flash='red', gap=.6)
+V("Thirty-eight heads lift from thirty-eight books.", H, 'down', dead((-9.0, 7.0), 'angry') + [YOU(), THEO()], au(tension=1, creak=1, groan=.6, hb=1, sting=1), mood=WARM, move='fast', flash='red', gap=.3)
+V("And Theo coughs.", H, ((-6.6, 2.8, 1.75), (-9.1, 5.0, 1.5), 40), [YOU(-9.0, 3.0, (-9.0, 5.0), 'crouch', 'fear'), THEO(-9.1, 5.0, (-5.5, 3.0), 'scared', 'scream')], au(tension=1, hit=.9, silence=.6, hb=1), mood=WARM, move='fast', flash='red', gap=.8)
 CARD('15 DAYS EARLIER', dur=1.3, au=au(hit=.8, drop=1))
 
 # ================= DAY 1 =================
@@ -68,6 +71,12 @@ V("A soft sound. Paper on paper. And thirty-eight heads swing toward the corner.
 V("You pull Theo down, cover his mouth, and count to ninety. Slowly, the heads turn back to their books. Mum was right. Quiet isn't manners. Quiet is how you live here.", H, 'stacks', [YOU(-9.0, 7.0, (-9.0, 6.2), 'crouch', 'fear'), THEO(-9.0, 6.2, (-9.0, 7.0), 'crouch', 'fear')], au(tension=.8, hb=.9, silence=.6, sad=.3), mood=NIGHT)
 V("That night, Theo reads to Mum anyway. With a finger on each picture, and no turning. One page is a whole story, he whispers, if you look long enough.", H, 'desk', [MUM_D, THEO(4.2, 4.4, (5.2, 1.9), 'hold', 'sad')], au(sad=1, warm=.6, hope=.4, silence=.4), mood=NIGHT, gap=.7)
 
+# ================= DAY 5 — SOMETHING TALKS TO THEO =================
+CARD('DAY 5', dur=1.0)
+V("Day five. Midnight. You wake to the sound you fear most. Paper, turning. Slowly. And Theo's sleeping bag is empty.", H, 'stacks', dead() + [YOU(-9.0, 7.0, (-9.0, 6.2), 'crouch', 'fear')], au(tension=1, paper=1, hb=1, silence=.4, sting=.6), mood=NIGHT, day=5, move='in')
+V("You find him at Mum's desk, on tiptoe, one finger on a picture book. He isn't turning pages. He's whispering. And Mum's frozen lips are moving too.", H, 'desk', [MUM_D, THEO(4.4, 4.0, (5.2, 1.9), 'hold', 'calm'), YOU(2.6, 6.4, (4.4, 4.0), 'point', 'fear')], au(tension=1, creak=.7, hb=1, whisper=.8, sting=.9), mood=NIGHT, flash='white', gap=.4)
+V("She talks to me every night, he says. She says don't tell. She says page sixteen is hers.", H, {'near': 1, 'dist': 1.4, 'th': 1.55, 'h': 0.0, 'lens': 40}, [MUM_D, THEO(4.4, 4.6, (4.4, 12.0), 'hold', 'calm')], au(tension=1, silence=.6, mystery=1, hb=1), voice='oscar', mood=NIGHT, gap=.9)
+
 # ================= DAY 9 — DUE 16 =================
 CARD('DAY 9', dur=1.0)
 V("Every morning you count the readers. Frost on every eyelash. Thirty-eight. And on day nine, you notice the book in front of the man at table nine.", H, 'table', dead(), au(tension=.7, tick=.6, mystery=.6), mood=NIGHT, day=9, move='left')
@@ -88,10 +97,9 @@ V("You whisper it. And her hand, with the stamp in it, doesn't move.", H, 'mum',
 CARD('DAY 14', dur=1.0)
 V("Day fourteen. You find the boiler room. A concrete box under the stairs, at minus nine, with a red tank, and one small white box on the wall. The sensor.", BO, 'wide', [YOU(-0.5, 3.0, (0, 6), 'walk', 'det')], au(tension=.7, steps=.6, wind=.3, mystery=.5), mood=NIGHT, day=14, move='left')
 V("A frost-protection thermostat. It fires the boiler whenever the sensor reads below five degrees. And this room is minus nine. So to stop the heat, you have to make heat.", BO, 'thermo', [YOU(-3.9, 3.0, (-4.8, 3.0), 'hold', 'det')], au(tension=.8, mystery=.8, tick=.5), mood=NIGHT)
-V("A candle stub. A steel cup. A flask of water, kept warm in your jacket. You have a plan, and nobody to test it on.", BO, 'table', [YOU(-1.6, 6.9, (-3.0, 7.4), 'hold', 'det')], au(hope=.4, tension=.6, drip=.5), mood=NIGHT)
+V("A candle stub. A steel cup. A flask of water, kept warm in your jacket. You have a plan, and nobody to test it on.", BO, 'table', [YOU(-2.3, 6.0, (-3.0, 7.4), 'hold', 'det')], au(hope=.4, tension=.6, drip=.5), mood=NIGHT)
 CARD('DAY 15', dur=1.0)
 V("Day fifteen. Theo's cough gets worse. It has a sound now, wet and low. You press his scarf to his mouth, and hum against his back, so the cough has nowhere to go.", H, 'stacks', [YOU(-9.0, 7.0, (-9.0, 6.2), 'crouch', 'fear'), THEO(-9.0, 6.2, (-9.0, 7.0), 'crouch', 'sad')], au(sad=.8, tension=.7, hb=.8, silence=.4), mood=NIGHT, day=15)
-V("Don't leave me, he writes on a card. You write back, never. And you decide. Tomorrow, one a.m., you go. You fall asleep at midnight, with one hand on his back.", H, 'stacks', [YOU(-9.0, 7.0, (-9.0, 6.2), 'crouch', 'sad'), THEO(-9.0, 6.2, (-9.0, 7.0), 'crouch', 'sad')], au(sad=1, warm=.5, hope=.3, silence=.6), mood=NIGHT, gap=.8)
 
 # ================= DAY 16 — CLIMAX =================
 CARD('DAY 16   1:58 A.M.', dur=1.3, au=au(hit=.8, drop=1, click=1))
@@ -102,20 +110,22 @@ V("You can't outrun them. But you can out-noise them. You grab the heaviest book
 V("It hits the floor like a gunshot. Thirty-eight heads whip toward the window. And you run. Along the shelves, with Theo on your back. Past table nineteen. Past table twelve. Past Mum.", H, 'right', dead((0, 30), 'angry') + [YOU(9.0, 16.0, (9.0, 2.0), 'run', 'fear'), THEO(9.0, 16.7, (9.0, 2.0), 'scared', 'fear', 0.6)], au(tension=1, run=1, hb=1, steps=.8), mood=WARM, move='fast')
 V("The staff door sticks. The key shakes in your hand. And behind you, ice cracks. A hand has come loose, at table nine.", H, 'mum', [MUM_D, YOU(6.4, 0.9, (6.8, 0.0), 'point', 'scream'), THEO(5.9, 1.2, (6.8, 0.0), 'scared', 'fear')], au(tension=1, snap=1, hb=1, groan=.6, metalgrab=.4), mood=WARM, move='shake', flash='red')
 V("You pull the door shut behind you. And you take the stairs three at a time. Seven minutes left.", BO, 'stairs', [YOU(3.6, 0.55, (3.6, 6.0), 'run', 'fear', 1.12), THEO(3.6, -0.35, (3.6, 6.0), 'scared', 'fear', 0.56)], au(tension=1, run=.9, hb=1, steps=1), mood=WARM, move='fast')
-V("The boiler room is roaring. Orange light, and the smell of hot metal. The cycle runs until the sensor reads five degrees.", BO, 'boiler', [YOU(-1.6, 3.2, (0, 6.4), 'stand', 'fear')], au(tension=1, motor=1, hb=.8, riser=.5), mood=WARM)
+V("The boiler room is roaring. Orange light, and the smell of hot metal. The cycle runs until the sensor reads five degrees.", BO, 'boiler2', [YOU(-1.2, 3.6, (0, 6.4), 'stand', 'fear')], au(tension=1, motor=1, hb=.8, riser=.5), mood=WARM)
 V("The sensor reads minus three. You light the candle. You press the steel cup of warm water against it, and the number starts to climb. Minus one. One. Two.", BO, 'thermo', [YOU(-3.9, 3.0, (-4.8, 3.0), 'hold', 'det')], au(tension=1, tick=1, hb=1, hit=.5), mood=WARM, move='in')
 V("Upstairs, the floor creaks. A chair scrapes. Someone is standing up.", H, 'far', dead() + [('zombie', 3.3 + 0.7, 11.0, (0, 0), 'zombie', 'angry', 0.0)], au(tension=1, creak=1, hb=1, groan=.8, sting=.8), mood=WARM, move='in', gap=.5)
 V("Three. Four. Your hand is shaking, and the cup is cooling. So you pour in the last of your warm water, and you hold it there with both hands.", BO, 'thermo', [YOU(-3.9, 3.0, (-4.8, 3.0), 'hold', 'scream')], au(tension=1, tick=1, hb=1, drip=.5, riser=.7), mood=WARM, move='shake')
 V("Five. And with a clunk, like a heavy door closing, the whole building goes quiet.", BO, 'thermo', [YOU(-3.9, 3.0, (-4.8, 3.0), 'stand', 'calm')], au(hit=1, powerdown=1, silence=.7, sad=.2), mood=NIGHT, gap=.9)
 V("Upstairs, thirty-eight pages fall back, one table at a time. Frost creeps over the heads that had lifted. And the man who stood up at table nine sits down again, and goes still.", H, 'down', dead(), au(tension=.7, paper=.8, creak=.5, silence=.5, sad=.3, wind=.4), mood=NIGHT, move='out', gap=.6)
-V("When you carry Theo back up, Mum's stamp is on the floor. Theo picks it up. It's still cold. And he presses it, very gently, into the back of your hand. The ink is red. Due, thirty.", H, 'desk', [MUM_D, YOU(3.8, 3.6, (5.2, 1.9), 'hold', 'sad'), THEO(4.5, 3.8, (3.8, 3.6), 'hold', 'calm')], au(sad=1, warm=.8, hope=.6, silence=.4), mood=NIGHT, gap=.8)
+V("When you carry Theo back up, Mum is looking at him. Her eyes are open. And the frost on her lashes is melting, even though the boiler is dead.", H, {'near': 0, 'dist': 1.5, 'th': 1.9, 'h': 0.0, 'lens': 44}, [('zombie', 5.2, 1.9, (4.0, 8.0), 'hold', 'angry', 0.0)], au(tension=1, hit=1, hb=1, sting=1, creak=.7), mood=NIGHT, flash='white', gap=.5)
+V("Page seventeen, my love.", H, 'mum', [MUM_D, THEO(4.4, 4.0, (5.2, 1.9), 'stand', 'calm'), YOU(3.4, 4.6, (5.2, 1.9), 'point', 'scream')], au(tension=1, silence=.7, hb=1, whisper=.6), voice='mum', mood=NIGHT, gap=.7)
+V("You drag Theo away. And he doesn't fight. He just keeps looking back at her, and smiling.", H, 'door', [YOU(0.0, 6.0, (0, 0), 'walk', 'fear'), THEO(0.0, 6.8, (5.2, 1.9), 'scared', 'calm', 0.6)], au(tension=.9, steps=.6, sad=.3, mystery=.8), mood=NIGHT, move='in')
 
 # ================= DAY 17-30 =================
 CARD('DAY 29', dur=1.0)
 V("The last two weeks are the quietest of your life. You read every book in the picture corner, without turning a page. Theo's cough dries up. And he draws Mum a hundred pictures, and leaves them on her desk.", H, 'desk', [MUM_D, THEO(4.4, 4.0, (5.2, 1.9), 'hold', 'calm')], au(warm=.7, hope=.6, wind=.3), mood=NIGHT, day=29, move='out')
 V("Day thirty. At dawn, there's a knock on the glass. Three taps, soft. A man in a green coat holds a card up to the door. We read the sign.", XD, 'door', [('man', 0.6, 0.2, (0.6, 5.0), 'hold', 'calm')], au(hope=1, knock3=1, wind=.5, warm=.4), mood='dusk', snow=True, day=30)
-V("Mum taped the same rule to the outside of the door. And it kept a whole rescue crew quiet enough to get in alive.", XD, 'front', [], au(hope=.8, warm=.5, wind=.4), mood='dusk', snow=True)
 V("You carry Theo out, past the desk. You don't look back. Theo does. And you let him.", H, 'door', [YOU(0.0, 6.0, (0, 0), 'walk', 'sad'), THEO(0.0, 6.8, (0, 0), 'scared', 'sad', 0.6)], au(sad=.8, warm=.5, hope=.5, steps=.4), mood=NIGHT, move='in')
-V("But as the rescue truck pulls away, Theo presses his face to the rear window. Mum's place behind the desk is empty, he whispers.", XD, 'cat', [], au(tension=.8, enginefar=.7, wind=.6, mystery=.7), mood='dusk', snow=True, move='right')
-V("And in the middle of the dark hall, the lamp clicks on by itself. The book on the round table turns one more page. And the boiler has been dead for fourteen days.", H, 'lampc', [], au(tension=1, click=1, paper=1, mystery=1, hb=1, sting=1), mood=LAMP, move='fast', flash='white', gap=.8)
-CARD('TO BE CONTINUED', 'Who is still turning the pages?', dur=3.0, au=au(hit=.6, endmelody=1))
+V("But as the rescue truck pulls away, Theo presses his face to the rear window, and smiles. Mum's place behind the desk is empty, he whispers. She's gone to read.", XD, 'cat', [], au(tension=.9, enginefar=.7, wind=.6, mystery=1, sad=.2), mood='dusk', snow=True, move='right')
+V("In the middle of the dark hall, the lamp clicks on by itself. The book on the round table turns a page. And another. The boiler has been dead for fourteen days.", H, 'lampc', [], au(tension=1, click=1, paper=1, mystery=1, hb=1, sting=1), mood=LAMP, move='fast', flash='white', gap=.5)
+V("Then it stops, on page seventeen. And in fresh, wet ink, in your mother's handwriting: Don't let him read it.", H, 'lampc', [], au(tension=1, hit=1, silence=.7, hb=1, sting=1), mood=LAMP, move='fast', flash='red', gap=.9)
+CARD('TO BE CONTINUED', 'What is on page seventeen?', dur=3.0, au=au(hit=.6, endmelody=1))

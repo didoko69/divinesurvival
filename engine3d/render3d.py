@@ -70,7 +70,7 @@ def cam_for(s, placed):
 
 t0 = time.time()
 for (setname, mood), shots in jobs.items():
-    K.setup(samples=int(os.environ.get('SAMPLES', 8)))
+    K.setup(w=int(os.environ.get('RW', 1920)), h=int(os.environ.get('RH', 1080)), samples=int(os.environ.get('SAMPLES', 8)), line=float(os.environ.get('LINE', 3.4)))
     if mood:
         K.SETS[setname](mood)
     else:
