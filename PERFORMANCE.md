@@ -169,3 +169,44 @@ Sources: Zapier YouTube API (channel + public video stats at 2026-12-20 ~11:00 U
 1. **Personal stake by 1:00.** One vulnerable person you protect + one frozen infected who is someone to them, said in the cold open (School model: 2:42 avg). Goal: every long video ≥ 2:00 avg.
 2. **Everyday place + honest DAY stamp.** After Daniel's Dam/Tunnel/Mine, run Gas Station → Hospital → Cinema → Library → Post Office; thumbnail DAY ≤ 30 = the climax day; keep the usual 18:30–18:45 UTC upload slot.
 3. **Shorts payoff = a frozen body moving.** "<frozen person in a place>… And <it started breathing / its eyes opened / its hand moved>". No objects, no "you", no numbers.
+
+## 2026-12-27 weekly review
+Sources: Zapier YouTube API (channel + public video stats at 2026-12-27 ~11:00 UTC), YouTube Analytics video report 2026-11-29→12-26, daily report 12-13→12-26 (channel data stops at 12-22; per-video data reaches ~12-25, so Library/Post Office have public counts only), 365-day totals 2025-12-27→2026-12-26, traffic sources + search terms 12-20→12-26. vidIQ outliers "30 days trapped zombie survival story", this month, ≤200K subs (5 credits; 92 left, renew 01-22).
+
+**Channel:** 6,425 views (+815 since 12-20, was +1,042 the week before), 17 subscribers (+0), 66 videos (+12: 8 long + 4 Shorts).
+**Monetization:** subs 17 / 1,000 (1.7%) · public watch hours last 365 d ≈ 51.4 h / 4,000 (1.29%) — 3,084 min, 6,435 views, +21/−4 subs.
+**Daily views:** 336 (12-19, Ice Hotel Short) → 326 (12-20, Dam Short) → 165 → 98 (12-22). Every spike this month is a Short; without one the channel sits at ~100/day.
+**Traffic 12-20→12-26:** Shorts feed 229 (33 min) · search 160 (22 min) · suggested 159 (150 min = most watch time) · browse 127 (41 min) · channel 11.
+**Search terms:** "divine hands full story" 125 views — all on the Dam Short (130 of its 288 views came from search). Short viewers went looking for the full story, typed the channel name + the Short's image, and landed on the Short again instead of the long video.
+
+| Video | Upload (UTC) | Public views | Views/day | Avg dur | Avg view % | Subs |
+|---|---|---|---|---|---|---|
+| Short: A Grey Hand In The Crack… And Its Fingers Twitched (Dam) | 12-20 18:30 | **288** | ~41 | 0:14 | 28.5% | 0 |
+| Short: A Dead Man's Lamp Lit… And He Started Walking (Tunnel) | 12-21 | 9 | ~1.5 | 0:08 | 14.3% | 0 |
+| Short: A Frozen Miner's Hand… And One Finger Just Lifted (Mine) | 12-22 | 37 | ~8 | 0:22 | **45.0%** | 0 |
+| Short: Six Dead Patients Sat Up… And One Turned Her Head (Hospital) | 12-23 19:33 | 34 | ~9 | 0:20 | 39.5% | 0 |
+| 30 Days Trapped In A Snowed-In Post Office (3D) — no Short | 12-27 09:08 | 2 | – | n/a | n/a | – |
+| 30 Days Trapped In A Snowed-In Library (3D) — no Short | 12-26 13:40 | 2 | ~2 | n/a | n/a | – |
+| 30 Days Trapped In A Snowed-In Cinema (3D) — Short throttled, never posted | 12-24 19:33 | **3** | ~1 | 0:39 | 8.0% | 0 |
+| 30 Days Trapped In A Snowed-In Hospital (3D) | 12-23 19:31 | 10 | ~3 | **3:17** | **35.3%** (8 views) | 0 |
+| 30 Days Trapped In A Snowed-In Gas Station (3D) — no Short | 12-23 13:59 | 38 | ~10 | 0:48 | 12.1% | 0 |
+| 30 Days Trapped In A Snowed-In Mine | 12-22 | 13 | ~3 | 2:36 | 32.2% (11 views) | 0 |
+| 30 Days Trapped In A Mountain Tunnel | 12-21 | 69 | ~12 | **0:33** | **6.4%** | 0 |
+| **30 Days Trapped At A Frozen Dam** | 12-20 | **104** | ~15 | 1:11 | 14.1% | 0 |
+| Last week's, lifetime now: School 209 (2:54, 32.1%, +1), Observatory 207 (1:32, 17.7%, +1), Ice Hotel 89 (0:53, 10.0%), Ski Resort Hotel 49 (1:32, 19.3%), Supermarket 32; Train 385 still the top long video; Shorts Face In The Ice 999, Sleeper Started Breathing 186 | | | | | | |
+
+**Best:** long — Frozen Dam (104 views, the only new long video that got its Short live the same evening and the Short took off). Best retention: Hospital 3:17 / 35.3% and Mine 2:36 / 32.2% (tiny samples, 8–11 views) — both open on a person to protect inside the place, the personal-stake rule from last week holding. Short — Dam "Fingers Twitched" 288 (body-moving payoff confirmed again); Mine Short held 45%.
+**Worst:** the four newest long videos got 2–38 views. What they share is not the 3D look (Hospital, the one with retention data, kept viewers best) but the missing Short (Gas Station, Cinema, Library, Post Office had none — 429 throttle) and a broken schedule: two long videos on 12-23 (13:59 + 19:31), Library at 13:40, Post Office at 09:08 UTC, no upload 12-25. Tunnel held only 0:33 / 6.4%: its hook ("lights that walk") is a mystery object, not a frozen person; its Short ("Lamp Lit") got 9 views — object payoffs lose again.
+**Retention:** long videos with a personal stake by 1:00 (School 2:54, Hospital 3:17, Mine 2:36) beat the ones without (Tunnel 0:33, Ice Hotel 0:53, Dam 1:11). Average view % is still under 35% on everything but Hospital → keep the STORY.md §1 rules.
+**vidIQ outliers (this month, small channels):** "Zombie Outbreak Starts in 72 Hours, And Only YOU Know" 93K (609-sub channel, 66×), "…Hits in 7 Days – Nobody Believes You" 190K (22×), "The Safest Floor in a Zombie Apocalypse | Day 1 to 100 (Full Story)" 47K (32×), "What's Behind 800 Locked Doors…" 29K, "100 Days on a Train That Can Never Stop" (26-sub channel, 24×). Premise/mystery titles and "(Full Story)" long cuts break out; plain "30 Days Trapped In <place>" did not appear this month. The planned premise titles (s2e33 "The Frozen Bus Driver Still Stops At Every Stop", s2e34, s2e36) already follow this — kept as planned; no SERIES.md title change until we have their numbers.
+
+### Changes made this review
+- RUNBOOK.md 9b: no long video without its Short; a throttled Short is uploaded first thing next run; Short titles carry the long video's place word, description line 1 "Full story ▶ 30 Days Trapped In <Place>" + link, long-video description/tags carry the Short's hook words (from the "divine hands full story" search).
+- RUNBOOK.md: one long video per day, live 18:30–18:45 UTC; a missed slot moves to the next day's slot, never a morning upload or a double day.
+- Pending Shorts to post on the next run: Cinema ("A Frozen Cinema Crowd… And Every Head Just Turned", short.mp4 on the media branch). Gas Station, Library and Post Office have no Short built — cut them if time allows (oldest last).
+- Needs Daniel (still): set "Related video" on each Short in Studio (this week proves it matters: 125 people searched for the full story) — start with the Dam Short → Frozen Dam; retitle S1E3 (ferry). YouTube/Zapier 429 throttling 12-24→12-27 cost 4 Shorts — consider fewer API calls per run or a paid Zapier plan.
+
+### Apply next
+1. **Never ship a long video without its Short.** Short live the same evening; if throttled, the next run posts the pending Short before anything else. (Dam + 288-view Short → 104 views; four no-Short videos → 2–38.)
+2. **Make the full story findable from the Short.** Short title uses the long video's place word, end card + description line 1 "Full story ▶ 30 Days Trapped In <Place>" with the link, and the long video's description/tags repeat the Short's hook words — 125 people searched "divine hands full story" this week and never found the long video.
+3. **One long video a day at 18:30–18:45 UTC, opening on a frozen person who matters.** No morning uploads, no double days; the cold open shows a frozen person tied to someone you protect, not a mystery object (Hospital 3:17 / Mine 2:36 vs Tunnel "walking lights" 0:33).
