@@ -1158,3 +1158,176 @@ CAMS['po_back'] = {'wide': ((9, 3, 3.0), (0, 8, 1.0), 28), 'hatch': ((4.6, 5.6, 
 for _n in ('po_ext', 'po_ext_lit', 'po_ext_dusk'):
     CAMS[_n] = {'wide': ((-20, -16, 6), (0, 8, 3), 26), 'front': ((0, -9, 2.2), (0, 5, 3.0), 30), 'door': ((-1, -1, 1.8), (0.4, 5, 1.8), 34),
                 'aerial': ((0, -22, 20), (0, 8, 2), 30), 'low': ((4, -6, 0.6), (0, 5, 3.0), 24), 'road': ((-22, -8, 1.8), (0, 5, 3), 30)}
+
+
+# ================================================================ ICE-LOCKED SHIP (S2E23)
+def _ship(mood='night', hatch_open=False):
+    light('night' if mood not in ('dusk',) else 'dusk')
+    ice = tm('seaice', (0.78, 0.88, 0.98)); snow = tm('snow', (0.93, 0.95, 0.98))
+    L.plane((900, 900), (0, 0, 0), ice)
+    random.seed(23)
+    for i in range(26):                       # pressure-ridge slabs + floes around the hull
+        side = random.choice((-1, 1)); x = side * random.uniform(7.5, 20); y = random.uniform(-6, 62)
+        L.box((random.uniform(1.5, 4.5), random.uniform(1.2, 3.5), random.uniform(0.5, 1.6)), (x, y, 0.35), tm('slab', (0.62, 0.78, 0.95)),
+              rot=(random.uniform(-.3, .3), random.uniform(-.3, .3), random.uniform(0, 3)))
+    for i in range(10):
+        L.box((random.uniform(3, 7), random.uniform(2, 5), random.uniform(0.6, 1.2)), (random.uniform(-40, 40), random.uniform(70, 160), 0.3), tm('slab', (0.72, 0.85, 0.98)),
+              rot=(random.uniform(-.2, .2), random.uniform(-.2, .2), random.uniform(0, 3)))
+    rust = tm('rusthull', (0.55, 0.24, 0.13)); rust2 = tm('rusthull2', (0.42, 0.18, 0.1))
+    L.box((12, 48, 6.2), (0, 24, 2.0), rust)
+    L.box((8.5, 8.5, 6.2), (0, 48, 2.0), rust, rot=(0, 0, math.pi / 4))
+    L.box((12.1, 48, 0.6), (0, 24, -0.2), rust2); L.box((12.2, 48, 0.5), (0, 24, 4.2), tm('hullstripe', (0.7, 0.62, 0.5)))
+    deck = tm('deckm', (0.3, 0.2, 0.17))
+    L.box((11.8, 48, 0.2), (0, 24, 5.1), deck); L.box((8.4, 8.4, 0.2), (0, 48, 5.13), deck, rot=(0, 0, math.pi / 4))
+    L.box((11.2, 43, 0.12), (0, 22, 5.22), snow); L.box((7.6, 7.6, 0.12), (0, 48, 5.30), snow, rot=(0, 0, math.pi / 4))
+    rail = tm('railm', (0.55, 0.28, 0.16))
+    for sx in (-1, 1):                         # bulwark + rail
+        L.box((0.18, 48, 1.0), (sx * 5.85, 24, 5.7), rust2); L.box((0.3, 48, 0.12), (sx * 5.85, 24, 6.26), snow)
+        for y in range(1, 48, 3): L.box((0.1, 0.1, 0.9), (sx * 5.7, y, 6.3), rail)
+        L.box((0.07, 48, 0.07), (sx * 5.7, 24, 6.7), rail); L.box((0.07, 48, 0.07), (sx * 5.7, 24, 6.2), rail)
+        L.box((8.5, 0.18, 1.0), (sx * 3, 51, 5.7), rust2, rot=(0, 0, -sx * math.pi / 4)); L.box((8.5, 0.07, 0.07), (sx * 3, 51, 6.7), rail, rot=(0, 0, -sx * math.pi / 4))
+    # superstructure at the stern
+    wall = tm('ssw', (0.78, 0.78, 0.74)); roofm = tm('ssr', (0.3, 0.32, 0.36))
+    L.box((11, 9, 6), (0, 6.5, 8.2), wall); L.box((9.5, 7, 3.2), (0, 6.5, 12.8), wall); L.box((10, 7.6, 0.4), (0, 6.5, 14.6), snow)
+    L.box((11.2, 9.2, 0.3), (0, 6.5, 11.3), snow)
+    lit = mood in ('night', 'dusk')
+    L.box((9.0, 0.12, 1.3), (0, 10.0, 12.9), tm('brwin', (0.12, 0.16, 0.22), emit=(1.0, 0.72, 0.35), estr=2.2))
+    for x in (-4, -2, 2, 4): L.box((1.0, 0.12, 1.0), (x, 11.05, 8.7), tm('dkwin', (0.1, 0.12, 0.18), emit=(0.45, 0.6, 0.9), estr=0.25))
+    L.box((1.6, 0.12, 2.4), (0, 11.05, 7.0), tm('dkdoor', (0.5, 0.22, 0.12)))
+    L.cyl(1.5, 4.2, (0, 3.2, 16.8), tm('funnel', (0.75, 0.12, 0.1)), verts=20); L.cyl(1.55, 0.7, (0, 3.2, 18.8), tm('funneltop', (0.08, 0.08, 0.1)), verts=20)
+    L.cyl(0.15, 9, (0, 6.5, 19.2), tm('mast', (0.35, 0.35, 0.38)), verts=8)
+    L.sphere(0.22, (0, 6.5, 23.8), tm('redlight', (1, 0.1, 0.1), emit=(1, 0.1, 0.1), estr=5.0))
+    # derricks
+    for y, mx in ((18, 4.2), (40, -4.2)):
+        sg = 1 if mx > 0 else -1
+        L.cyl(0.28, 9, (mx, y, 9.6), tm('derrick', (0.5, 0.5, 0.52)), verts=10)
+        L.cyl(0.14, 9, (mx - sg * 3.0, y, 11.0), tm('derrick', (0.5, 0.5, 0.52)), rot=(0, sg * 0.9, 0), verts=8)
+    # cargo hatch amidships
+    cm = tm('coaming', (0.22, 0.25, 0.3))
+    if hatch_open:
+        for (s, loc) in (((8.2, 0.4, 1.1), (0, 24.2, 5.8)), ((8.2, 0.4, 1.1), (0, 35.8, 5.8)), ((0.4, 12, 1.1), (-4.0, 30, 5.8)), ((0.4, 12, 1.1), (4.0, 30, 5.8))):
+            L.box(s, loc, cm)
+        L.box((7.6, 11.4, 0.1), (0, 30, 5.25), tm('holdglow', (1.0, 0.5, 0.15), emit=(1.0, 0.35, 0.08), estr=0.35))
+        L.box((7.6, 4.0, 0.3), (0.6, 38.8, 5.9), tm('cover', (0.3, 0.4, 0.5)), rot=(0.05, 0, 0.1))
+        lamp((0, 30, 8.0), 220, (1.0, 0.6, 0.3), 1.5)
+    else:
+        L.box((8.2, 12.2, 1.1), (0, 30, 5.8), cm); L.box((7.6, 11.6, 0.2), (0, 30, 6.4), tm('cover', (0.3, 0.4, 0.5))); L.box((7.4, 11.4, 0.15), (0, 30, 6.56), snow)
+    # portholes on both sides, one warm and lit (the Captain's lamp)
+    for y in range(4, 47, 4):
+        for sx in (-1, 1):
+            on = (sx == 1 and y == 24)
+            L.cyl(0.42 if on else 0.32, 0.22, (sx * 6.05, y, 2.9), tm('portlit' if on else 'portdk', (1, 0.75, 0.4) if on else (0.1, 0.13, 0.2), emit=((1, 0.62, 0.2) if on else None), estr=(1.6 if on else 1.0)), rot=(0, math.pi / 2, 0), verts=16)
+            if on: L.cyl(0.55, 0.12, (sx * 6.0, y, 2.9), L.mat('brass', (0.55, 0.45, 0.2), 0.3, 0.6), rot=(0, math.pi / 2, 0), verts=16)
+    if hatch_open is False: lamp((8.5, 24, 3.0), 70, (1, 0.7, 0.4), 1.0)
+    # boarding ladder on the starboard hull
+    lad = L.mat('ladder', (0.55, 0.58, 0.62), 0.5, 0.5)
+    L.box((0.08, 0.08, 6.3), (6.15, 27.7, 3.15), lad); L.box((0.08, 0.08, 6.3), (6.15, 28.3, 3.15), lad)
+    for k in range(14): L.box((0.08, 0.6, 0.07), (6.15, 28.0, 0.35 + k * 0.45), lad)
+    # icicles on rails
+    random.seed(4)
+    for i in range(30):
+        sx = random.choice((-1, 1)); y = random.uniform(3, 46)
+        bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.09, depth=random.uniform(.5, 1.5), location=(sx * 5.95, y, 5.4), rotation=(math.pi, 0, 0))
+        bpy.context.active_object.data.materials.append(tm('icicle', (0.8, 0.92, 1.0)))
+    # moon
+    L.sphere(7, (-120, 230, 120), tm('moon', (0.95, 0.97, 1), emit=(0.9, 0.95, 1.0), estr=4.0))
+    area((0, 24, 30), (0, 0, 0), 9000, 40, (0.55, 0.65, 1.0))
+    area((0, 30, 12), (0, 0, 0), 2500, 30, (0.6, 0.7, 1.0))
+
+@register('sh_ext')
+def sh_ext(mood='night'): _ship(mood, False)
+@register('sh_ext_open')
+def sh_ext_open(mood='night'): _ship(mood, True)
+
+_SH = {
+    'wide': ((-36, -16, 13), (0, 26, 6), 26), 'hull': ((15, 15, 2.6), (6, 25, 3.2), 32), 'ladder': ((12.5, 19, 3.6), (5.6, 28, 5.6), 30),
+    'deck': ((0, 14, 8.2), (0, 44, 6.5), 28), 'deckback': ((0, 44, 8.2), (0, 14, 8.5), 28), 'bow': ((0, 38, 7.2), (0, 52, 6.3), 32),
+    'low': ((2, 18, 5.6), (0, 38, 6.6), 26), 'aerial': ((0, -14, 70), (0, 28, 0), 30), 'hatch': ((6, 22, 8.2), (0, 30, 5.6), 30),
+    'ice': ((14, 38, 1.6), (0, 26, 4.5), 24), 'port': ((-16, 24, 3.4), (-6, 26, 5), 30), 'stern': ((-10, -10, 8), (0, 10, 10), 28),
+    'rail': ((2.4, 46, 7.4), (5.0, 12, 6.0), 28), 'cabin': ((3, 18, 6.6), (0, 10.5, 8.5), 30), 'ice2': ((16, 4, 1.8), (4, 24, 4.2), 26),
+}
+CAMS['sh_ext'] = dict(_SH); CAMS['sh_ext_open'] = dict(_SH)
+
+@register('sh_mess')
+def sh_mess(mood='night'):
+    cold = mood == 'cold'
+    light('night')
+    wall = tm('mwall', (0.34, 0.4, 0.38)); wall2 = tm('mwall2', (0.28, 0.33, 0.32))
+    L.box((8.4, 8, 0.1), (0, 3.4, -0.05), tm('mfloor', (0.22, 0.17, 0.14)))
+    L.box((0.2, 8, 3.0), (-4.2, 3.4, 1.5), wall); L.box((0.2, 8, 3.0), (4.2, 3.4, 1.5), wall)
+    L.box((8.4, 0.2, 3.0), (0, 7.4, 1.5), wall2); L.box((8.4, 0.2, 3.0), (0, -0.6, 1.5), wall2)
+    L.box((8.4, 8, 0.2), (0, 3.4, 3.0), tm('mceil', (0.25, 0.28, 0.27)))
+    L.box((8.4, 0.12, 0.3), (0, 7.28, 0.15), tm('mbase', (0.16, 0.18, 0.18)))
+    # rule painted on the back wall
+    pw = tm('paint', (0.95, 0.92, 0.8), emit=(0.95, 0.92, 0.8), estr=0.5)
+    L.text('COUNT THE CREW AT DAWN.', (0, 7.27, 2.4), (0, -1, 0), 0.42, pw, font=L.FONT)
+    L.text('ELEVEN. IF TEN - SOMEONE IS INSIDE.', (0, 7.27, 1.8), (0, -1, 0), 0.3, tm('paintred', (0.95, 0.25, 0.18), emit=(0.95, 0.25, 0.18), estr=0.5), font=L.FONT)
+    # porthole + frost
+    L.cyl(0.5, 0.2, (-3.2, 7.2, 0.95), tm('mport', (0.55, 0.62, 0.8), emit=(0.5, 0.6, 0.9), estr=0.8), rot=(math.pi / 2, 0, 0), verts=20)
+    L.cyl(0.62, 0.12, (-3.2, 7.2, 0.95), L.mat('mbrass', (0.55, 0.45, 0.2), 0.3, 0.6), rot=(math.pi / 2, 0, 0), verts=20)
+    # long table with twelve cups and plates
+    wood = tm('mtable', (0.5, 0.33, 0.18))
+    L.box((1.5, 4.2, 0.1), (0, 3.9, 0.9), wood)
+    for lx in (-0.6, 0.6):
+        for ly in (2.2, 5.6): L.box((0.1, 0.1, 0.9), (lx, ly, 0.45), wood)
+    plate = tm('plate', (0.9, 0.92, 0.95)); cup = L.mat('cupm', (0.72, 0.78, 0.8), 0.3, 0.6)
+    for i in range(6):
+        for sx in (-1, 1):
+            L.cyl(0.17, 0.03, (sx * 0.42, 2.45 + i * 0.62, 0.97), plate, verts=14)
+            L.cyl(0.07, 0.1, (sx * 0.42 + sx * 0.0, 2.45 + i * 0.62 + 0.2, 1.0), cup, verts=10)
+    for i in range(6):
+        for sx in (-1, 1):
+            L.box((0.45, 0.4, 0.06), (sx * 1.2, 2.45 + i * 0.62, 0.55), tm('stool', (0.38, 0.25, 0.14)))
+            L.box((0.08, 0.08, 0.5), (sx * 1.2, 2.45 + i * 0.62, 0.27), tm('stool', (0.38, 0.25, 0.14)))
+    # oil lamp (the only warm light) + stove
+    L.cyl(0.14, 0.26, (0, 4.1, 1.08), L.mat('lampb', (0.55, 0.45, 0.2), 0.3, 0.6), verts=12)
+    L.sphere(0.12, (0, 4.1, 1.32), tm('lampg', (1, 0.8, 0.4), emit=(1, 0.75, 0.3), estr=(0.6 if cold else 7.0)))
+    L.box((1.0, 1.0, 1.2), (3.3, 6.5, 0.6), tm('stove', (0.1, 0.1, 0.12))); L.cyl(0.12, 2, (3.3, 6.7, 2.2), tm('stovep', (0.2, 0.2, 0.22)), verts=10)
+    L.box((0.5, 0.04, 0.3), (3.3, 5.98, 0.5), tm('stoveglow', (1, 0.4, 0.1), emit=(1, 0.45, 0.1), estr=(0.0 if cold else 2.5)))
+    # bunk with a blanket (Captain's bed) on the left
+    L.box((1.1, 2.2, 0.35), (-3.4, 3.0, 0.5), tm('bunk', (0.45, 0.3, 0.17))); L.box((1.0, 1.8, 0.2), (-3.4, 3.1, 0.78), tm('blanket', (0.55, 0.15, 0.15)))
+    # steel door (right wall, toward you) with a frosted window
+    L.box((0.1, 1.1, 2.2), (4.05, 1.2, 1.1), tm('mdoor', (0.45, 0.2, 0.12))); L.box((0.06, 0.4, 0.4), (4.0, 1.2, 1.7), tm('doorwin', (0.6, 0.7, 0.9), emit=(0.5, 0.65, 0.95), estr=0.5))
+    if cold: area((0, 4, 2.9), (0, 0, 0), 900, 7, (0.55, 0.65, 1.0)); lamp((0, 4.1, 1.5), 40, (1, 0.75, 0.4), 0.5)
+    else:
+        lamp((0, 4.1, 1.5), 120, (1, 0.75, 0.4), 0.5); area((0, 4, 2.9), (0, 0, 0), 150, 6, (1, 0.8, 0.55)); lamp((3.3, 6.0, 0.6), 40, (1, 0.5, 0.2), 0.4)
+CAMS['sh_mess'] = {
+    'wide': ((3.8, 0.1, 2.3), (-1.0, 5.2, 1.0), 20), 'table': ((0, 0.4, 1.7), (0, 5, 0.95), 26), 'lamp': ((0.9, 2.2, 1.4), (0, 4.6, 1.55), 30),
+    'wall': ((0, 2.4, 1.8), (0, 7.3, 1.9), 26), 'door': ((-2.6, 2.8, 1.6), (4.1, 1.2, 1.4), 30), 'bunk': ((3.0, 0.5, 1.7), (-2.4, 3.4, 1.2), 30),
+    'low': ((0.6, 1.0, 0.5), (0, 5.4, 1.6), 24), 'top': ((0, 3.5, 2.8), (0, 4.6, 0.6), 30), 'stove': ((-0.5, 3.0, 1.6), (3.3, 6.2, 0.8), 30),
+    'port': ((-1.6, 3.8, 1.4), (-3.2, 7.2, 0.95), 32),
+}
+
+@register('sh_hold')
+def sh_hold(mood='night'):
+    light('night')
+    rust = tm('hrust', (0.38, 0.18, 0.11)); rust2 = tm('hrust2', (0.3, 0.15, 0.1))
+    L.box((14, 26, 0.1), (0, 11, -0.05), tm('hfloor', (0.2, 0.15, 0.12)))
+    L.box((0.3, 26, 9), (-7, 11, 4.5), rust); L.box((0.3, 26, 9), (7, 11, 4.5), rust)
+    L.box((14, 0.3, 9), (0, 24, 4.5), rust2); L.box((14, 0.3, 9), (0, -2, 4.5), rust2)
+    # ceiling with a hatch opening over y=9..13
+    L.box((14, 11, 0.3), (0, 3.5, 9), rust2); L.box((14, 12, 0.3), (0, 19, 9), rust2); L.box((4.5, 4, 0.3), (-4.75, 11, 9), rust2); L.box((4.5, 4, 0.3), (4.75, 11, 9), rust2)
+    L.box((5, 4.4, 0.1), (0, 11, 9.4), tm('hskyglow', (0.5, 0.6, 0.9), emit=(0.5, 0.62, 0.95), estr=1.6))
+    # drums in rows, ladder to the hatch, a hot-plate and chair in the corner
+    drum = tm('drum', (0.2, 0.3, 0.5)); drum2 = tm('drum2', (0.5, 0.15, 0.12))
+    for col, x in enumerate((-5.6, -4.4, 4.4, 5.6)):
+        for r in range(9):
+            y = 0.6 + r * 2.6
+            if 8 < y < 14 and abs(x) < 6: pass
+            L.cyl(0.5, 1.1, (x, y, 0.55), drum if (col + r) % 2 else drum2, verts=14)
+            if r % 2 == 0: L.cyl(0.5, 1.1, (x, y, 1.65), drum2 if (col + r) % 2 else drum, verts=14)
+    lad = L.mat('hladder', (0.55, 0.58, 0.62), 0.5, 0.5)
+    L.box((0.08, 0.08, 9), (-0.35, 9.2, 4.5), lad); L.box((0.08, 0.08, 9), (0.35, 9.2, 4.5), lad)
+    for k in range(19): L.box((0.7, 0.07, 0.07), (0, 9.2, 0.3 + k * 0.46), lad)
+    L.box((1.4, 1.0, 0.5), (4.0, 19.5, 0.25), tm('plate', (0.18, 0.18, 0.2))); L.box((1.0, 0.7, 0.04), (4.0, 19.5, 0.52), tm('hotplate', (1, 0.4, 0.1), emit=(1, 0.42, 0.1), estr=4.0))
+    L.box((0.5, 0.5, 0.5), (2.7, 19.5, 0.25), tm('hchair', (0.4, 0.27, 0.15))); L.box((0.5, 0.08, 0.6), (2.7, 19.8, 0.7), tm('hchair', (0.4, 0.27, 0.15)))
+    L.box((0.3, 0.3, 0.25), (4.9, 19.5, 0.12), L.mat('flask', (0.55, 0.58, 0.6), 0.4, 0.6))
+    L.box((0.9, 0.9, 0.5), (-1.0, 4.0, 0.25), tm('crate', (0.5, 0.38, 0.2)))
+    area((0, 11, 8.4), (0, 0, 0), 1800, 5, (0.55, 0.65, 1.0))
+    lamp((4.0, 19.2, 1.2), 200, (1, 0.5, 0.2), 0.8); lamp((-6.3, 4, 5.0), 160, (1, 0.5, 0.2), 0.6); lamp((6.3, 14, 5.0), 160, (1, 0.5, 0.2), 0.6)
+    area((0, 12, 4), (0, 0, 0), 260, 14, (0.6, 0.55, 0.5))
+CAMS['sh_hold'] = {
+    'wide': ((0, -1.4, 3.2), (0, 14, 1.4), 22), 'ladder': ((-2.6, 3.4, 1.8), (0, 9.2, 4.0), 28), 'plate': ((0.0, 14.5, 1.8), (4.0, 19.5, 0.7), 32),
+    'down': ((0, 6.5, 8.0), (0, 12, 0.5), 30), 'up': ((0.4, 6.0, 0.6), (0, 11, 9.0), 26), 'back': ((0, 23.4, 2.6), (0, 8, 1.2), 22), 'drums': ((-2.0, 2.0, 1.6), (-5, 14, 1.0), 26),
+    'corner': ((-1.0, 14.0, 2.0), (4.0, 19.5, 0.8), 32),
+}

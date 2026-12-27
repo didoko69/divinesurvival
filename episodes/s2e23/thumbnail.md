@@ -1,0 +1,1 @@
+Daniel's own thumbnail (thumbs/s2e23.jpg, "THEY'RE INSIDE / DAY 20") resized to 1280x720 JPEG (274 KB), no edits. Episode contains the beat: Day 20 dawn, you on the hull ladder, frozen crew at the rail, lit porthole, the steaming hatch.
