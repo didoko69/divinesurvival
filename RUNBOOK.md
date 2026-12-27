@@ -4,6 +4,7 @@
 
 Owner: Daniel. He does NOT review before posting — quality gate is you. If anything fails, do not upload; email him what failed.
 
+0. PENDING UPLOAD CHECK (every run, before anything else): if EPISODES.md/UPCOMING.md has an episode BUILT but not uploaded (throttled), do NOT build a new one: its video.mp4/thumbnail.jpg/short.mp4 are on the media branch (verify HTTP 200) and its package is episodes/<ep>/package.json. Upload it (upload_video with privacy private + publish_at = next 18:30 UTC if the slot today is gone, else public), then its Short, log ids, email Daniel, stop.
 1. Setup: repo cloned at /home/claude/divinesurvival. `cd` there, run `bash tools/setup.sh` and install the fonts: `mkdir -p /usr/share/fonts/truetype/google-fonts/ofl/anton && cp fonts/Anton-Regular.ttf /usr/share/fonts/truetype/google-fonts/ofl/anton/`.
 2. Decide the episode: FIRST check UPCOMING.md — if it has a "planned" row, that row decides the episode id, title and thumbnail beat (the episode must contain that beat). Otherwise: read SERIES.md (plan + status table), EPISODES.md (posted log), PERFORMANCE.md (latest learnings — apply them).
    Next episode = first "planned" row. Episode id like s1e2. RULE: planned rows that have Daniel's own thumbs/<ep>.jpg/.png ALWAYS come first — never insert new planned rows above them, and if one is out of order, take the first planned row WITH a thumbnail.
