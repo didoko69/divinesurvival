@@ -28,8 +28,8 @@ documentary. NO image generators (no money for credits; Gemini is restricted). E
    text readable. Fix, then `nohup python3 epN.py &` (≈20–25 min for 8–9 min of video at 1280x720, 24 fps).
 5. Check 6 frames of final.mp4, then thumbnail (copy thumb1.py; Daniel's thumbs/<ep> wins if present).
 6. QUALITY (Daniel 2026-12-29: "the videos are on low quality"): render 1920x1080 (OW/OH in epN.py), backgrounds
-   supersampled (scenes.SS = 1.6) so zooms stay sharp, x264 crf 20 while rendering. Final upload file: re-encode
-   only if > 95 MB (GitHub raw limit) with crf 22–23, never below 1080p, never crf > 23. Render in 2 parallel parts
+   supersampled (scenes.SS = 1.6) so zooms stay sharp, x264 crf 20 while rendering. Final upload file (GitHub raw limit 100 MB): 2-pass x264 `-preset medium -b:v 1350k` (+ aac 128k) — tested
+   2026-12-29: same sharpness as crf 20 at ~88 MB for 8:24. Never below 1080p, never single-pass crf > 23. Render in 2 parallel parts
    (`python3 epN.py part 0 <mid> A` and `part <mid> <end> B`, then `python3 epN.py finish`) — ~35 min.
 7. Upload (RUNBOOK.md upload section). ALWAYS run Zapier upload_video_thumbnail with the video id after the upload
    (or set the thumbnail in Studio) and confirm it took — Daniel checks that every Divine video has its thumbnail.
