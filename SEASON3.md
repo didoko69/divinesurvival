@@ -1,0 +1,65 @@
+# Divine survival — SEASON 3 "LIGHTS OUT" (continuous, decided 2026-12-29)
+
+Daniel's decision (2026-12-29): Season 3 is ONE continuous story like @BeanieSurvives (S1E1…S1E14): every episode starts
+exactly where the last ended, same survivor, day counter keeps rising. Model their FORMAT and pacing, never their scripts,
+scenes or wording (all writing is original). New look: engine2d/ (code-drawn 2D comic style, see engine2d/README.md).
+
+## Format (every episode)
+- Title pattern: "Zombie Outbreak: <concrete hook> (Day N) | S3E<k>". Max ~65 chars. Thumbnail text 2–4 words.
+- 8–10 min (95–125 lines, ~1,150–1,350 words). Second person, present tense, calm serious narrator.
+- 0:00 cold open = the most dangerous moment of THIS episode (6–10 lines) → title card → "N DAYS EARLIER" / day card.
+- From E2 on: line 1 after the cold open is a ONE-sentence catch-up ("Thirty days ago, the alarm went off…") so a new
+  viewer is never lost — but no long recap.
+- Cream cards: RULE n (keep the running rule list), SUPPLIES (counts change every episode), one data card
+  (chart, map, distance, timeline). Black DAY N cards between days.
+- Every episode: one new place, one new problem with real numbers, one relationship beat, one planted mystery,
+  and a CLIFFHANGER that is the next episode's opening situation.
+- Camera variety per episode: at least 1 aerial/top-down, 1 POV (peephole/gap/window/binoculars), 2 close-ups,
+  wides, over-the-shoulder; never the same angle twice in a row.
+
+## Characters
+- YOU: round white face, small black eyes, MUSTARD knitted beanie, grey hoodie, thin black limbs (engine2d hero.py).
+  23, night-shift attendant at the WASH & FOLD 24H laundromat on Carver Street. Practical, scared, kind.
+- MRS. ADA OKAFOR (from E2): 70s, retired chemistry teacher, lives in the flat above the laundromat, roof garden,
+  hand-crank radio, sharp humour. Calls you "night boy". (Draw: grey bun, glasses, green cardigan.)
+- TEMI (from E4): 10, Mrs. Okafor's grand-niece, found on the ferry pier. Draws maps.
+- The infected: walk slowly, drawn to LIGHT and steady sound, can't climb ladders, hands-first. In rain they are slower.
+
+## Season arc (Carver Street → the river → the island)
+| Ep | Days | Title | Thumbnail text | Status |
+|----|------|-------|----------------|--------|
+| S3E1 | 0–30 | Zombie Outbreak: 30 Days Trapped In A Laundromat (Day 0) | THE SHUTTER JAMMED | planned |
+| S3E2 | 31–60 | Zombie Outbreak: Someone Lives On The Roof Above Me (Day 31) | SHE SAW MY LIGHT | planned |
+| S3E3 | 61–90 | Zombie Outbreak: Nine Rooftops To The River (Day 61) | DON'T LOOK DOWN | planned |
+| S3E4 | 91 | Zombie Outbreak: The Ferry That Never Came (Day 91) | NO FERRY | planned |
+| S3E5 | 92–120 | Zombie Outbreak: Hiding In A Riverside Ice Factory (Day 92) | -18°C | planned |
+| S3E6 | 121–150 | Zombie Outbreak: The Bridge Is Full Of Them (Day 121) | 2,000 ON THE BRIDGE | planned |
+| S3E7 | 151 | Zombie Outbreak: We Built A Raft From Laundry Drums (Day 151) | 40 DRUMS | planned |
+| S3E8 | 152–180 | Zombie Outbreak: The Island Lighthouse Is Still On (Day 152) | WHO'S UP THERE? | planned |
+| S3E9 | 181–200 | Zombie Outbreak: The Keeper's Rules (Day 181) | RULE 1: NO LIGHT | planned |
+| S3E10 | 201–230 | Zombie Outbreak: The Storm Washed Them Ashore (Day 201) | THEY FLOAT | planned |
+| S3E11 | 231–260 | Zombie Outbreak: Radio Contact From The Mainland (Day 231) | "STAY AWAY" | planned |
+| S3E12 | 261–290 | Zombie Outbreak: Going Back For Mrs. Okafor's Medicine (Day 261) | 1 HOUR | planned |
+| S3E13 | 291–330 | Zombie Outbreak: The Last Light On Carver Street (Day 291) | LIGHTS OUT | planned |
+| S3E14 | 331–365 | Zombie Outbreak: One Year Without The Sun Going Down (Day 365, finale) | DAY 365 | planned |
+(Adapt titles freely if a better hook appears while writing, but keep continuity and the day chain.)
+
+## Episode beats
+- S3E1 (Day 0–30): 23:40, last shift. Emergency alert. Crowd runs past, then infected walk toward the only lit shop.
+  Shutter jams 30 cm from the floor. RULE 1 light pulls them in (lights off, stay below the glass). Supplies: 1 vending
+  machine (38 × 0.5 L water, 12 snacks = 2,300 cal), 40 machines, back room (sink, kettle, staff fridge: 2 sandwiches,
+  milk, 9 instant noodles), detergent. Water: taps run until day 11 (pressure drops) → you fill every washer drum
+  (each holds ~60 L of clean inlet water if you stop the cycle before detergent — 40 drums ≈ 2,400 L) = the key smart
+  move of the episode. Food math: ~4,900 cal total → 1,200 cal/day rationing → runs out ~day 4–5 of real hunger;
+  day 12 you find the owner's office stash (rice 10 kg = 36,000 cal, stove + 3 gas canisters). RULE 2 no steady
+  sound (dryer drum spinning on day 6 pulls 40 infected to the shutter; you learn they follow rhythm). RULE 3 the gap
+  is the door: you wedge a folding table + 6 washers in front of it. Relationship: phone dies day 3 after a last
+  voicemail from your mum ("stay where you are, love"). Mystery: from day 14, every night at 02:00 a torch beam sweeps the
+  back alley from somewhere ABOVE you — your own building's roof.
+  Cliffhanger day 30: a folded note on a string is lowered past the window to the gap: "I SEE YOUR LIGHT. ROOF. 2 AM."
+- S3E2 (Day 31–60): the roof hatch above the back room; Mrs. Okafor, roof garden (tomatoes, beans, 6 rain barrels
+  1,200 L), hand-crank radio. Rules swap (her rules vs yours). Cliffhanger: radio "evacuation ferry, Pier 4, day 90".
+- S3E3 (61–90): nine rooftops, planks, ladders, one bad jump; arrive the riverside block. Cliffhanger: day 90 pier empty.
+- S3E4… follow the table; write each episode's "AS MADE" continuity note here when it is posted.
+
+## AS MADE (continuity log — append after each episode is posted)
