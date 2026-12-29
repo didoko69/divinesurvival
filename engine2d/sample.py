@@ -156,11 +156,12 @@ VIG = None
 
 def finish(img):
     global VIG
-    if VIG is None:
-        yy, xx = np.mgrid[0:OH, 0:OW]
-        d = np.sqrt(((xx - OW / 2) / (OW / 2)) ** 2 + ((yy - OH / 2) / (OH / 2)) ** 2)
+    hh, ww = img.shape[:2]
+    if VIG is None or VIG.shape[:2] != (hh, ww):
+        yy, xx = np.mgrid[0:hh, 0:ww]
+        d = np.sqrt(((xx - ww / 2) / (ww / 2)) ** 2 + ((yy - hh / 2) / (hh / 2)) ** 2)
         VIG = (1 - 0.32 * np.clip(d - 0.45, 0, 1) ** 1.4)[..., None].astype(np.float32)
-    g = ink.paper_grain(OH, OW)[..., None]
+    g = ink.paper_grain(hh, ww)[..., None] * 0.6
     out = img.astype(np.float32) * VIG + g
     return out.clip(0, 255).astype(np.uint8)
 

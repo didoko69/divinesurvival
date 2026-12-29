@@ -7,7 +7,7 @@ from ep1_script import SHOTS
 import sample as S
 
 FPS = 24
-OW, OH = 1280, 720
+OW, OH = 1920, 1080
 OUT = '/home/claude/s3/ep1'
 os.makedirs(OUT, exist_ok=True)
 W, Hh = scenes.W, scenes.H
@@ -220,7 +220,7 @@ def tts():
     return durs
 
 
-def render(only=None):
+def render(only=None, part=None):
     durs = tts()
     pad = 0.72
     times, T = [], 0
@@ -228,10 +228,14 @@ def render(only=None):
         d = durs[i] + pad + (0.8 if sh[0] in ('title', 'end') else 0) + (0.3 if sh[0].startswith('daycard') else 0)
         times.append((T, d)); T += d
     json.dump(times, open(f'{OUT}/times.json', 'w'))
+    rng = range(len(SHOTS)) if only is None else range(only[0], only[1])
+    outf = f'{OUT}/video.mp4' if part is None else f'{OUT}/part{part}.mp4'
     proc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{OW}x{OH}',
-                             '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21',
-                             '-pix_fmt', 'yuv420p', f'{OUT}/video.mp4'], stdin=subprocess.PIPE)
+                             '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
+                             '-pix_fmt', 'yuv420p', outf], stdin=subprocess.PIPE)
     for i, (bgk, spec, camk, text) in enumerate(SHOTS):
+        if i not in rng:
+            continue
         st, d = times[i]
         cam = cam_for(camk, spec, i)
         n = int(round(d * FPS))
@@ -239,8 +243,9 @@ def render(only=None):
         fx = 'dark' if spec.get('dark') else ('flicker' if spec.get('flicker') else None)
         for f in range(n):
             t = f / FPS
-            s, c = new_surface(W, Hh)
+            s, c = new_surface(int(W * scenes.SS), int(Hh * scenes.SS))
             c.set_source_surface(bg, 0, 0); c.paint()
+            c.scale(scenes.SS, scenes.SS)
             p = Pen(c, seed=100 + f // 3)
             overlay(p, bgk, spec, t, d)
             a = to_np(s)[..., :3]
@@ -253,8 +258,9 @@ def render(only=None):
             sc = z * OW / W
             cx = min(max(cx, OW / 2 / sc), W - OW / 2 / sc)
             cy = min(max(cy, OH / 2 / sc), Hh - OH / 2 / sc)
-            M = np.float32([[sc, 0, OW / 2 - cx * sc], [0, sc, OH / 2 - cy * sc]])
-            img = cv2.warpAffine(np.ascontiguousarray(a), M, (OW, OH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            sp = sc / scenes.SS
+            M = np.float32([[sp, 0, OW / 2 - cx * sc], [0, sp, OH / 2 - cy * sc]])
+            img = cv2.warpAffine(np.ascontiguousarray(a), M, (OW, OH), flags=cv2.INTER_AREA if sp < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
             img = S.grade(img, fx, t)
             img = S.finish(img)
             fade = min(1, t / 0.18, (d - t) / 0.12)
@@ -349,7 +355,15 @@ def stills(idx):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['stills']:
+    if sys.argv[1:2] == ['part']:
+        a, b, k = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+        render((a, b), k)
+    elif sys.argv[1:2] == ['finish']:
+        times = json.load(open(f'{OUT}/times.json'))
+        open(f'{OUT}/parts.txt', 'w').write(f"file 'partA.mp4'\nfile 'partB.mp4'\n")
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/parts.txt', '-c', 'copy', f'{OUT}/video.mp4'], check=True)
+        audio(times)
+    elif sys.argv[1:2] == ['stills']:
         stills([int(x) for x in sys.argv[2:]])
     else:
         times = render()

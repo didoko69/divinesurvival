@@ -3,7 +3,7 @@ alley window, shuttered laundromat (night/day), data cards."""
 import math, random
 import cairocffi as cairo
 from ink import Pen, hexc, INK, new_surface
-from scenes import W, H, _bg, skyline, LAMP, CREAM, draw_shutter
+from scenes import W, H, _bg, skyline, LAMP, CREAM, draw_shutter, SS
 
 GREY = hexc('#d7dcd6')
 
@@ -223,6 +223,8 @@ def laundromat_shut(day=False):
     from scenes import laundromat
     s = laundromat()
     c = cairo.Context(s)
+    from scenes import SS
+    c.scale(SS, SS)
     p = Pen(c, 77)
     # cover front window with shutter
     p.rect(1080, 0, 520, 586, fill=hexc('#8e959a'), lw=5)

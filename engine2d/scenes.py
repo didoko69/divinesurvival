@@ -4,13 +4,15 @@ import cairocffi as cairo
 from ink import Pen, hexc, INK, new_surface
 
 W, H = 1600, 900
+SS = 1.6  # supersample: surfaces are W*SS x H*SS, drawing coords stay 1600x900
 NAVY = hexc('#1b2744')
 NAVY2 = hexc('#2b3a60')
 LAMP = (1.0, 0.82, 0.45)
 
 
 def _bg(fill):
-    s, c = new_surface(W, H)
+    s, c = new_surface(int(W * SS), int(H * SS))
+    c.scale(SS, SS)
     c.set_source_rgba(*fill)
     c.paint()
     return s, c, Pen(c, 11)
