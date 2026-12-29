@@ -36,3 +36,4 @@
 | s2e23 | 2026-12-29 | Zombie Outbreak: 30 Days Trapped On An Ice-Locked Ship | bT6lKrJcuJg https://youtu.be/bT6lKrJcuJg (9:15, 3D toon, Daniel's thumb; uploaded via YouTube Studio in Daniel's laptop browser after Zapier throttling 12-27/28) |
 <!-- 2026-12-28 17:50 UTC: s2e23 upload retried twice, Zapier 'throttled without retry' again; still pending, media branch intact. -->
 | s3e1 | 2026-12-29 | Zombie Outbreak: 30 Days Trapped In A Laundromat (Day 0) \| S3E1 | 8WNaiqxFN18 https://youtu.be/8WNaiqxFN18 (8:24, 1080p HD re-upload — the first 720p copy was deleted 12-29 — Season 3 2D engine2d look, uploaded in YouTube Studio via Daniel's laptop browser) |
+| s3e2 | 2026-12-29 | Zombie Outbreak: Someone Lives On The Roof Above Me (Day 31) \| S3E2 | NhgLRWe4cQI https://youtu.be/NhgLRWe4cQI (9:07, 1080p, engine2d, uploaded via Zapier, thumbnail set) |

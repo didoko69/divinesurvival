@@ -29,7 +29,7 @@ scenes or wording (all writing is original). New look: engine2d/ (code-drawn 2D 
 | Ep | Days | Title | Thumbnail text | Status |
 |----|------|-------|----------------|--------|
 | S3E1 | 0–30 | Zombie Outbreak: 30 Days Trapped In A Laundromat (Day 0) | THE SHUTTER JAMMED | POSTED 2026-12-29 8WNaiqxFN18 |
-| S3E2 | 31–60 | Zombie Outbreak: Someone Lives On The Roof Above Me (Day 31) | SHE SAW MY LIGHT | planned |
+| S3E2 | 31–60 | Zombie Outbreak: Someone Lives On The Roof Above Me (Day 31) | SHE SAW MY LIGHT | POSTED 2026-12-29 NhgLRWe4cQI |
 | S3E3 | 61–90 | Zombie Outbreak: Nine Rooftops To The River (Day 61) | DON'T LOOK DOWN | planned |
 | S3E4 | 91 | Zombie Outbreak: The Ferry That Never Came (Day 91) | NO FERRY | planned |
 | S3E5 | 92–120 | Zombie Outbreak: Hiding In A Riverside Ice Factory (Day 92) | -18°C | planned |
@@ -75,3 +75,19 @@ scenes or wording (all writing is original). New look: engine2d/ (code-drawn 2D 
   digging under the shutter/washers; note on a string at the back window: "I SEE YOUR LIGHT" (= the watch glow);
   back: "ROOF. 2 AM. BRING WATER." Roof hatch above the back room (ladder); you touch the first rung and somebody
   knocks back 3 times. S3E2 opens on that knock (it is Mrs. Ada Okafor).
+- S3E2 AS MADE (posted 2026-12-29, NhgLRWe4cQI, 9:07, engine2d/ep2*.py): Cold open Day 52 3 AM: hero cranks radio, elbow hits dial,
+  emergency tone blares, street looks up; Mrs. Okafor drops radio in a rain barrel; swinging fire-escape ladder clanks (rhythm
+  draws ~100 heads in alley); they haul ladder up, last rung wrapped in tea towel. Radio dries in rice 5 days, works Day 58.
+  Day 31: hatch atop 14 m service shaft above back room. Ada Okafor, 74, retired chemistry teacher, calls hero "night boy";
+  swept torch over alley 16 nights; called his watch "a very small, very stupid lighthouse"; "bring water" = plans to stay.
+  Look: grey bun, glasses, green cardigan, shorter than hero. Roof 15x10 m = 150 m2, stair hut to her flat 4B, 6 barrels
+  (200 L), 24 tomato plants (~240 fruit, ~5,000 cal), beans, tarp, hand-crank radio. Rule 4 fire only under tarp (cook at
+  dusk, alley ladder stays up); Rule 5 three knocks or nothing; Rule 6 water swallows sound. Day 33 food: 81,600 cal / 2,400
+  per day = 34 days (to Day 67); at Day 60 16,800 cal = 7 days left; ferry Day 90 = 23-day gap. Day 34 water: barrels 340 L +
+  downstairs 700 L = 1,040 L / 24 per day = 43 days; pulley 47 trips x 15 L over 9 nights. Day 41 storm: 1 mm on 150 m2 =
+  150 L, 8 mm filled barrels, 1,900 L = 79 days; lightning pulls street gaze to roof. Day 38: lamp on Pier 4 crane flashes 3
+  long + 1 short ("still here"), code Ada taught Temi (grand-niece, 10, was due to visit); Ada answers by torch in cardboard
+  tube. Ada's orange pill bottle, 1 daily, counting 61, 60, 59... Temi's drawing of ferry with red circle round "4" hangs in
+  flat. Day 46 Ada sews cloth hood for the watch. Day 60 radio: "river emergency service. Evacuation ferry, Pier Four. Day
+  ninety, at dawn. One sailing only. Bring only what you can carry." Temi's map: 9 rooftops, 8 gaps, ~1.4 km to Pier 4,
+  first gap 3 m. Ends on "Wait for the ferry, or cross the rooftops?"; next card "Nine Rooftops To The River | S3E3".
