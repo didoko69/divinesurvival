@@ -35,3 +35,4 @@
 | s2e29 | 2026-12-27 | Zombie Outbreak: 30 Days Trapped In A Snowed-In Post Office | j0jPyh5zxFE https://www.youtube.com/watch?v=j0jPyh5zxFE (8:36, 3D toon, Daniel's thumb; built 12-26, uploaded 12-27 morning after evening 429 throttle) |
 | s2e23 | 2026-12-29 | Zombie Outbreak: 30 Days Trapped On An Ice-Locked Ship | bT6lKrJcuJg https://youtu.be/bT6lKrJcuJg (9:15, 3D toon, Daniel's thumb; uploaded via YouTube Studio in Daniel's laptop browser after Zapier throttling 12-27/28) |
 <!-- 2026-12-28 17:50 UTC: s2e23 upload retried twice, Zapier 'throttled without retry' again; still pending, media branch intact. -->
+| s3e1 | 2026-12-29 | Zombie Outbreak: 30 Days Trapped In A Laundromat (Day 0) \| S3E1 | wkB362A5GK8 https://youtu.be/wkB362A5GK8 (8:23, Season 3 2D engine2d look, uploaded in YouTube Studio via Daniel's laptop browser) |

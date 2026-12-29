@@ -28,7 +28,7 @@ scenes or wording (all writing is original). New look: engine2d/ (code-drawn 2D 
 ## Season arc (Carver Street → the river → the island)
 | Ep | Days | Title | Thumbnail text | Status |
 |----|------|-------|----------------|--------|
-| S3E1 | 0–30 | Zombie Outbreak: 30 Days Trapped In A Laundromat (Day 0) | THE SHUTTER JAMMED | planned |
+| S3E1 | 0–30 | Zombie Outbreak: 30 Days Trapped In A Laundromat (Day 0) | THE SHUTTER JAMMED | POSTED 2026-12-29 wkB362A5GK8 |
 | S3E2 | 31–60 | Zombie Outbreak: Someone Lives On The Roof Above Me (Day 31) | SHE SAW MY LIGHT | planned |
 | S3E3 | 61–90 | Zombie Outbreak: Nine Rooftops To The River (Day 61) | DON'T LOOK DOWN | planned |
 | S3E4 | 91 | Zombie Outbreak: The Ferry That Never Came (Day 91) | NO FERRY | planned |
@@ -63,3 +63,15 @@ scenes or wording (all writing is original). New look: engine2d/ (code-drawn 2D 
 - S3E4… follow the table; write each episode's "AS MADE" continuity note here when it is posted.
 
 ## AS MADE (continuity log — append after each episode is posted)
+- S3E1 AS MADE (posted 2026-12-29, wkB362A5GK8, 8:23, engine2d/ep1*.py): Day 0 23:40 alert; crowd + infected walk toward the
+  lit shop; shutter jammed 30 cm from the floor. Rules: 1 light pulls them in (kill every light), 2 stay below the glass,
+  3 never make a rhythm (dryer on day 6 pulled 40 to the shutter all night). Mum's voicemail day 1 ("stay where you are,
+  love, don't open the door for anyone"); phone dead day 3. Food: 7,060 cal (5 days) → day 12 office: 10 kg rice
+  (36,000 cal = 30 days at 1,200), camping stove + 3 gas canisters. Water: taps died day 11; 20 washer drums filled
+  (~15 L each = 300 L) + 450 L water-heater tank + 19 L bottles (boil tank water). Day 14+: torch beam sweeps the back
+  alley at 02:00 from your own building's roof. Day 16 schedule; folds 41 strangers' shirts; mum's cheap watch with
+  green glowing numbers = the only light you allow. Day 19 lights out entirely, sleeps in the back room under the barred
+  window. Day 24 rain 3 days → six washers + folding table wedged in front of the gap. Day 30 02:00: car alarm, hands
+  digging under the shutter/washers; note on a string at the back window: "I SEE YOUR LIGHT" (= the watch glow);
+  back: "ROOF. 2 AM. BRING WATER." Roof hatch above the back room (ladder); you touch the first rung and somebody
+  knocks back 3 times. S3E2 opens on that knock (it is Mrs. Ada Okafor).
