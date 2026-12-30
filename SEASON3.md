@@ -17,8 +17,21 @@ scenes or wording (all writing is original). New look: engine2d/ (code-drawn 2D 
 - Camera variety per episode: at least 1 aerial/top-down, 1 POV (peephole/gap/window/binoculars), 2 close-ups,
   wides, over-the-shoulder; never the same angle twice in a row.
 
+## THUMBNAILS (Daniel 2026-12-30: "use the thumbnails I generated and gave you")
+Every row that names thumbs/<file>.jpg MUST be uploaded with exactly that file (resize to 1280x720 JPEG <2 MB, no edits),
+then run upload_video_thumbnail. The story is written to MATCH that thumbnail: the scene it shows must happen in the video
+(the thumbnail's "DAY N" = day N in that place; say it in the narration, e.g. "Day six on the bus"). S3E2 now uses
+thumbs/s2e25.jpg ("THE HATCH IS WARM"). Only make a code thumbnail when no Daniel thumbnail exists.
+
+## Route (Day 60 → winter): Day 61–89 nine rooftops to Pier 4 with Ada, find Temi (10) waiting there alone; Day 90 dawn the
+ferry never comes; the first snow; a yellow school bus keeps circling its route with a frozen driver at the wheel — they
+ride it out of the city (S3E3). Suburbs: Ada's old street where a frozen neighbour shovels every dawn (S3E4); a mall toy
+store (S3E5); the mountain road: a stuck red cable car (S3E6, Temi aboard), the peak weather station (S3E7), the ski-jump
+tower (S3E8), the snowbound monastery and its bell (S3E9), the frozen waterfall and the cave behind it (S3E10).
+
 ## Characters
-- YOU: round white face, small black eyes, MUSTARD knitted beanie, grey hoodie, thin black limbs (engine2d hero.py).
+- YOU: round white face, small black eyes, NAVY knitted beanie with grey pompom, RED scarf, green backpack, grey hoodie,
+  thin black limbs (engine2d hero.py; changed from mustard on 2026-12-30 to match Daniel's thumbnails).
   23, night-shift attendant at the WASH & FOLD 24H laundromat on Carver Street. Practical, scared, kind.
 - MRS. ADA OKAFOR (from E2): 70s, retired chemistry teacher, lives in the flat above the laundromat, roof garden,
   hand-crank radio, sharp humour. Calls you "night boy". (Draw: grey bun, glasses, green cardigan.)
@@ -30,18 +43,15 @@ scenes or wording (all writing is original). New look: engine2d/ (code-drawn 2D 
 |----|------|-------|----------------|--------|
 | S3E1 | 0–30 | Zombie Outbreak: 30 Days Trapped In A Laundromat (Day 0) | THE SHUTTER JAMMED | POSTED 2026-12-29 8WNaiqxFN18 |
 | S3E2 | 31–60 | Zombie Outbreak: Someone Lives On The Roof Above Me (Day 31) | SHE SAW MY LIGHT | POSTED 2026-12-29 NhgLRWe4cQI |
-| S3E3 | 61–90 | Zombie Outbreak: Nine Rooftops To The River (Day 61) | DON'T LOOK DOWN | planned |
-| S3E4 | 91 | Zombie Outbreak: The Ferry That Never Came (Day 91) | NO FERRY | planned |
-| S3E5 | 92–120 | Zombie Outbreak: Hiding In A Riverside Ice Factory (Day 92) | -18°C | planned |
-| S3E6 | 121–150 | Zombie Outbreak: The Bridge Is Full Of Them (Day 121) | 2,000 ON THE BRIDGE | planned |
-| S3E7 | 151 | Zombie Outbreak: We Built A Raft From Laundry Drums (Day 151) | 40 DRUMS | planned |
-| S3E8 | 152–180 | Zombie Outbreak: The Island Lighthouse Is Still On (Day 152) | WHO'S UP THERE? | planned |
-| S3E9 | 181–200 | Zombie Outbreak: The Keeper's Rules (Day 181) | RULE 1: NO LIGHT | planned |
-| S3E10 | 201–230 | Zombie Outbreak: The Storm Washed Them Ashore (Day 201) | THEY FLOAT | planned |
-| S3E11 | 231–260 | Zombie Outbreak: Radio Contact From The Mainland (Day 231) | "STAY AWAY" | planned |
-| S3E12 | 261–290 | Zombie Outbreak: Going Back For Mrs. Okafor's Medicine (Day 261) | 1 HOUR | planned |
-| S3E13 | 291–330 | Zombie Outbreak: The Last Light On Carver Street (Day 291) | LIGHTS OUT | planned |
-| S3E14 | 331–365 | Zombie Outbreak: One Year Without The Sun Going Down (Day 365, finale) | DAY 365 | planned |
+| S3E3 | 61–96 | Zombie Outbreak: The Frozen Bus Driver Still Stops At Every Stop (Day 90) | DON'T GET OFF (Daniel thumb thumbs/s2e33.jpg) | planned |
+| S3E4 | 97–108 | Zombie Outbreak: My Dead Neighbour Still Shovels Snow Every Morning (Day 97) | WHO DUG THIS? (thumbs/s2e34.jpg) | planned |
+| S3E5 | 109–128 | Zombie Outbreak: 30 Days Trapped In A Snowed-In Toy Store (Day 109) | DON'T WIND IT (thumbs/s2e35.jpg) | planned |
+| S3E6 | 129–138 | Zombie Outbreak: Stay In The Cable Car. Never Open The Door. (Day 129) | DON'T OPEN IT (thumbs/s2e36.jpg) | planned |
+| S3E7 | 139–152 | Zombie Outbreak: 30 Days Trapped At A Mountain Weather Station (Day 139) | WHO WALKED UP? (thumbs/s2e32.jpg) | planned |
+| S3E8 | 153–179 | Zombie Outbreak: 30 Days Trapped At A Ski Jump Tower (Day 153) | ONLY WAY DOWN (thumbs/s2e30.jpg) | planned |
+| S3E9 | 180–189 | Zombie Outbreak: 30 Days Trapped In A Snowbound Monastery (Day 180) | DON'T RING THE BELL (thumbs/s2e28.jpg) | planned |
+| S3E10 | 190–204 | Zombie Outbreak: 30 Days Trapped At A Frozen Waterfall (Day 190) | THE ICE IS MOVING (thumbs/s2e27.jpg) | planned |
+| S3E11+ | 205– | (next batch — ask Daniel for new thumbnails 3 episodes before they run out) | — | planned |
 (Adapt titles freely if a better hook appears while writing, but keep continuity and the day chain.)
 
 ## Episode beats

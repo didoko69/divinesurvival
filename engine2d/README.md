@@ -5,7 +5,7 @@ documentary. NO image generators (no money for credits; Gemini is restricted). E
 
 ## Files
 - ink.py — Pen: wobbly ink lines (`poly`, `rect`, `line`, `ellipse`), `hatch`, `shade`, `glow`, `text`; paper grain.
-- hero.py — the survivor (mustard beanie, grey hoodie, stick limbs). `hero.draw(pen, x, y, scale, pose, t=, expr=, face=)`.
+- hero.py — the survivor (NAVY beanie + pompom, RED scarf, green backpack, grey hoodie, stick limbs — matches Daniel's thumbnails). `hero.draw(pen, x, y, scale, pose, t=, expr=, face=)`.
   Poses: stand scared pull phone crouch sit push fold + `walk_pose(t)`, `run_pose(t)`, `zombie_walk(t)`.
   kind='zombie' (green-grey, white eyes), kind='civ' (other people, `top=` shirt colour). Exprs: calm worry fear tired relief.
   Always pass keyword args (t=, expr=, face=). Feet y on the floor line; scale 1.05–1.15 for medium shots.
@@ -26,7 +26,8 @@ documentary. NO image generators (no money for credits; Gemini is restricted). E
    only when the story is really there. Every episode needs ≥1 aerial/top-down, ≥1 POV (gap/window/peephole/binoculars).
 4. `python3 epN.py stills 0 5 10 …` → LOOK at the contact sheet: hero not overlapping furniture, nothing cut off,
    text readable. Fix, then `nohup python3 epN.py &` (≈20–25 min for 8–9 min of video at 1280x720, 24 fps).
-5. Check 6 frames of final.mp4, then thumbnail (copy thumb1.py; Daniel's thumbs/<ep> wins if present).
+5. Check 6 frames of final.mp4. THUMBNAIL = the Daniel file named in the SEASON3.md row (thumbs/s2eXX.jpg) — mandatory;
+   only if the row names none, make one with thumb1.py.
 6. QUALITY (Daniel 2026-12-29: "the videos are on low quality"): render 1920x1080 (OW/OH in epN.py), backgrounds
    supersampled (scenes.SS = 1.6) so zooms stay sharp, x264 crf 20 while rendering. Final upload file (GitHub raw limit 100 MB): 2-pass x264 `-preset medium -b:v 1350k` (+ aac 128k) — tested
    2026-12-29: same sharpness as crf 20 at ~88 MB for 8:24. Never below 1080p, never single-pass crf > 23. Render in 2 parallel parts

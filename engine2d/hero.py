@@ -4,8 +4,11 @@ shot and can move (walk cycle, blink, breathe, poses, expressions)."""
 import math
 from ink import Pen, hexc, INK
 
-MUSTARD = hexc('#d8a23a')
-MUSTARD_D = hexc('#a97922')
+MUSTARD = hexc('#2d4470')   # NAVY beanie since 2026-12-29 (matches Daniel's thumbnails); name kept for compatibility
+MUSTARD_D = hexc('#1f3053')
+SCARF = hexc('#c8322c')
+SCARF_D = hexc('#94221f')
+PACK = hexc('#5f7d3c')
 HOODIE = hexc('#8d9096')
 HOODIE_D = hexc('#6c6f75')
 SKIN = (0.985, 0.975, 0.955, 1)
@@ -93,7 +96,17 @@ def draw(pen: Pen, x, y, s=1.0, pose='stand', t=0.0, expr='calm', face=1, blink_
     nx, ny = shoulder
     body = [(hx0 - tw * ex * 0.85, hy0 - tw * ey * 0.85 + 6), (nx - tw * ex, ny - tw * ey),
             (nx + tw * ex, ny + tw * ey), (hx0 + tw * ex * 0.85, hy0 + tw * ey * 0.85 + 6)]
+    if kind == 'hero':
+        bpx = -ex * 0.0
+        bx1 = nx - tw - 30
+        pack = [(bx1 - 4, ny + 6), (bx1 + 38, ny + 2), (bx1 + 42, hy0 - 12), (bx1 + 2, hy0 - 8)]
+        pen.poly(pack, fill=PACK, lw=lw - 0.5, wob=0.6)
+        pen.line(bx1 + 8, ny + 40, bx1 + 38, ny + 36, lw=2.2)
     pen.poly(body, fill=hood, lw=lw, wob=0.8)
+    if kind == 'hero':
+        sx, sy = nx, ny
+        pen.poly([(sx - 30 * ex, sy - 30 * ey - 4), (sx + 30 * ex, sy + 30 * ey - 4), (sx + 28 * ex, sy + 28 * ey + 14), (sx - 28 * ex, sy - 28 * ey + 14)], fill=SCARF, lw=lw - 1, wob=0.5)
+        pen.poly([(sx + 6, sy + 8), (sx + 22, sy + 10), (sx + 16, sy + 62), (sx + 2, sy + 58)], fill=SCARF_D, lw=lw - 1.5, wob=0.5)
     # hoodie pocket + zip shading
     pen.line(hx0 + 2 * ex - 10, hy0 - 22, hx0 + 16, hy0 - 22, lw=2.2)
     # front limbs
@@ -175,7 +188,9 @@ def draw(pen: Pen, x, y, s=1.0, pose='stand', t=0.0, expr='calm', face=1, blink_
              fill=MUSTARD_D, lw=lw - 0.5, wob=0.6)
     for k in range(-5, 6):
         pen.line(bx0 + k * 8.5, by0 - 24, bx0 + k * 8.5, by0 - 12, lw=1.3,
-                 ink=(0.45, 0.31, 0.08, 1))
+                 ink=(0.55, 0.62, 0.75, 1))
+    # grey pompom
+    pen.ellipse(bx0, by0 - hr - 22, 13, 12, fill=hexc('#b9bcc2'), lw=3.5)
     c.restore()
     return hc
 
