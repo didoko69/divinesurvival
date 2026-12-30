@@ -20,14 +20,16 @@ scenes or wording (all writing is original). New look: engine2d/ (code-drawn 2D 
 ## THUMBNAILS (Daniel 2026-12-30: "use the thumbnails I generated and gave you")
 Every row that names thumbs/<file>.jpg MUST be uploaded with exactly that file (resize to 1280x720 JPEG <2 MB, no edits),
 then run upload_video_thumbnail. The story is written to MATCH that thumbnail: the scene it shows must happen in the video
-(the thumbnail's "DAY N" = day N in that place; say it in the narration, e.g. "Day six on the bus"). S3E2 now uses
-thumbs/s2e25.jpg ("THE HATCH IS WARM"). Only make a code thumbnail when no Daniel thumbnail exists.
+(the thumbnail's "DAY N" = day N in that place; say it in the narration, e.g. "Day six on the bus"). NEW SET 2026-12-30: thumbs/s3/s3eN.jpg = Daniel's Season 3 thumbnail for episode N (N=1..14). It
+replaces the old s2e* files. Only make a code thumbnail when no Daniel thumbnail exists.
 
 ## Route (Day 60 → winter): Day 61–89 nine rooftops to Pier 4 with Ada, find Temi (10) waiting there alone; Day 90 dawn the
 ferry never comes; the first snow; a yellow school bus keeps circling its route with a frozen driver at the wheel — they
 ride it out of the city (S3E3). Suburbs: Ada's old street where a frozen neighbour shovels every dawn (S3E4); a mall toy
 store (S3E5); the mountain road: a stuck red cable car (S3E6, Temi aboard), the peak weather station (S3E7), the ski-jump
-tower (S3E8), the snowbound monastery and its bell (S3E9), the frozen waterfall and the cave behind it (S3E10).
+tower (S3E8), the snowbound monastery and its bell (S3E9), the frozen waterfall and the cave behind it (S3E10); the frozen train in the mountain tunnel (S3E11); a valley cabin where Ada
+falls sick, pharmacy across the square (S3E12); the army checkpoint on the bridge that turns them back (S3E13); Day 365 on a
+hilltop above a walled town, horde in the valley (S3E14).
 
 ## Characters
 - YOU: round white face, small black eyes, NAVY knitted beanie with grey pompom, RED scarf, green backpack, grey hoodie,
@@ -41,17 +43,21 @@ tower (S3E8), the snowbound monastery and its bell (S3E9), the frozen waterfall 
 ## Season arc (Carver Street → the river → the island)
 | Ep | Days | Title | Thumbnail text | Status |
 |----|------|-------|----------------|--------|
-| S3E1 | 0–30 | Zombie Outbreak: 30 Days Trapped In A Laundromat (Day 0) | THE SHUTTER JAMMED | POSTED 2026-12-29 8WNaiqxFN18 |
-| S3E2 | 31–60 | Zombie Outbreak: Someone Lives On The Roof Above Me (Day 31) | SHE SAW MY LIGHT | POSTED 2026-12-29 NhgLRWe4cQI |
-| S3E3 | 61–96 | Zombie Outbreak: The Frozen Bus Driver Still Stops At Every Stop (Day 90) | DON'T GET OFF (Daniel thumb thumbs/s2e33.jpg) | planned |
-| S3E4 | 97–108 | Zombie Outbreak: My Dead Neighbour Still Shovels Snow Every Morning (Day 97) | WHO DUG THIS? (thumbs/s2e34.jpg) | planned |
-| S3E5 | 109–128 | Zombie Outbreak: 30 Days Trapped In A Snowed-In Toy Store (Day 109) | DON'T WIND IT (thumbs/s2e35.jpg) | planned |
-| S3E6 | 129–138 | Zombie Outbreak: Stay In The Cable Car. Never Open The Door. (Day 129) | DON'T OPEN IT (thumbs/s2e36.jpg) | planned |
-| S3E7 | 139–152 | Zombie Outbreak: 30 Days Trapped At A Mountain Weather Station (Day 139) | WHO WALKED UP? (thumbs/s2e32.jpg) | planned |
-| S3E8 | 153–179 | Zombie Outbreak: 30 Days Trapped At A Ski Jump Tower (Day 153) | ONLY WAY DOWN (thumbs/s2e30.jpg) | planned |
-| S3E9 | 180–189 | Zombie Outbreak: 30 Days Trapped In A Snowbound Monastery (Day 180) | DON'T RING THE BELL (thumbs/s2e28.jpg) | planned |
-| S3E10 | 190–204 | Zombie Outbreak: 30 Days Trapped At A Frozen Waterfall (Day 190) | THE ICE IS MOVING (thumbs/s2e27.jpg) | planned |
-| S3E11+ | 205– | (next batch — ask Daniel for new thumbnails 3 episodes before they run out) | — | planned |
+| S3E1 | 0–30 | Zombie Outbreak: 30 Days Trapped In A Laundromat (Day 0) | THE SHUTTER JAMMED (thumbs/s3/s3e1.jpg) | POSTED 2026-12-29 8WNaiqxFN18 |
+| S3E2 | 31–60 | Zombie Outbreak: Someone Lives On The Roof Above Me (Day 31) | WHO'S ON THE ROOF? (thumbs/s3/s3e2.jpg) | POSTED 2026-12-29 NhgLRWe4cQI |
+| S3E3 | 61–96 | Zombie Outbreak: The Frozen Bus Driver Still Stops At Every Stop (Day 90) | DON'T GET OFF (thumbs/s3/s3e3.jpg) | planned |
+| S3E4 | 97–108 | Zombie Outbreak: My Dead Neighbour Still Shovels Snow Every Morning (Day 97) | WHO DUG THIS? (thumbs/s3/s3e4.jpg) | planned |
+| S3E5 | 109–128 | Zombie Outbreak: 30 Days Trapped In A Snowed-In Toy Store (Day 109) | DON'T WIND IT (thumbs/s3/s3e5.jpg) | planned |
+| S3E6 | 129–138 | Zombie Outbreak: Stay In The Cable Car. Never Open The Door. (Day 129) | DON'T OPEN IT (thumbs/s3/s3e6.jpg) | planned |
+| S3E7 | 139–152 | Zombie Outbreak: 30 Days Trapped At A Mountain Weather Station (Day 139) | WHO WALKED UP? (thumbs/s3/s3e7.jpg) | planned |
+| S3E8 | 153–179 | Zombie Outbreak: 30 Days Trapped At A Ski Jump Tower (Day 153) | ONLY WAY DOWN (thumbs/s3/s3e8.jpg) | planned |
+| S3E9 | 180–189 | Zombie Outbreak: 30 Days Trapped In A Snowbound Monastery (Day 180) | DON'T RING THE BELL (thumbs/s3/s3e9.jpg) | planned |
+| S3E10 | 190–204 | Zombie Outbreak: 30 Days Trapped At A Frozen Waterfall (Day 190) | THE ICE IS MOVING (thumbs/s3/s3e10.jpg) | planned |
+| S3E11 | 205–229 | Zombie Outbreak: Something Is Living In The Train Tunnel (Day 205) | SOMETHING'S IN THE TUNNEL (thumbs/s3/s3e11.jpg) | planned |
+| S3E12 | 230–289 | Zombie Outbreak: Ada Has One Pill Left (Day 230) | LAST PILL (thumbs/s3/s3e12.jpg) | planned |
+| S3E13 | 290–364 | Zombie Outbreak: The Army Checkpoint Told Us To Go Back (Day 290) | THEY SAID GO BACK (thumbs/s3/s3e13.jpg) | planned |
+| S3E14 | 365 | Zombie Outbreak: One Year Later (Day 365) | ONE YEAR (thumbs/s3/s3e14.jpg) | planned |
+| S3E15+ | 366– | (ask Daniel for new thumbnails 3 episodes before they run out) | — | planned |
 (Adapt titles freely if a better hook appears while writing, but keep continuity and the day chain.)
 
 ## Episode beats
