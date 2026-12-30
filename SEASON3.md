@@ -45,7 +45,7 @@ hilltop above a walled town, horde in the valley (S3E14).
 |----|------|-------|----------------|--------|
 | S3E1 | 0–30 | Zombie Outbreak: 30 Days Trapped In A Laundromat (Day 0) | THE SHUTTER JAMMED (thumbs/s3/s3e1.jpg) | POSTED 2026-12-29 8WNaiqxFN18 |
 | S3E2 | 31–60 | Zombie Outbreak: Someone Lives On The Roof Above Me (Day 31) | WHO'S ON THE ROOF? (thumbs/s3/s3e2.jpg) | POSTED 2026-12-29 NhgLRWe4cQI |
-| S3E3 | 61–96 | Zombie Outbreak: The Frozen Bus Driver Still Stops At Every Stop (Day 90) | DON'T GET OFF (thumbs/s3/s3e3.jpg) | planned |
+| S3E3 | 61–96 | Zombie Outbreak: The Frozen Bus Driver Still Stops At Every Stop (Day 90) | DON'T GET OFF (thumbs/s3/s3e3.jpg) | POSTED 2026-12-30 D3pCoc9uRSk |
 | S3E4 | 97–108 | Zombie Outbreak: My Dead Neighbour Still Shovels Snow Every Morning (Day 97) | WHO DUG THIS? (thumbs/s3/s3e4.jpg) | planned |
 | S3E5 | 109–128 | Zombie Outbreak: 30 Days Trapped In A Snowed-In Toy Store (Day 109) | DON'T WIND IT (thumbs/s3/s3e5.jpg) | planned |
 | S3E6 | 129–138 | Zombie Outbreak: Stay In The Cable Car. Never Open The Door. (Day 129) | DON'T OPEN IT (thumbs/s3/s3e6.jpg) | planned |
@@ -107,3 +107,19 @@ hilltop above a walled town, horde in the valley (S3E14).
   flat. Day 46 Ada sews cloth hood for the watch. Day 60 radio: "river emergency service. Evacuation ferry, Pier Four. Day
   ninety, at dawn. One sailing only. Bring only what you can carry." Temi's map: 9 rooftops, 8 gaps, ~1.4 km to Pier 4,
   first gap 3 m. Ends on "Wait for the ferry, or cross the rooftops?"; next card "Nine Rooftops To The River | S3E3".
+- S3E3 AS MADE (posted 2026-12-30, D3pCoc9uRSk, 9:27, 1080p, engine2d/ep3*.py + scenes4.py): Cold open Day 90 on Route 9 school bus: hero, Ada and Temi crouched in the aisle,
+  frozen driver (cap, ice on knuckles) still driving; bus stops every 38 min, doors open 90 s; dash radio loops "Pier four is cancelled. All survivors proceed to the
+  Ring Road. Do not use the bridges." (same calm voice as Ada's radio). Day 61: food 16,800 cal vs 34,800 needed (29 days x 1,200 x 2) = 18,000 short -> cross 9 rooftops
+  (8 gaps: 3.0, 2.4, 4.1, 1.8, 3.6, 5.2, 2.9, 3.3 m = 26.3 m) with the 6 m alley ladder. Rule 7 one person on the ladder (holds 120 kg). Ada admits she is terrified of
+  heights (counts rungs in her mother's language). Day 66 hotel roof 3: minibars 3,400 cal; hero tells Ada he doesn't know if his mum is alive ("stay where you were... the whole trick").
+  Day 70 roof 5 office vending machine 2,700 cal. Day 74 gap 6 (5.2 m): ladder slips, hero crawls; ladder falls 6 floors, clang draws the alley, 6 h flat behind the parapet,
+  NO WAY BACK. Day 76 roof 7 restaurant dry store 21,400 cal; roof 8 lockers 1,800; gaps 7-8 bridged with two lashed steel roof doors (4.2 m). Total found 29,300 +
+  16,800 carried - 33,600 eaten (24 days x 1,400) = 12,500 cal at Pier 4. Day 82 roof 9 dock warehouse; cargo gantry onto Pier 4. Day 84 Temi (10, yellow raincoat, two braids)
+  found alone at the crane (her lamp: 3 long 1 short = still here); den = crane control cab, 63 maps with a red circle round 4; she calls hero "Lighthouse"
+  (torch + his small green watch light). Pier food: 12,500 + biscuit tins 9,600 + peaches 1,900 = 24,000 cal / 3,600 per day = 6.7 days (to day ~90.5). Ada boils/filters river
+  water. Day 88 Temi holds hero's mum's watch and falls asleep wearing it (hero hasn't asked for it back). Day 90 dawn: no ferry; 3 pm first snow. Route 9 bus (11.6 km loop,
+  38 min, 8 stops, doors 90 s, 18 km/h) arrives at stop 1 Pier 4; they board and crouch below the windows. Rule 8 stay below the windows; Rule 9 never get off before the Ring Road
+  (stop 5). Stop 2: three infected at windows, one boards, walks the aisle hands first, sits in an empty seat. Stop 4 = MAPLE CLOSE = Ada's street; she sees her house (pink
+  front door) and a freshly SHOVELLED PATH from her gate to the bus stop; she pulls the stop-bell cord (ding), driver turns his head for the first time (red eyes in mirror),
+  doors open, and at the end of the path someone is still holding the shovel. S3E4 opens exactly there (Day 90, bus doors open at Maple Close). Hero: navy beanie, red scarf.
+
